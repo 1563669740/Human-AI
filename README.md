@@ -111,3 +111,17 @@ python 07_validate_and_manifest.py # validation + manifest.json
 * No human subjects were involved in the collection.
 
 See [`data/README.md`](data/README.md) §9 for details.
+
+## Security notes
+
+GitHub secret scanning reports five `aws_temporary_access_key_id` alerts on
+`data/_raw/live_202505.parquet`, `data/_raw/live_full.parquet` and
+`data/_raw/live_full_1.parquet`. They are resolved as **used in tests** and are
+not credentials of this repository's authors. The strings are `x-amz-credential`
+values of *presigned S3 POST policies* inside the `test_patch` of the public
+SWE-bench-Live task `praw-dev__praw-2067`, a mocked image-upload test fixture
+signed on 2025-05-07/08 with short-lived temporary credentials that expired long
+before this repository was created. They are upstream dataset content kept
+verbatim for reproducibility and cannot grant access to any AWS account.
+
+No credential belonging to the authors is present in this repository.
