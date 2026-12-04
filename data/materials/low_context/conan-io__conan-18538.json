@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-18538",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "31b7ff0937738b958d1c7cb8ce8ca5373f69364c",
+  "created_at": "2025-06-25T20:59:38",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[question] Error with _check_correct_cppstd: compiler.cppstd=20 on QNX with custom settings.yml\n### What is your question?\n\nI'm getting this error with Conan 2.17.1:\n\n```\nERROR: Error while processing 'profile.py' plugin, line 13\n _check_correct_cppstd(settings)\nwhile calling '_check_correct_cppstd', line 29\n raise ConanException(f\"The provided compiler.cppstd={cppstd} is not supported by {compiler} {version}. \"\n ConanException: The provided compiler.cppstd=20 is not supported by qcc 12.2. Supported values are: ['98', 'gnu98', '11', 'gnu11', '14', 'gnu14', '17', 'gnu17']\n```\nQCC on QNX 8 is 12.2 and it supports C++20 standard.\n\nMy settings.yml is:\n\n```\ncompiler:\n qcc:\n version: [\"12.2\"]\n cppstd: [null, 98, 03, 11, 14, 17, 20]\n```\n\n### Have you read the CONTRIBUTING guide?\n\n- [x] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18538",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18538",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "31b7ff0937738b958d1c7cb8ce8ca5373f69364c",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18538",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

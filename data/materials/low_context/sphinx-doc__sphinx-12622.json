@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12622",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "dd77f851494d24d19aecf0328c6913d121b8b51c",
+  "created_at": "2024-07-19T14:32:04",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Sphinx 7.4: autodoc: ``typing.Annotated`` failure with pydantic\nI think I found a regression about this. We're using the `Annotated` class + pydantic to validate types of a user-defined config in conf.py...\n\n```py\nCSSClassType = Annotated[str, pydantic.AfterValidator(nodes.make_id)]\n\nclass CustomAdmonitionConfig(pydantic.BaseModel):\n title: Annotated[Optional[str], pydantic.Field(validate_default=True)] = None\n classes: List[CSSClassType] = []\n```\nBut autodoc-ing `CustomAdmonitionConfig`'s `title` and `classes` attributes results in errors trying to reference the metadata:\n> /opt/hostedtoolcache/Python/3.12.4/x64/lib/python3.12/site-packages/sphinx_immaterial/custom_admonitions.py:docstring of sphinx_immaterial.custom_admonitions.CustomAdmonitionConfig.title:1: WARNING: py:obj reference target not found: typing.Annotated[str | None, FieldInfo(annotation=NoneType, required=True, validate_default=True)]\n\n\n> /opt/hostedtoolcache/Python/3.12.4/x64/lib/python3.12/site-packages/sphinx_immaterial/custom_admonitions.py:docstring of sphinx_immaterial.custom_admonitions.CustomAdmonitionConfig.classes:1: WARNING: py:obj reference target not found: typing.List[~typing.Annotated[str, AfterValidator(func=<function make_id at 0x7fd2a7b5cae0>)]]\n\nI think lesson here is that not all metadata is compatible with autodoc. Is there a way to disable it?\n\n_Originally posted by @2bndy5 in https://github.com/sphinx-doc/sphinx/issues/11785#issuecomment-2230045019_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12622",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -X dev -X warn_default_encoding -m pytest -v -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12622",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "dd77f851494d24d19aecf0328c6913d121b8b51c",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12622",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16362",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "756ee925302c61ebf43b5ed958c05577ea7ff3dd",
+  "created_at": "2024-05-29T09:40:16",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] Conan 2.3.2 detects incorrect version of mingw-w64-x86_64-gcc 14.1.0-3\n### Describe the bug\n\nSummary:\nRunning `conan profile detect` on `MSYS2` version `3.5.3` with gcc package `mingw-w64-x86_64-gcc` version `14.1.0-3` detects `compiler.version=3` instead of `14`. I think conan is getting confused by the `Rev3` in the `cc` version string.\n\nNote that you shouldn't rely solely on detected profiles, but this seems like a bug.\n\n```\n# conan profile detect -v -f\ndetect_api: Found cc=gcc-3\ndetect_api: gcc C++ standard library: libstdc++11\n\nDetected profile:\n[settings]\narch=x86_64\nbuild_type=Release\ncompiler=gcc\ncompiler.cppstd=gnu98\ncompiler.libcxx=libstdc++11\ncompiler.version=3\nos=Windows\n```\n\nOther details:\n```\n# pacman -Q mingw-w64-x86_64-gcc -v\nRoot : /\nConf File : /etc/pacman.conf\nDB Path : /var/lib/pacman/\nCache Dirs: /var/cache/pacman/pkg/\nHook Dirs : /usr/share/libalpm/hooks/ /etc/pacman.d/hooks/\nLock File : /var/lib/pacman/db.lck\nLog File : /var/log/pacman.log\nGPG Dir : /etc/pacman.d/gnupg/\nTargets : mingw-w64-x86_64-gcc\n\n# which cc\n/mingw64/bin/cc\n\n# cc --version\ncc.exe (Rev3, Built by MSYS2 project) 14.1.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions. There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n# conan --version\nConan version 2.3.2\n\n# uname -a\nMSYS_NT-10.0-17763 EC2AMAZ-XXXXXXX 3.5.3.x86_64 2024-05-06 06:45 UTC x86_64 Msys\n```\n\n### How to reproduce it\n\n- Install MSYS2\n- Install gcc version `14.1.0-3`\n `pacman -S mingw-w64-x86_64-gcc=14.1.0-3`\n- Run `conan profile detect`\n- Examine created default profile",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16362",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16362",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "756ee925302c61ebf43b5ed958c05577ea7ff3dd",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16362",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-9838",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "9491f93de9ebc15bc71a3f502f11f7fac9d78818",
+  "created_at": "2024-07-28T15:26:39",
+  "stage": "tuning",
+  "condition": "low_context",
+  "issue_report": "Assign expression / walrus operator is 3.8+\n### Current problem\n\n`if (x := f()): ...` was introduced in Python 3.8.\n\n### Desired solution\n\nIf `py-version` < 3.8, flag it.\n\n### Additional context\n\n_No response_\nPositional-only parameters are 3.8+\n### Current problem\n\nPositional-only function parameters were introduced in Python 3.8.\n\n### Desired solution\n\nIf `py-version` < 3.8, flag it.\n\n### Additional context\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9838",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest --durations=10 --benchmark-disable --cov --cov-report= -rA tests/"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9838",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "9491f93de9ebc15bc71a3f502f11f7fac9d78818",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9838",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

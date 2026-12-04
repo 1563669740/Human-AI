@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12183",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "b1548d0aa4f89cf7e808b34ba4203b32f0fc67d1",
+  "created_at": "2024-03-23T12:29:51",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Better crash messages when a file isn't found because it was removed by the user during the run\nHello,\n\nThank you for working on Sphinx, I used this lib heavily for years. \n\nI removed a file during the sphinx run and got the following crash:\n\n```python\nTraceback (most recent call last):\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/cmd/build.py\", line 276, in build_main\n\n app.build(args.force_all, filenames)\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/application.py\", line 329, in build\n\n self.builder.build_update()\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/__init__.py\", line 288, in build_update\n\n self.build(to_build,\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/__init__.py\", line 352, in build\n\n self.write(docnames, list(updated_docnames), method)\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/__init__.py\", line 544, in write\n\n self._write_serial(sorted(docnames))\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/__init__.py\", line 554, in _write_serial\n\n self.write_doc(docname, doctree)\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/html/__init__.py\", line 649, in write_doc\n\n self.handle_page(docname, ctx, event_arg=doctree)\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/builders/html/__init__.py\", line 1098, in handle_page\n\n copyfile(self.env.doc2path(pagename), source_name)\n\n File \"/home/pierre/pylint/venv/lib/python3.10/site-packages/sphinx/util/osutil.py\", line 87, in copyfile\n\n if not path.exists(dest) or not filecmp.cmp(source, dest):\n\n File \"/usr/lib/python3.10/filecmp.py\", line 53, in cmp\n\n s1 = _sig(os.stat(f1))\n\nFileNotFoundError: [Errno 2] No such file or directory: '/home/pierre/pylint/doc/user_guide/messages/warning/missing-pylint-confidence.rst'\n\n\n\nException occurred:\n\n File \"/usr/lib/python3.10/filecmp.py\", line 53, in cmp\n\n s1 = _sig(os.stat(f1))\n\nFileNotFoundError: [Errno 2] No such file or directory: '/home/pierre/pylint/doc/user_guide/messages/warning/missing-pylint-confidence.rst'\n\nThe full traceback has been saved in /tmp/sphinx-err-5ytmoq86.log, if you want to report the issue to the developers.\n\nPlease also report this if it was a user error, so that a better error message can be provided next time.\n\nA bug report can be filed in the tracker at <https://github.com/sphinx-doc/sphinx/issues>. Thanks!\n```\n\n**Describe the solution you'd like**\n\nBetter error message without crash.\n\n**Describe alternatives you've considered**\n\nNot doing anything is reasonable too.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12183",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv --durations 25 -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12183",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "b1548d0aa4f89cf7e808b34ba4203b32f0fc67d1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12183",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

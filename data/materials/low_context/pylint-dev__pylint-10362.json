@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-10362",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "77481a6e36fa7fa6b8530e9a300af840867e4df4",
+  "created_at": "2025-05-02T19:22:46",
+  "stage": "tuning",
+  "condition": "low_context",
+  "issue_report": "AttributeError: 'NoneType' object has no attribute 'scope' in variables checker\n### Bug description\n\nPylint crashes on this fuzzed code from pysource-codegen:\n```python\n@d\nclass a:\n d: int\n\nimport d\n```\n\n\n### Command used\n\n```shell\npylint crash.py\n```\n\n### Pylint output\n\n```python\nException on node <Name.d l.1 at 0x77162afcce90> in file 'crash.py'\nTraceback (most recent call last):\n File \"pylint/pylint/utils/ast_walker.py\", line 87, in walk\n callback(astroid)\n File \"pylint/pylint/checkers/variables.py\", line 1651, in visit_name\n self._undefined_and_used_before_checker(node, stmt)\n File \"pylint/pylint/checkers/variables.py\", line 1694, in _undefined_and_used_before_checker\n action, nodes_to_consume = self._check_consumer(\n ^^^^^^^^^^^^^^^^^^^^^\n File \"pylint/pylint/checkers/variables.py\", line 1942, in _check_consumer\n elif not self._is_builtin(node.name) and self._is_only_type_assignment(\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File \"pylint/pylint/checkers/variables.py\", line 2415, in _is_only_type_assignment\n parent_scope = parent.scope()\n ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'scope'\n```\n\n### Expected behavior\n\nNo crash\n\n### Pylint version\n\npylint: 55098c79725\nastroid: cae4388d75\nPython 3.12.7\n\n### OS / Environment\n\nArch Linux",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10362",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-10362",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "77481a6e36fa7fa6b8530e9a300af840867e4df4",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10362",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

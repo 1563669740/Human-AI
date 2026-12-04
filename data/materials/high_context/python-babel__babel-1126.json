@@ -1,0 +1,240 @@
+{
+  "task_id": "python-babel__babel-1126",
+  "dataset": "SWE-bench-Live",
+  "repo": "python-babel/babel",
+  "base_commit": "ea84d9d5f0bd2859f3281e4dac812ae05d33f466",
+  "created_at": "2024-09-18T13:27:54",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "extract: Wrong lineno when arguments are spread over multiple lines and contain a function call\n## Overview\n\nConsider this piece of code:\n```py\n_(\n \"hello\",\n dummy_fn_call()\n)\n```\nExtracting it yields the following result:\n```py\n(3, 'hello', [], None)\n```\nAs you may have noticed, the lineno (the first component of the tuple) is wrong. It should be either 1 or 2 (depending on whether you expect the lineno of gettext or the lineno of the value), but not 3.\n\nThis is because the code setting message_lineno is executed every time an opening parenthesis is encountered and funcname is set:\nhttps://github.com/python-babel/babel/blob/f91754b01cb9f32b83aeaa80b74ed10b5dfccb6a/babel/messages/extract.py#L526-L533\nwhile funcname is only changed if the name is in keywords (i.e., if the name is one of the gettext names):\nhttps://github.com/python-babel/babel/blob/f91754b01cb9f32b83aeaa80b74ed10b5dfccb6a/babel/messages/extract.py#L615-L616\n\nSo, in the case where you have a gettext call -setting funcname- with another function call inside its arguments -resulting in an opening parenthesis-, you meet the two conditions to change the value of lineno for something that might be wrong, for example, if you spread the arguments to gettext over multiple lines\n\n## Steps to Reproduce\n\nCopy-paste this to your python REPL:\n```py\nfrom io import BytesIO\nfrom babel.messages.extract import extract\n\nfile = b\"\"\"_(\n \"hello\",\n dummy_fn_call()\n)\"\"\"\n\nlist(extract(\"python\", BytesIO(file)))\n```\n\n## Actual Results\n\n```py\n[(3, 'hello', [], None)]\n```\n\n## Expected Results\n```py\n[(1, 'hello', [], None)]\n```\nor maybe\n```py\n[(2, 'hello', [], None)]\n```\ndepending on whether you expect the lineno of gettext or the lineno of the value\n\n## Additional Information\nThe first and last test cases of `test_comments_with_calls_that_spawn_multiple_lines` should fail, assuming you decide to consider the lineno to be the lineno of the gettext call. It currently fails if you replace the call to `len` in the test cases with something that isn't a function call",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1126",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "python-babel__babel-1126",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "python-babel/babel",
+      "version": "ea84d9d5f0bd2859f3281e4dac812ae05d33f466",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1126",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+    "files_total": 163,
+    "python_files": 72,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 64,
+        "dirs": 17
+      },
+      {
+        "name": "docs",
+        "files": 44,
+        "dirs": 7
+      },
+      {
+        "name": "babel",
+        "files": 30,
+        "dirs": 3
+      },
+      {
+        "name": ".",
+        "files": 16,
+        "dirs": 7
+      },
+      {
+        "name": "scripts",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": ".github",
+        "files": 2,
+        "dirs": 1
+      },
+      {
+        "name": "cldr",
+        "files": 1,
+        "dirs": 0
+      },
+      {
+        "name": "contrib",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests",
+        "py_files": 15,
+        "bytes": 134911
+      },
+      {
+        "path": "tests/messages",
+        "py_files": 14,
+        "bytes": 163142
+      },
+      {
+        "path": "babel",
+        "py_files": 11,
+        "bytes": 268901
+      },
+      {
+        "path": "babel/messages",
+        "py_files": 11,
+        "bytes": 175252
+      },
+      {
+        "path": "babel/localtime",
+        "py_files": 5,
+        "bytes": 10620
+      },
+      {
+        "path": "scripts",
+        "py_files": 5,
+        "bytes": 50557
+      },
+      {
+        "path": "tests/messages/data/project",
+        "py_files": 3,
+        "bytes": 433
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 4278
+      },
+      {
+        "path": "tests/interop",
+        "py_files": 2,
+        "bytes": 572
+      }
+    ],
+    "test_roots": [
+      "tests"
+    ],
+    "test_files": 37,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 72
+      },
+      {
+        "ext": ".rst",
+        "files": 29
+      },
+      {
+        "ext": ".toml",
+        "files": 13
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      },
+      {
+        "ext": ".po",
+        "files": 6
+      },
+      {
+        "ext": ".cfg",
+        "files": 4
+      },
+      {
+        "ext": ".txt",
+        "files": 3
+      }
+    ],
+    "full_snapshot": "repo_structure/python-babel__babel.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/interop/test_jinja2_interop.py",
+      "tests/messages/test_catalog.py",
+      "tests/messages/test_checkers.py",
+      "tests/messages/test_extract.py",
+      "tests/messages/test_frontend.py",
+      "tests/messages/test_js_extract.py",
+      "tests/messages/test_jslexer.py",
+      "tests/messages/test_mofile.py",
+      "tests/messages/test_normalized_string.py",
+      "tests/messages/test_plurals.py",
+      "tests/messages/test_pofile.py",
+      "tests/messages/test_setuptools_frontend.py",
+      "tests/messages/test_toml_config.py",
+      "tests/test_core.py",
+      "tests/test_date_intervals.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

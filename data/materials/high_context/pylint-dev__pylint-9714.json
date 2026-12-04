@@ -1,0 +1,316 @@
+{
+  "task_id": "pylint-dev__pylint-9714",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "fc9bdeb657997081baf316d1703b120b3b0d683f",
+  "created_at": "2024-06-08T13:31:32",
+  "stage": "tuning",
+  "condition": "low_context",
+  "issue_report": "False positive: `possibly-used-before-assignment` and `pytest.skip` (and other `NoReturn` functions)\n### Bug description\n\n```python\nimport pytest\nimport sys\n\ndef test_something():\n if sys.platform == \"linux\":\n cmd = \"ls\"\n elif sys.platform == \"win32\":\n cmd = \"dir\"\n else:\n pytest.skip(\"only runs on Linux/Windows\")\n\n print(cmd)\n```\n\n\n### Configuration\n\n_No response_\n\n### Command used\n\n```shell\npylint -E test_x.py\n```\n\n\n### Pylint output\n\n```python\n************* Module test_x\ntest_x.py:12:10: E0606: Possibly using variable 'cmd' before assignment (possibly-used-before-assignment)\n```\n\n\n### Expected behavior\n\nNo error: The `pytest` module has a couple of functions that never return:\n\n- `pytest.exit(...)`\n- `pytest.skip(...)`\n- `pytest.fail(...)`\n- `pytest.xfail(...)`\n\nRelated:\n\n- #9627 \n- #9643 \n\n---\n\nInstead of maintaining a list of functions like this, could pylint maybe instead check whether they have a [`NoReturn` return type](https://docs.python.org/3/library/typing.html#typing.NoReturn), if type information is available? That would cover `assert_never()`, all the pytest functions, possibly `sys.exit()` and friends (if stdlib typing information is available via typeshed), and lots and lots of other third-party cases like this.\n\n### Pylint version\n\n```shell\npylint 3.2.1\nastroid 3.2.2\nPython 3.12.3 (main, Apr 23 2024, 09:16:07) [GCC 13.2.1 20240417]\n```\n\n\n### OS / Environment\n\nArchlinux\n\n### Additional dependencies\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9714",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9714",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "fc9bdeb657997081baf316d1703b120b3b0d683f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9714",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "cb6db062ffcecc0928358d26c9c094da8aa0efaa",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "cb6db062ffcecc0928358d26c9c094da8aa0efaa",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "cb6db062ffcecc0928358d26c9c094da8aa0efaa",
+    "files_total": 3799,
+    "python_files": 2282,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 2254,
+        "dirs": 255
+      },
+      {
+        "name": "doc",
+        "files": 1304,
+        "dirs": 544
+      },
+      {
+        "name": "pylint",
+        "files": 182,
+        "dirs": 17
+      },
+      {
+        "name": ".",
+        "files": 24,
+        "dirs": 6
+      },
+      {
+        "name": ".github",
+        "files": 21,
+        "dirs": 2
+      },
+      {
+        "name": "examples",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "script",
+        "files": 7,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests/functional/r/regression",
+        "py_files": 37,
+        "bytes": 14396
+      },
+      {
+        "path": "tests/regrtest_data",
+        "py_files": 34,
+        "bytes": 26658
+      },
+      {
+        "path": "pylint/checkers",
+        "py_files": 31,
+        "bytes": 690639
+      },
+      {
+        "path": "tests/functional/r/regression_02",
+        "py_files": 28,
+        "bytes": 13584
+      },
+      {
+        "path": "pylint/extensions",
+        "py_files": 27,
+        "bytes": 162690
+      },
+      {
+        "path": "tests/input",
+        "py_files": 26,
+        "bytes": 8479
+      },
+      {
+        "path": "tests/functional/u/unused",
+        "py_files": 25,
+        "bytes": 30331
+      },
+      {
+        "path": "tests/functional/u/used",
+        "py_files": 25,
+        "bytes": 44313
+      },
+      {
+        "path": "tests/functional/w",
+        "py_files": 25,
+        "bytes": 7625
+      },
+      {
+        "path": "tests/functional/c",
+        "py_files": 23,
+        "bytes": 24836
+      },
+      {
+        "path": "tests/functional/n/no",
+        "py_files": 23,
+        "bytes": 28622
+      },
+      {
+        "path": "tests/functional/t/too",
+        "py_files": 23,
+        "bytes": 21234
+      },
+      {
+        "path": "tests/functional/n",
+        "py_files": 21,
+        "bytes": 21311
+      },
+      {
+        "path": "tests/functional/b",
+        "py_files": 20,
+        "bytes": 14583
+      },
+      {
+        "path": "tests/functional/c/consider",
+        "py_files": 19,
+        "bytes": 44341
+      },
+      {
+        "path": "tests/functional/i",
+        "py_files": 19,
+        "bytes": 19111
+      },
+      {
+        "path": "tests/functional/i/invalid",
+        "py_files": 19,
+        "bytes": 35881
+      },
+      {
+        "path": "tests/functional/s",
+        "py_files": 19,
+        "bytes": 22702
+      },
+      {
+        "path": "tests/functional/m",
+        "py_files": 18,
+        "bytes": 23264
+      },
+      {
+        "path": "tests/functional/u",
+        "py_files": 18,
+        "bytes": 28343
+      },
+      {
+        "path": "tests/checkers",
+        "py_files": 17,
+        "bytes": 124374
+      },
+      {
+        "path": "pylint/testutils",
+        "py_files": 15,
+        "bytes": 46154
+      },
+      {
+        "path": "tests/functional/d",
+        "py_files": 15,
+        "bytes": 9844
+      },
+      {
+        "path": "tests/functional/d/deprecated",
+        "py_files": 15,
+        "bytes": 3001
+      },
+      {
+        "path": "tests/functional/n/non_ascii_name",
+        "py_files": 15,
+        "bytes": 3950
+      }
+    ],
+    "test_roots": [
+      "doc",
+      "pylint",
+      "tests"
+    ],
+    "test_files": 1206,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 2282
+      },
+      {
+        "ext": ".txt",
+        "files": 665
+      },
+      {
+        "ext": ".rst",
+        "files": 305
+      },
+      {
+        "ext": ".rc",
+        "files": 254
+      },
+      {
+        "ext": "<none>",
+        "files": 103
+      },
+      {
+        "ext": ".json",
+        "files": 37
+      },
+      {
+        "ext": ".toml",
+        "files": 28
+      },
+      {
+        "ext": ".out",
+        "files": 16
+      }
+    ],
+    "full_snapshot": "repo_structure/pylint-dev__pylint.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "doc",
+      "pylint",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "doc/test_messages_documentation.py",
+      "pylint/testutils/configuration_test.py",
+      "pylint/testutils/functional/test_file.py",
+      "pylint/testutils/lint_module_test.py",
+      "tests/benchmark/test_baseline_benchmarks.py",
+      "tests/config/pylint_config/test_pylint_config_generate.py",
+      "tests/config/pylint_config/test_pylint_config_help.py",
+      "tests/config/pylint_config/test_pylint_config_utils.py",
+      "tests/config/pylint_config/test_run_pylint_config.py",
+      "tests/config/test_argparse_config.py",
+      "tests/config/test_config.py",
+      "tests/config/test_find_default_config_files.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/backport.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

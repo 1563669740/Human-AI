@@ -1,0 +1,2171 @@
+
+===== PAGE 1 =====
+Adaptive Delegation for Repository-Level Bug Repair
+by Tracking When Evidence Applies
+Du Wua, Yuanlong Caob, Linyi Hana, Ye Liua,∗, Ting Chenc
+aSchool of Artiﬁcial Intelligence, Jiangxi Normal University, Nanchang, Jiangxi, China
+bJiangxi Academy of Cyber Security, Nanchang, Jiangxi, China
+cSchool of Cyberspace Security, University of Electronic Science and Technology of
+China, Chengdu, Sichuan, China
+Abstract
+How should developers and AI agents divide diagnosis, decision-making, and
+implementation in repository-level bug repair, and can that division save de-
+velopers time? In a 2018 scikit-learn repair, testing that OneHotEncoder
+rejected NaNs in inputs of dtype object by default left open whether it
+skipped that check when assume_finite was enabled. An agent can test
+a patch against each agreed requirement, while changes beyond the agreed
+scope require the developer’s approval. Our adaptive delegation framework
+uses the initial task materials to determine who diagnoses the fault ﬁrst, then
+links each test result to the code version and behavior tested and each ap-
+proval to the changes the developer authorized. These records guide retesting
+when code changes and renewed approval when scope changes, and the agent
+can lead only after the agreed work is complete and the relevant checks pass.
+We examine how initial delegation and rules for reusing evidence and trans-
+ferring control aﬀect repair, and whether the records let developers verify a
+repair’s history at handover. On held-out SWE-bench-Live tasks, the frame-
+work achieved a repair success rate of 85.2%, compared with 75.9% under
+continuous shared control, while saving developers an average of 4.8 minutes
+per attempt.
+Keywords:
+repository-level bug repair, human–AI collaboration, software
+∗Corresponding author.
+Email addresses: wudu@jxnu.edu.cn (Du Wu), ylcao@jxnu.edu.cn (Yuanlong
+Cao), linyi.han@jxnu.edu.cn (Linyi Han), 006012@jxnu.edu.cn (Ye Liu),
+brokendragon@uestc.edu.cn (Ting Chen)
+
+===== PAGE 2 =====
+context, context–strategy matching, adaptive delegation, control transfer
+1. Introduction
+GitHub reports that the share of pull requests drafted by AI rose from
+17% in March 2026 to more than 40% that September (GitHub Staﬀ, 2026).
+Given a user’s bug report, a developer can ask an AI agent to locate the rele-
+vant code, write a patch, and run tests (Yang et al., 2024; Wang et al., 2025).
+A patch must correct the reported fault without breaking other aﬀected be-
+havior, so developers and agents must decide not just who acts, but who
+makes each judgment. At the outset, the bug report and available project
+information guide who diagnoses the fault and who conﬁrms the repair plan.
+After a code change, the agent can rerun aﬀected tests; if a newly discovered
+requirement conﬂicts with the plan, the developer must reconsider which
+behavior may change. We study how to divide these responsibilities dur-
+ing repair and whether doing so reduces the time developers spend reading,
+making decisions, and carrying out operations.
+A scikit-learn bug report describes how OneHotEncoder treated miss-
+ing values (NaNs) as unknown categories in string data of dtype object,
+although the default conﬁguration should raise an error for such input (joris-
+vandenbossche, 2018b). The initial patch added a NaN check (Van den Boss-
+che, 2018b). A reviewer pointed out that callers enabling assume_finite
+already assume all inputs are ﬁnite; under the project’s existing contract,
+the check should then be skipped (jnothman, 2018). Even a passing test for
+the default error therefore leaves a separate question: does the same patch
+skip the NaN check when the option is enabled?
+In an analysis of 5 869 AI-proposed code changes, more than half involved
+human comments, review, or edits (Kheliﬁet al., 2026). Prior studies ex-
+amine both what information people contribute during repair and how to
+decide when they should take over. LEARN2FIX asks users to label whether
+a program handles given inputs correctly and uses those labels to identify
+behavior that needs repair (Geethal et al., 2023). In the HULA software
+development framework, developers review the agent’s plans and code, and
+the agent revises its work in response (Takerngsaksiri et al., 2025). ReHAC
+uses reinforcement learning to select a person or an agent for the next step
+based on previous actions and observations; its training objective accounts
+for both task reward and the cost of human intervention (Feng et al., 2024).
+2
+
+===== PAGE 3 =====
+These studies share a question: which judgments require a person during
+repair? Checking conformance to an existing requirement and deciding which
+changes are acceptable call for diﬀerent evidence. Once the intended behavior
+under a given condition is clear, the agent can test the modiﬁed program
+against it. If the patch exceeds the scope the developer approved, however,
+passing tests do not authorize the change: the decision remains with the
+developer.
+We link each test result to the code and behavior it covers, and each
+approval to the changes the developer authorized. When the code changes,
+the framework uses these links to determine which tests to rerun. If a newly
+discovered requirement conﬂicts with the original plan, the developer must
+conﬁrm which behavior may change. In the OneHotEncoder example, once
+the developer speciﬁes which conﬁgurations require a missing-value check,
+the agent can modify the code and test both conﬁgurations.
+This division of work raises three questions:
+• Who should diagnose the fault ﬁrst?
+Before new search or test
+results are available, the issue report and existing project materials guide
+whether the developer participates in diagnosis from the start or the agent
+ﬁrst locates the fault and proposes a plan.
+• When is retesting enough, and when is renewed approval neces-
+sary? If the code changes but the required behavior does not, the agent
+reruns the aﬀected tests. If the plan conﬂicts with a newly discovered
+interface contract, the developer must conﬁrm the scope again.
+• When can the agent move from implementing a plan to leading
+the repair? Once the developer conﬁrms the cause, intended behavior,
+and scope, the agent implements the plan. It may lead further work within
+that scope only after the patch passes tests for both the reported defect
+and other aﬀected behavior.
+Our adaptive delegation framework conditions transfers of control on
+whether the repair evidence still supports the current requirements. Before
+the ﬁrst code search, Context-Aware Routing (CAR) uses the issue report
+and the repository materials available to both parties to set the initial control
+level and scope of work. During repair, Evidence-State Representation (ESR)
+links test results to the code version and behavior tested, and approvals to
+the interpretation and scope authorized; it reassesses the original conclusion
+3
+
+===== PAGE 4 =====
+when execution dependencies or the premises of a judgment change. Review-
+Priority Control Scheduling (RCS) then either schedules a retest of aﬀected
+behavior or suspends changes that depend on a disputed judgment and re-
+quests human review. Before returning control to the agent, RCS checks that
+the evidence is suﬃcient, outstanding issues are resolved, relevant operations
+have ﬁnished, and the record shows that the obligations for the current stage
+have been met. Moving from human-led repair to shared control requires a
+record of the developer’s conﬁrmation of the diagnosis, intended behavior,
+and execution scope, together with the grounds for that conﬁrmation. Mov-
+ing from shared control to AI-led repair requires the agreed deliverable for
+that stage and a record that it passed the targeted and relevant regression
+checks.
+On held-out SWE-bench-Live tasks, the framework achieved a repair suc-
+cess rate of 85.2%, compared with 75.9% under continuous shared control.
+Developers spent an average of 4.8 fewer minutes per repair with the frame-
+work. In an exploratory experiment, the group in which developers conﬁrmed
+the initial plan had a higher success rate when given only basic task materi-
+als, whereas the group in which the agent took the initial lead had a higher
+success rate when also given repository structure and testing instructions.
+Once repair was underway, allowing developers to delegate more work after
+completing their agreed responsibilities took less human time per attempt,
+on average, than allowing human involvement only to increase.
+We make three contributions:
+• We use a public repair case to show how a newly discovered conﬁguration
+contract changes a repair plan. We then compare success rates and devel-
+oper time under diﬀerent initial materials for three ﬁxed modes: AI-led
+repair, shared control, and human-led repair in which developers approve
+each agent action.
+• We introduce a framework that adjusts delegation as a repair progresses.
+It links test results to the code and behavior tested, links approvals to the
+changes authorized, and distinguishes the conditions for implementing an
+approved plan from those for taking the lead on subsequent work.
+• We vary initial delegation, the rules for assessing whether earlier records
+still apply, and the rules for changing control during repair to examine
+their individual eﬀects.
+On held-out tasks, we evaluate the complete
+4
+
+===== PAGE 5 =====
+framework in terms of repair success and developer time, and test whether
+an incoming developer can verify the repair history from its records.
+2. Formative Study
+We examine how to divide work at the outset and when to revisit a plan
+during repair. A public scikit-learn case illustrates how a conﬁguration re-
+quirement identiﬁed by a reviewer changed the patch.
+We then compare
+repair success and developer time under three delegation modes, using either
+basic task materials alone or additional information about repository struc-
+ture and testing. Each attempt uses one mode throughout so that we can
+examine how its performance varies with the materials provided.
+2.1. Repair Case: How New Information Changes a Plan
+The initial OneHotEncoder patch added a NaN check for inputs of dtype
+object and raised an error on encountering a missing value (Van den Bossche,
+2018b). A reviewer noted that enabling assume_finite means the caller
+assumes all inputs are ﬁnite, so the new check should be skipped (jnothman,
+2018). The author added a condition to run the check only when the option
+was disabled (Van den Bossche, 2018a). Figure 1 traces this repair in pull
+request (PR) #12033.
+The project’s contract for skipping the NaN check remained the same
+throughout. The initial plan speciﬁed an error for missing values but over-
+looked the conﬁguration under which the check should not run. Only after
+the reviewer identiﬁed this requirement did the author distinguish the two
+conﬁgurations in code. To examine how work should begin, we next compare
+three ﬁxed delegation modes under diﬀerent material conditions.
+2.2. Comparative Experiment: How Initial Materials Aﬀect Delegation
+2.2.1. Experimental Setup
+We grouped tasks by the materials provided before repair. Both groups
+used ﬁxed issue descriptions, and the repository materials came from the
+pre-repair version for each task (the base commit). The low-context group
+received only basic task materials; the high-context group also received infor-
+mation about repository structure and testing instructions. The developer
+and agent received identical materials within each attempt.
+5
+
+===== PAGE 6 =====
+1
+Sep 7 · Initial Patch
+2
+Sep 8 · Review Feedback
+3
+Sep 12 · Revised Patch
+4
+Sep 13 · Approved and Merged
+NaN found—raise an error!
+NaN
+NaN Check
+Project
+Convention
+!
+Wait, this check must respect the configuration!
+Existing Convention
+assume_finite=True
+Skip this check
+Understood. Check the
+configuration first.
+New NaN Check
+assume_finite
+False → Run check
+True → Skip check
+The scope is right—ready to merge!
+Merged
+Add missing-value check for object inputs
+Revised version approved and merged
+Figure 1: How scikit-learn PR #12033 resolved issue #12018 (Van den Bossche, 2018b;
+jnothman, 2018; Van den Bossche, 2018a; jorisvandenbossche, 2018a). The characters and
+dialogue are illustrative.
+We selected 60 tasks each from the matplotlib and xarray repositories in
+SWE-bench-Live (Zhang et al., 2025), for a total of 120. Within each repos-
+itory, we paired tasks to make the two material groups as comparable as
+possible. Pairing factors included test runtime, issue description length, and
+the size of the code module to be repaired. We then randomized the material
+condition, assigning 60 tasks to each group. Under its assigned condition,
+each task was attempted once in each delegation mode by a diﬀerent partic-
+ipant, yielding 360 repair sessions. The experiment involved 60 participants,
+each of whom completed 6 sessions.
+The three modes diﬀered in when developers participated.
+In AI-led
+repair, the developer made the materials available, initiated the repair, and
+checked the submission. Under shared control, the developer conﬁrmed the
+plan before the ﬁrst edit, renewed approval when the scope changed, and
+participated in veriﬁcation at submission. In human-led repair, every agent
+action required developer authorization.
+All groups used OpenHands 0.50.0 and GPT-5.6-Luna; the three at-
+tempts at each task started from the same repository version and materials.
+Each attempt had limits of 75 minutes, 120 000 model tokens, and US$5; ex-
+hausting any limit ended the session. A repair counted as successful only if
+the patch passed both the original benchmark tests and independent hidden
+6
+
+===== PAGE 7 =====
+tests. Independent personnel prepared and froze the hidden tests before the
+sessions and used them for evaluation afterward. Active developer time was
+the time spent reading, thinking, and acting between receipt of the materials
+and patch submission or termination. We checked these intervals against
+activity logs and synchronized video, excluding time spent solely waiting.
+Success rates and mean active developer time included all sessions, including
+failures and attempts that exhausted a budget.
+2.2.2. Results
+Figure 2 shows repair success and developer eﬀort under the two mate-
+rial conditions. Throughout the results, boldface denotes the best observed
+value for each metric; for stratiﬁed results, comparisons are made within the
+same context condition or dataset. Under low context, shared control had
+the highest success rate (71.7%). It took more developer time than AI-led
+repair, but less than human-led repair despite its higher success rate. Under
+high context, success rates were closer across the three modes. AI-led repair
+succeeded in 78.3% of attempts, slightly more often than shared control and
+less often than human-led repair, while requiring the least active developer
+time (7.0 minutes).
+We tested whether the diﬀerences in success rate among modes varied
+with the materials provided. Because each task was attempted multiple times
+and each developer participated in several tasks, we ﬁtted a logistic regression
+with separate random intercepts for tasks and participants. The model also
+adjusted for factors including repository, diﬃculty of the paired tasks, and
+developer background. The interaction between material condition and del-
+egation mode yielded Wald χ2(2) = 6.42, p = .040. This exploratory result
+suggests that the relative performance of the modes varies with the materials
+available; identifying which mode to use ﬁrst requires further testing.
+Considering both repair success and developer time, we selected two start-
+ing modes for subsequent experiments. With basic materials alone, repair
+begins under shared control so the developer conﬁrms the plan before the ﬁrst
+edit. With additional repository structure and testing instructions, the agent
+takes the initial lead to reduce developer eﬀort. Each attempt in this exper-
+iment used the same mode from start to ﬁnish. Whether switching modes
+during repair oﬀers any beneﬁt is therefore a question for the subsequent
+controlled experiments.
+7
+
+===== PAGE 8 =====
+Low context
+High context
+0
+20
+40
+60
+80
+100
+Success rate (%)
+40.0
+78.3
+71.7
+76.7
+58.3
+81.7
+(a) Success rate
+Low context
+High context
+0
+10
+20
+30
+40
+50
+Mean time (min)
+8.9
+7.0
+23.7
+21.3
+45.9
+39.7
+(b) Human active time
+Fixed
+AI-led
+Fixed
+shared control
+Fixed
+human-led
+Figure 2: Performance of the three ﬁxed delegation modes under each material condition:
+(a) complete repair success rate and (b) mean active developer time.
+The experiment identiﬁes two candidate starting modes, while the public
+case shows why a newly discovered conﬁguration requirement can warrant
+reviewing the original plan. After choosing a starting mode, the parties still
+need a record of which code version and behavior each test covered and
+which changes the developer approved. After a code change, an earlier result
+may no longer establish that the new patch meets the original requirement;
+the agent can rerun the aﬀected tests. If a newly discovered conﬁguration
+contract conﬂicts with the plan, the developer must conﬁrm which behavior
+may change and which must be preserved.
+Once the scope is conﬁrmed,
+the developer can delegate implementation and then step back further once
+the agreed changes and checks are complete. The next section presents the
+adaptive delegation framework designed around these distinctions.
+3. Framework
+Figure 3 shows how the framework operates during repair. At startup,
+Context-Aware Routing (CAR) uses the available software context to assign
+initial responsibilities and set the scope of work. During repair, Evidence-
+State Representation (ESR) checks whether tool results and human judg-
+ments still support current requirements and records unresolved issues and
+gaps in the evidence.
+Within the agreed scope, Review-Priority Control
+Scheduling (RCS) speciﬁes what work is required and uses the state returned
+by ESR to decide whether to request review or retesting before scheduling
+further work. RCS increases human control when review is needed and re-
+turns control to the agent one level at a time once issues are resolved and
+stage requirements are met. The results of each action feed back into ESR.
+8
+
+===== PAGE 9 =====
+Initialization
+Task materials
+and sources
+CAR: Context-Aware Routing
+Assess available context
+Set initial roles and scope
+Initial control level
+Sources and work boundary
+Runtime delegation
+Initial configuration
+ESR: Evidence-State Representation
+Execution dependencies
+Judgment premises / evidence purposes
+Update support applicability
+Match object, purpose and revision
+Valid evidence / support gaps
+Unresolved questions
+RCS: Review-Priority Control Scheduling
+Define work units and obligations
+Schedule review or revalidation
+Check stage completion and handoff
+0 AI-led     1 Shared     2 Human-led
+Current obligations
+Confirmed support
+templates
+Support status
+Gaps / unresolved
+questions
+Repair Execution
+Human review
+Authorized
+implementation
+Target and
+regression checks
+Roles /
+authorized
+actions
+Tool results, candidate changes and human conclusions
+Handoff (RCS)
+all required
+Current support
+New stage witnesses
+No unresolved questions
+No relevant work in flight
+OneHotEncoder: object inputs
+Illustrative application; not an observed run
+Discover convention
+Update support (ESR)
+Reopen review (RCS)
+Implement approved scope
+assume_finite=True:
+skip the NaN check
+Old approval cannot support
+the current disputed scope
+Pause disputed changes;
+human reconfirms scope
+Apply conditional NaN check
+within the confirmed scope
+Validation requirements:
+False: check NaN
+True: skip the NaN check
+Record target and regression results
+Figure 3: Adaptive delegation framework. CAR assigns initial responsibilities and sets the
+scope. RCS submits current obligations and conﬁrmed support templates to ESR; ESR re-
+turns their support status, gaps, and unresolved issues. RCS schedules review or retesting
+and returns control to the agent one level at a time when the handback conditions hold.
+Tool results, candidate changes, and human decisions feed back into ESR. The OneHo-
+tEncoder example illustrates how the framework would apply: the conﬁguration branches
+are veriﬁcation requirements, not observations from a historical run of the framework.
+3.1. Context-Aware Routing (CAR)
+Before the ﬁrst search, CAR uses the software context available to both
+parties to set the initial control level c0 and scope. It passes a source inven-
+tory to RCS to establish work units. This initial assignment must distinguish
+what the developer actually knows from what the agent has received. Becker
+et al. (2025) document implicit compatibility requirements known to devel-
+opers but not necessarily supplied to AI, aﬀecting decisions about where to
+edit and which code to preserve. SWE-agent uses an agent–computer inter-
+face to search and edit a repository autonomously and then run tests (Yang
+et al., 2024). HULA instead has developers review agent-proposed plans and
+code, edit them directly, or provide feedback (Takerngsaksiri et al., 2025).
+These workﬂows specify how work proceeds but do not directly specify how
+initial materials determine diagnostic responsibility or scope; an agent may
+therefore start editing before it learns of a compatibility requirement.
+CAR classiﬁes basic issue materials alone as low context and the addition
+9
+
+===== PAGE 10 =====
+of repository structure and testing instructions as high context. We froze
+the candidate mapping from the formative study before evaluation: start
+under shared control with low context and under AI-led control with high
+context; default to shared control if the condition cannot be determined.
+The inventory records the type, source, version, delivery time, and recipient
+of each item to distinguish what each party received. If review during repair
+requires the developer to reconstruct the diagnosis or redeﬁne the scope, RCS
+switches to human-led control. Subsequent evidence is used throughout to
+check whether the initial assignment still applies.
+CAR records the known repair target or planned scope from the source
+requirements, retains any existing plan as a baseline for scope comparisons,
+and ﬁxes the repository version and host read/write boundaries.
+Within
+these boundaries, RCS decomposes requirements, creates work units, and
+speciﬁes check entry points. The control levels ct ∈{0, 1, 2} denote AI-led
+repair, shared control, and human-led repair, respectively; they determine
+who conﬁrms the direction and authorizes edits. Under AI-led control, the
+agent proposes an interpretation and implements changes within an explicit
+scope. Under shared control, the developer conﬁrms the direction before the
+ﬁrst edit and whenever the scope changes. Under human-led control, the
+developer determines the diagnosis and boundaries, and the agent performs
+only explicitly delegated local actions.
+Before a write, the system checks permissions and scope, the issue revi-
+sion, and required approvals. Read-only exploration is permitted within host
+permissions while the plan is unsettled, but if the scope remains unclear when
+a write is proposed, review must come ﬁrst. ESR registers conﬂicts between
+material sources and the repair target as issues, as it does conﬂicting or un-
+clear behavioral expectations. Hard host permissions constrain ﬁle access,
+command execution, and the use of external resources. Neither a change in
+control level nor a change in the plan or approved scope can expand those
+permissions.
+3.2. Evidence-State Representation (ESR)
+We call a conclusion that a work unit must establish an obligation r.
+ESR maintains the applicability of records against current obligations and
+conﬁrmed support templates submitted by RCS. It receives two types of
+records: tool events and human decisions. It returns the unresolved issue set
+Ut and the currently valid evidence set Vt to RCS. For obligations without
+complete support, it also identiﬁes what evidence is missing.
+10
+
+===== PAGE 11 =====
+Execution dependencies help identify results that need updating. Ekstazi
+selects tests to rerun based on changes to the ﬁles they access (Gligoric et al.,
+2015), while ﬁne-grained veriﬁcation caching uses changes in call graphs,
+control ﬂow, and encoded speciﬁcations to avoid repeated proofs (Leino and
+Wüstholz, 2015). Changes in task interpretation need not appear in those
+dependencies if the interpretation is not encoded in tests or formal speci-
+ﬁcations. In Section 2.1, review revealed that the initial NaN check omit-
+ted an existing conﬁguration condition, prompting the author to adjust the
+scope (jnothman, 2018; Van den Bossche, 2018a); reusing execution results
+cannot replace checking that premise. Truth maintenance systems record the
+grounds for beliefs and revise assumptions (Doyle, 1979), and the PROV Data
+Model (PROV-DM) describes provenance, derivations, and revisions (Moreau
+and Missier, 2013). Applying these mechanisms to repair still requires iden-
+tifying which premises support each obligation and whether loss of a premise
+calls for retesting or renewed review.
+ESR uses a general support-maintenance mechanism to update evidence
+as execution dependencies or judgment premises change. Each issue q iden-
+tiﬁes its repair target, source, and current revision. Each piece of evidence e
+identiﬁes its source event, purpose, and conditions of applicability. Whether
+evidence can be reused depends on the conclusion it is meant to support. A
+failure reproduced on the base version can still support diagnosis, whereas
+acceptance of the current patch requires veriﬁcation results that match its
+current state.
+3.2.1. Establishing Support Links from Sources
+ESR represents sources, the behaviors or judgments they document, tool
+results, and human decisions as nodes. Links point from a supporting basis
+to the record it supports, distinguish execution dependencies from judgment
+premises, and carry an index for reverse propagation. Each link speciﬁes the
+supported target, purpose, issue revision, and source location. Using a link
+requires checking that execution versions and dependencies match and that
+the judgment premises still hold. Action provenance and the stage in which
+the action started establish record identity. Initialization and each control-
+level change start a new stage; Section 3.3.2 speciﬁes stage membership and
+the rules for fresh witnesses.
+When establishing links, tools extract sources and versions and retain
+the execution records.
+The model proposes mappings between behaviors
+and checks and identiﬁes judgment premises and source locations. The host
+11
+
+===== PAGE 12 =====
+checks source accessibility, version matches, tool returns, and action identity.
+The developer checks the semantic mapping, and the decision is stored with
+the record.
+Starting from the original task requirements and interface contracts, the
+developer identiﬁes required behavior and input boundaries and checks which
+contracts apply when other targets are involved. Existing approvals deter-
+mine the permitted scope of edits; within that scope, the developer locates
+the source requirements and acceptable evidence. When reviewing model-
+proposed links, the developer also checks for omitted requirements, adds
+missing ones, and corrects or rejects erroneous candidates. When a record is
+ﬁrst used to approve an edit or return control, the developer must recheck
+its support links and judgment premises, and must do so again if relevant
+premises change.
+Conﬂicting sources, unconﬁrmed contracts, and external states identiﬁed
+during checking remain recorded as gaps. A disputed interpretation calls for
+review; stale execution support calls for retesting. Because checking is limited
+to visible materials, automatic blocking can act only on registered links and
+identiﬁed gaps. Both checking and correction are logged and timed.
+3.2.2. Updating Support
+Panels (a) and (b) of Figure 4 show how two kinds of change aﬀect sup-
+port and what RCS does next. Execution dependencies include code, tests,
+conﬁguration, build inputs, and the execution environment. ESR establishes
+these links from static references and runtime accesses. Judgment premises
+include task interpretation, interface contracts, approved scope, and key ob-
+servations; their links are established through source mappings and human
+judgment.
+Each update ﬁrst deduplicates and propagates known changes, then
+checks incoming results. ESR withdraws only the support aﬀected. When
+a premise underlying issue resolution changes, ESR creates a new revision,
+and the old approval loses its applicability for that purpose. If dependencies
+cannot be bounded, the check is broadened; if an external state cannot be
+veriﬁed, the gap remains open.
+ESR identiﬁes issues requiring renewed judgment through search disper-
+sion, repeated hypothesis rejection, scope drift, and behavioral inconsistency.
+A widening search without a stable root cause, or repeated rejection of hy-
+potheses followed by changes of action, may warrant revisiting the diagnosis.
+Proposed edits outside the plan or across planned module boundaries require
+12
+
+===== PAGE 13 =====
+scope conﬁrmation; observations that conﬂict with a sourced behavioral ex-
+pectation require review of that judgment. In this evaluation, search disper-
+sion meant visiting at least 4 new modules in the last 8 completed actions
+without a stable root cause. Repeated hypothesis rejection meant rejecting
+a hypothesis and changing action at least 2 times within the current work
+unit. Scope drift meant that proposed edits aﬀected more than 2 times the
+number of ﬁles in a nonempty plan or crossed a planned module boundary.
+The window and module thresholds were set on 24 internal tuning tasks and
+held ﬁxed during evaluation.
+An empty plan permits read-only exploration, but scope must be clear
+before writing. Candidate issues meeting any of the four criteria enter the
+unresolved issue set. The developer checks whether each issue holds, revises
+or dismisses it as necessary, and records the reasons. Resolution requires a
+decision and support for the current issue revision. When ordinary veriﬁ-
+cation is incomplete, ESR reports the support gap and RCS schedules the
+corresponding check; waiting for the same judgment does not trigger repeated
+escalation.
+3.2.3. Determining Whether Evidence Supports an Obligation
+Support templates specify the evidence slots required by the original re-
+quirements; each slot corresponds to a source record. The model may propose
+source mappings or alternative support paths, which the developer checks
+using the procedure above and the matching criteria below; ESR registers
+the conﬁrmed result.
+A temporarily empty slot retains its required con-
+clusion. One conﬁrmation may discharge equivalent requirements; evidence
+used across targets requires corresponding approval, and issue-related evi-
+dence must match the current revision. When execution dependencies or
+judgment premises change, ESR ﬁrst withdraws aﬀected support.
+If the
+change aﬀects intended behavior or approved scope, RCS revises the obliga-
+tions and the developer checks the new requirements. ESR then rematches
+evidence against current obligations and reports the gaps, in the order shown
+in Algorithm 1. Evidence supporting the current requirements does not by
+itself establish that newly assigned work in this stage is complete.
+ESR matches evidence to conﬁrmed templates slot by slot and returns the
+support status of obligation r to RCS. If several paths are acceptable, fully
+satisfying any one suﬃces. Let S(r) denote the set of support templates for
+obligation r, where each template S contains required slots s. The currently
+13
+
+===== PAGE 14 =====
+valid evidence set Vt supports r if
+Vt |= r ⇐⇒∃S ∈S(r), ∀s ∈S, ∃e ∈Vt : Matcht(e, s) = 1.
+(1)
+The matching condition Matcht(e, s) = 1 requires that the evidence sup-
+port the conclusion speciﬁed by the slot in the current state. The evidence
+must concern the designated target and purpose; use across targets must
+have been approved. Its source must be permitted and veriﬁable. If the
+evidence concerns an issue, it must match the current revision of that issue.
+For every check slot, the recorded check deﬁnition and input assertions must
+match those required by the slot. Execution dependencies, the environment,
+and judgment premises must be compatible with the current state. The ac-
+tual conclusion must also match: an approval slot requires an aﬃrmative
+decision, and a slot requiring a passing or discriminating check requires the
+corresponding result.
+Human support must come from a veriﬁable judgment about the same in-
+terpretation or scope, and execution support must come from tool results; an
+agent’s explanation can propose a mapping only for subsequent checking. In-
+suﬃcient grounds leave the obligation unmet; conﬂicting sources or semantic
+disputes call for review. Figure 4 illustrates these distinctions in independent
+scenarios, showing how they aﬀect control decisions and what can go wrong
+if they are ignored. Each panel varies only the stated condition, holding all
+other support conditions ﬁxed. Even with an unchanged execution state, dif-
+ferent judgment premises or evidence purposes may change whether evidence
+applies; a change in execution state alone may require only retesting. RCS
+separately determines whether the current stage’s responsibilities have been
+met.
+3.3. Review-Priority Control Scheduling (RCS)
+RCS receives the initial conﬁguration and boundaries from CAR and
+establishes work units and current obligations. During repair, ESR reports
+whether evidence supports the current requirements and identiﬁes missing
+evidence and unresolved issues. RCS uses this information to schedule review
+or retesting before dispatching further work. Its output is the next action
+and the corresponding control level.
+Once a developer conﬁrms the diagnosis, the patch may not yet exist;
+what can be delegated at that point diﬀers from what can be delegated after
+patch and regression checks pass. HULA allows developers to review plans
+14
+
+===== PAGE 15 =====
+Repair scenario
+Evidence state
+(ESR)
+Control action
+(RCS)
+(a)  Execution dependencies change
+Code changes. The interface interpretation
+and approved scope stay the same.
+Affected check results expire.
+The diagnosis and approval still apply.
+Rerun the affected checks
+(b)  Judgment premises conflict
+A new source disputes the interface interpretation.
+The execution state is unchanged.
+Open a new issue revision. Prior approval cannot
+resolve the dispute. Retain other applicable support.
+Reopen human review
+Pause edits that rely on the disputed premise.
+Repair scenario
+(c)  A failure reproduced on the base version
+Evidence state
+(ESR)
+Root-cause diagnosis
+Patch acceptance
+The failure still supports the diagnosis.
+The current patch still needs verification.
+Control action
+(RCS)
+Allow edits within scope
+if approval and prerequisites still hold.
+Block handback
+when handback requires patch verification.
+Figure 4: Eﬀect of evidence applicability on control decisions. (a) A change in execution
+dependencies triggers retesting. (b) Conﬂicting judgment premises trigger review. (c) The
+same evidence is assessed separately for each purpose. Each panel varies only the condi-
+tion shown. Bounded implementation requires current approval and satisﬁed prerequisites;
+handback additionally requires fulﬁllment of stage responsibilities and the handback con-
+ditions.
+and code, but users reported diﬃculty returning to earlier stages to make
+changes and wanted to revisit planning while edits were unﬁnished (Tak-
+erngsaksiri et al., 2025). ReHAC uses past actions and observations to select
+a human or agent for the next step, training its policy on task reward and
+intervention cost (Feng et al., 2024). Neither stage feedback nor the choice
+of actor alone identiﬁes whether a gap calls for reconsidering the direction or
+repeating veriﬁcation, or whether the responsibilities required for handback
+have been discharged. RCS therefore maps evidence gaps to review or retest-
+ing and speciﬁes diﬀerent completion criteria for each handback direction.
+Handback obligations specify what must be conﬁrmed or veriﬁed during
+the current stage before control can return to the agent. A disputed judg-
+ment premise calls for review; invalid execution support calls for retesting.
+Handback requires both current support under Equation (1) and a fresh wit-
+ness that the stage responsibility has been met. Freshness is determined by
+the stage in which the action started, as speciﬁed in Section 3.3.2. All un-
+resolved issues must also be cleared and relevant operations in ﬂight must
+ﬁnish.
+3.3.1. Deriving Stage Obligations from Source Requirements
+At initialization, RCS uses source locations to decompose visible require-
+ments into atomic behaviors that can be checked independently. Each work
+15
+
+===== PAGE 16 =====
+unit identiﬁes its target, expected behavior, and check entry point.
+The
+model may suggest a decomposition; the developer checks its semantic corre-
+spondence and completeness. Diﬀerent formulations or alternative checks for
+the same behavior share an identiﬁer, whereas newly added behaviors retain
+their new sources.
+Obligations depend on current responsibilities. Resolving a dispute re-
+quires a decision and grounds for the current issue revision; handback is
+checked against the direction-speciﬁc requirements below. Final veriﬁcation
+requires evidence that the current targeted checks and the prescribed regres-
+sion checks within the actual impact scope have passed. Each obligation
+records its source, target, applicable conditions, and the current revision
+of any associated issue; equivalent requirements share an obligation. The
+checklist is frozen once scope is conﬁrmed. When the plan, approved scope,
+or interpretation changes, RCS rebuilds aﬀected obligations, retains old re-
+visions, and submits the new obligations to ESR for matching. An expanded
+scope requires adding missing requirements, not narrowing them to ﬁt the
+records already available.
+3.3.2. Adjusting the Control Level
+An unresolved review issue under AI-led control raises the level from 0
+to shared control (1).
+Shared control escalates to human-led control (2)
+only if the developer conﬁrms that the diagnosis must be reconstructed or
+the executable scope redeﬁned. Waiting for the same judgment or receiving
+a duplicate event leaves the level unchanged; an ordinary stale veriﬁcation
+result calls for retesting only. During review, edits relying on disputed judg-
+ments are suspended, and other work remains subject to current permissions
+and prerequisites.
+For handback from human-led to shared control (2 →1), the developer
+must explain the diagnosis and expected behavior and specify the scope of
+the next executable step; each judgment needs support. Reproduction, a
+discriminating check, or a boundary baseline may provide that support, so
+bounded implementation can be delegated before the defect is ﬁxed. Mov-
+ing from shared to AI-led control (1 →0) instead requires completing the
+actual work unit agreed for the shared stage and producing its planned ar-
+tifact. Current targeted checks that depend on that artifact and prescribed
+regression checks within the actual impact scope must also provide veriﬁca-
+tion support. These directions distinguish conﬁrmation of implementation
+direction and scope from veriﬁed completion of agreed work.
+16
+
+===== PAGE 17 =====
+Initialization and every control-level change start a new stage. A fresh
+stage witness records work actually completed after entry into that stage.
+Human-led to shared control requires a human diagnosis or scope conﬁr-
+mation from the current stage with supporting evidence; shared to AI-led
+control requires a planned artifact from the stage and targeted and regres-
+sion checks that depend on it. Valid earlier evidence may support obligations
+but cannot by itself establish completion of the current stage; otherwise old
+records could immediately undo a newly assigned human responsibility. An
+action belongs to the stage in which it starts, even if its result arrives later.
+Renaming or resubmitting an old record does not make it a fresh witness.
+Let Rd
+t be the obligations RCS proposes for handback direction d. ESR
+identiﬁes unmet obligations by matching: Md
+t = {r ∈Rd
+t | Vt̸ |= r}. RCS
+checks witness freshness against action provenance and the starting stage,
+setting N d
+t = 1 when the required fresh witness is present. The in-ﬂight
+set Pd
+t includes actions that may change relevant targets, dependencies, or
+premises, and pending results that may conﬁrm or refute current support;
+actions of uncertain relevance are treated as relevant. For a task that still
+requires work, the handback condition is
+gd
+t = 1
+
+Ut = ∅∧Md
+t = ∅∧N d
+t = 1 ∧Pd
+t = ∅
+
+.
+(2)
+RCS ﬁrst checks whether the task can pass ﬁnal veriﬁcation. If current
+evidence supports ﬁnal-check obligations for all visible requirements and the
+actual impact scope, with no unresolved issues or relevant operations in ﬂight,
+the task ends immediately. Otherwise, RCS considers handback, lowering the
+level by at most one per round. At handback it saves the conﬁrmed grounds
+and scope. Algorithm 1 shows this sequence: update evidence and check edit
+admission, then test ﬁnal veriﬁcation before handback.
+ESR updates must preserve the invariants for support applicability and
+witness provenance. This assumes valid initial support, correct registered
+links and admission checks, and either complete links or conservative mark-
+ing of known gaps. Changes and actions in ﬂight must also be fully recorded.
+Each round ﬁrst withdraws support aﬀected by changes, then checks re-
+turns against the action’s launch snapshot and the current revision; duplicate
+events retain their original provenance and stage. RCS then tests handback
+under Equation (2).
+Candidate links are registered only after these checks. The experiments
+separately examine missing or erroneous links at construction and the suf-
+ﬁciency of grounds at handback. Repair quality is evaluated over complete
+17
+
+===== PAGE 18 =====
+Algorithm 1 Control decision protocol based on current evidence
+Input:
+Task sources, CAR conﬁguration and boundaries; conﬁrmed support
+templates, action templates, and admission links; cost conﬁguration and
+budgets
+Output: Patch, task completion status, and traces of support and control decisions
+1: RCS initializes the level, stage, work units, obligations, and queue; ESR registers
+checked templates and links
+2: while the task is unﬁnished and budget remains do
+3:
+ESR deduplicates returns, propagates known changes before checking new
+evidence, and retains launch snapshots and stages; the host retains isolated diﬀs
+4:
+RCS escalates for review when necessary and suspends disputed edits; a level
+change starts a new stage
+5:
+RCS recomputes obligations for current duties; ESR updates matches; the host
+checks diﬀpermissions, scope, revision, and required approvals, and writes
+admitted diﬀs
+6:
+The host updates the post-write snapshot; ESR propagates invalidation and
+updates issues; RCS revises aﬀected obligations and relevant in-ﬂight sets; ESR
+recomputes support
+7:
+RCS checks ﬁnal veriﬁcation ﬁrst: ﬁnish if obligations for all visible requirements
+and the actual impact scope have support, with no unresolved issues or relevant
+work in ﬂight; otherwise apply Equation (2), lowering the level by at most one
+8:
+After handback, RCS starts a new stage and recomputes its obligations and
+missing fresh witnesses; ESR updates matches
+9:
+RCS forms a goal and admissible execution bundles from current gaps and selects
+a bundle using Equation (3) and the tie-breaking and fallback rules
+10:
+As personnel and machines become available, RCS dispatches reviews and
+admissible actions with satisﬁed prerequisites; developers return semantic
+judgments and tools return execution results
+11:
+if no action was dispatched then
+12:
+if a result is pending or the necessary personnel, materials, and resources can be
+obtained within budget then
+13:
+Wait
+14:
+else
+15:
+Record the blockage and end the task as incomplete
+16:
+end if
+17:
+end if
+18: end while
+19: On budget exhaustion, record unmet obligations; output status and traces
+sessions. Before dispatching further work, RCS checks prerequisites and per-
+missions and then selects actions using the cost rule below.
+18
+
+===== PAGE 19 =====
+3.3.3. Scheduling Execution
+RCS ﬁrst reviews unresolved issues, then completes work required for
+handback, and ﬁnally addresses remaining repair requirements.
+For the
+current goal zt, it starts with the actions speciﬁed by conﬁrmed support
+templates and recursively adds outstanding prerequisites to form execution
+bundles. Admissible bundles compared on cost must serve the same target
+and purpose, with equivalent input assertions, applicability conditions, and
+acceptance requirements. These bundles form the candidate set Bt(zt). Sub-
+ject to prerequisites and permissions, RCS selects the bundle with the lowest
+total estimated human time and weighted machine time:
+B⋆
+t = arg
+min
+B∈Bt(zt)
+X
+a∈Pendingt(B)
+h
+bHt(a) + λc
+Mt(a)
+i
+.
+(3)
+Here Pendingt(B) denotes deduplicated pending actions, bHt and c
+Mt are
+estimated human and machine minutes, and λ sets the trade-oﬀ. RCS reuses
+valid prerequisites and counts shared preparation and requests already dis-
+patched only once. We used λ = 0.1 and estimated costs from the mean of
+complete timing records for actions started, including eﬀort spent on failures
+and before budget termination; estimates remained ﬁxed during evaluation.
+If any alternative lacks an estimate or has fewer than 20 calibration records,
+the entire group falls back to the template order in Table 1. Ties follow the
+same order and then a stable identiﬁer.
+Table 1: Estimated action costs.
+Action
+Estimated human
+time (min)
+Estimated machine
+time (min)
+Search
+0.3
+0.2
+Reproduce
+0.7
+1.6
+Edit
+1.4
+3.2
+Targeted check
+0.5
+1.1
+Regression check
+0.8
+4.6
+Assemble review materials
+1.1
+0.6
+4. Evaluation
+Our primary outcomes are repair success rate and mean active developer
+time per attempt. As in the formative study, active developer time includes
+19
+
+===== PAGE 20 =====
+reading, thinking, and acting, but excludes time spent solely waiting. The
+ﬁrst three research questions concern initial delegation, continued applicabil-
+ity of evidence, and when to change control and schedule subsequent actions.
+The fourth compares the complete framework with other methods on held-
+out tasks. Developers who did not participate in the repairs also inspected
+the process records to assess whether incoming developers could verify earlier
+work.
+• RQ1: Initial delegation. Compared with starting every task in the
+same mode, does choosing the initial mode from task materials with CAR
+improve repair success or reduce active developer time?
+• RQ2: Evidence reuse. Compared with other methods, does ESR more
+accurately retain evidence that still supports current judgments or veriﬁ-
+cation, and does it reduce active developer time over the entire repair?
+• RQ3: Adjusting delegation during repair. Compared with allow-
+ing only greater human involvement or removing selected rules, does RCS
+reduce repair time by adjusting delegation and scheduling subsequent ac-
+tions? Do its rules for requesting developer intervention and allowing the
+agent to proceed improve repair success?
+• RQ4: Overall performance. Compared with other methods, does the
+complete framework achieve better repair outcomes with less developer
+time on held-out tasks, and can incoming developers verify the repair
+records more eﬃciently?
+We abbreviate SWE-bench-Live (Zhang et al., 2025) and SWE-bench
+Veriﬁed (Chowdhury et al., 2024) as Live and Veriﬁed, respectively. A task
+is a defect to repair; a session is one complete attempt under a particular
+conﬁguration, so a task can yield multiple sessions. RQ1–RQ3 examine the
+modules on the same tasks and share the 120 complete-framework sessions;
+controls ran separately. A separate set of tasks was held out from preliminary
+studies and tuning. On these tasks, RQ2 compares two ways of assessing
+evidence reuse, and RQ4 compares the complete framework with other repair
+methods.
+These comparisons use the same defect list but separate runs.
+Counts are deduplicated by task and session identiﬁer.
+20
+
+===== PAGE 21 =====
+4.1. Repair Tasks
+We selected tasks from ﬁxed releases of Live and Veriﬁed: 552 tasks
+across 12 repositories, allocated as in Table 2.
+The four stages were the
+formative study, internal tuning, module evaluation (the internal mechanism
+study), and independent evaluation on held-out tasks. Each defect counted
+once regardless of the number of attempts. Eligibility required a restorable
+execution environment and a targeted test that exposed the original defect;
+the reference ﬁx also had to pass targeted and regression tests. The materials
+and expected behavior were checked by 2 reviewers. Tasks from the same
+repository, as well as related tasks from the same source, stayed in the same
+stage. The task list was ﬁxed before evaluation.
+Table 2: Allocation of repair tasks by study stage.
+Stage
+Dataset Repositories (task counts)
+Total
+Formative study
+Live
+matplotlib (60), xarray (60)
+120
+Internal tuning
+Live
+pylint (24)
+24
+Internal mechanism study Live
+sphinx (60), pdm (60)
+120
+Independent evaluation
+Live
+conan (72), python-babel (72), falcon
+(72)
+216
+Independent evaluation
+Veriﬁed django (24), scikit-learn (24), sympy
+(12), pytest (12)
+72
+We grouped tasks by the materials supplied before repair to study how
+the amount of context aﬀects delegation. The low-context group received
+only basic task materials; the high-context group also received repository
+structure and testing instructions. Within each repository, tasks were paired
+by test runtime, issue description length, and module size before random
+assignment to material conditions. All methods received the same materials
+for a given task, and the developer and agent received identical materials.
+The materials came from a ﬁxed issue description and the pre-repair code
+version; participants could not see the reference ﬁx, subsequent discussion,
+or hidden tests.
+To check whether the extra instructions helped developers understand
+the repository, we administered a pretest after supplying basic materials and
+a posttest after initial reading but before the ﬁrst independent search. Both
+asked participants to locate relevant modules and visible test entry points
+and explain dependencies between interfaces; scores were the proportion of
+21
+
+===== PAGE 22 =====
+correct answers.
+Participants received no hints or feedback, and reading
+and answering counted toward active developer time. Pretest accuracy was
+similar between groups. After reading, accuracy on Live tasks was 37.7% in
+the low-context group and 79.3% in the high-context group.
+4.2. Common Experimental Setup
+4.2.1. Execution Environment
+All repair comparisons used OpenHands 0.50.0 (Wang et al., 2025)
+with gpt-5.6-luna (reasoning=medium) and the same types of tools. Each
+method started a given task from the same code version and materials. Each
+session had a 75-minute limit, a model budget of 120 000 tokens, and a cost
+ceiling of US$5. Exhausting any budget ended the session.
+4.2.2. Participants
+All participants received the same training; 60 took part in the formative
+study and 120 in the internal mechanism study. The independent evaluation
+involved 180 participants on Live and 144 on Veriﬁed. Some took part in
+multiple stages. Task assignment and method order were balanced by de-
+velopment experience and pre-task familiarity. Each participant worked on
+distinct defects, and diﬀerent participants attempted the same task under
+diﬀerent methods.
+4.2.3. Comparison Methods
+The overall evaluation compared the complete framework with seven ref-
+erence methods. Under ﬁxed AI-led control, the developer provided the ma-
+terials and initiated repair, then intervened only to check the submission.
+Fixed shared control required plan conﬁrmation before the ﬁrst edit, renewed
+conﬁrmation for scope revisions, and participation in submission veriﬁcation.
+Under ﬁxed human-led control, the developer authorized each action individ-
+ually. Under developer choice, developers selected both the initial mode and
+subsequent adjustments themselves. RQ1–RQ3 used additional controls to
+examine individual modules.
+We adapted three published methods to the common tools and budgets
+without adding ESR or RCS rules. SWE-agent (Yang et al., 2024) searches
+and edits the repository autonomously and tests its edits; HULA (Tak-
+erngsaksiri et al., 2025) iterates after human review of plans and code. Re-
+HAC (Feng et al., 2024) selects the next actor from previous actions and
+observations, using Llama-2-7b-hf to choose a person or the agent. Training
+22
+
+===== PAGE 23 =====
+materials came from the 120 formative tasks: humans and agents continued
+repairs from the same states with the same remaining budgets, yielding 960
+paired records. Training accounted for repair success and the cost of hu-
+man actions. We used only the 24 tuning tasks to select a saved checkpoint
+and used it throughout evaluation. Online selection and execution counted
+toward the common budget; oﬄine training was accounted for separately.
+4.2.4. Evaluation Metrics
+All repair comparisons used complete repair success rate and mean active
+developer time as primary outcomes. A patch counted as successful only if
+it passed both the original benchmark tests and independent hidden tests.
+Independent personnel wrote hidden tests from task requirements, checked
+them, and froze them before the sessions. Both metrics include all sessions,
+including failures and budget terminations. RQ1 evaluates the initial mode
+selected by CAR, RQ2 evaluates full ESR, and RQ3 and RQ4 evaluate the
+complete framework.
+Success-rate diﬀerences are expressed in percentage
+points, subtracting the control rate from the rate for the method under eval-
+uation.
+Active developer time runs from delivery of materials until submission or
+termination and includes reading, thinking, repair actions, and checking and
+updating evidence records. Within-session handoﬀs count toward this time;
+the separate examination of records by other developers in RQ4 is timed sep-
+arately. We checked activity intervals against logs and synchronized video,
+counted overlaps only once, and excluded pure waiting and non-task activ-
+ity. Human time saved is the control’s mean active developer time minus
+that of the evaluated method, in minutes; a positive value favors the evalu-
+ated method. We also report machine runtime and elapsed time from repair
+initiation to termination (end-to-end time).
+4.2.5. Human Annotation
+Two researchers who did not participate in the sessions independently
+read the original materials available at decision time. They annotated col-
+laboration activities and signals warranting human review, checked evidence
+records, and assessed the grounds for returning more work to the agent. They
+were blinded to method names, system-ﬂagged candidates and thresholds,
+system judgments about evidence applicability, and ﬁnal repair outcomes.
+For a transfer from human-led to shared or shared to AI-led control, they la-
+beled the grounds suﬃcient if every required judgment and veriﬁcation had
+23
+
+===== PAGE 24 =====
+current valid evidence, and insuﬃcient if the record established that nec-
+essary grounds were missing. If incomplete records precluded a judgment,
+they labeled the case insuﬃcient material. A third researcher adjudicated
+disagreements. RQ2 and RQ3 share the handback annotations for the com-
+plete framework; agreement and unweighted Cohen’s κ use the three labels
+before adjudication.
+4.3. RQ1: Choosing the Initial Mode from Task Materials
+Motivation. CAR uses the task materials to decide who leads initially.
+With limited materials, conﬁrmation of the plan under shared control can
+help establish the repair direction. With additional repository structure and
+testing instructions, an AI-led start may reduce developer eﬀort.
+Unlike
+the formative study, which ﬁxed delegation throughout each attempt, RQ1
+compares success rates and active developer time when later adjustments
+are allowed. All groups use ESR to check whether evidence still supports
+current judgments or veriﬁcation and RCS to adjust control under identical
+rules; only the initial mode varies.
+Dataset. We used the 120 module-evaluation tasks in Table 2, with 60
+tasks in each context condition. Three controls started in AI-led, shared,
+or human-led mode, while CAR chose the starting mode from the materials.
+CAR matched the shared-control start under low context and the AI-led start
+under high context. RQ1 pools sessions with identical starting modes: the
+low-context shared and high-context AI-led starts each represent 120 sessions
+on the corresponding 60 tasks, with two attempts per task. Each remaining
+start represents 60 sessions within its material condition. Subsequent module
+comparisons use only the original 120 CAR sessions.
+Metrics.
+RQ1 compares repair success and active developer time as
+speciﬁed in Section 4.2.4. The primary contrasts are shared versus AI-led
+starts under low context and AI-led versus shared starts under high context.
+Within each condition, we subtract the shared-start success rate from the
+AI-led rate. We compare these diﬀerences across conditions to explore how
+the materials aﬀect relative performance.
+Results. In both material conditions, the starting mode CAR selected
+had the highest observed success rate and shortest mean active developer
+time (Figure 5).
+With basic materials alone, shared starts succeeded in
+84.2% of sessions versus 65.0% for AI-led starts. With additional repository
+and testing instructions, AI-led starts succeeded in 95.8% versus 81.7% for
+24
+
+===== PAGE 25 =====
+shared starts. From low to high context, the AI-led minus shared success-rate
+diﬀerence increased by 33.3 percentage points.
+Under low context, the observed success rate was 19.2 percentage points
+higher for shared starts than for AI-led starts. Developers also spent 2.4 fewer
+minutes per attempt on average with shared starts. Under high context, AI-
+led starts had a 14.2-point advantage in observed success over shared starts.
+Developers spent 5.8 fewer minutes per attempt on average with AI-led starts
+in that condition.
+Low context
+High context
+50
+60
+70
+80
+90
+100
+Success rate (%)
+65.0
+95.8
+84.2
+81.7
+75.0
+86.7
+(a) Success rate
+Low context
+High context
+10
+15
+20
+25
+30
+35
+Mean time (min)
+23.5
+13.4
+21.1
+19.2
+30.4
+27.1
+(b) Human active time
+AI-led
+start
+Shared control
+start
+Human-led
+start
+Figure 5: Three initial delegation modes under two material conditions: (a) complete
+repair success and (b) mean active developer time. Shared starts under low context and
+AI-led starts under high context each pool 120 sessions; each other mode has 60 sessions
+within its condition. Only the starting mode was ﬁxed; all groups could adjust delegation
+during repair.
+Answer to RQ1. In this exploratory comparison, CAR selected the
+starting mode with the highest observed success and shortest mean active
+developer time in each condition. With only basic materials, shared starts
+achieved 84.2% success versus 65.0% for AI-led starts. With additional repos-
+itory and testing instructions, AI-led starts achieved 95.8% versus 81.7% for
+shared starts. In the latter condition, AI-led starts also saved an average of
+5.8 developer minutes. The starting mode with higher observed success dif-
+fered between conditions, supporting the rationale for material-based initial
+delegation.
+4.4. RQ2: Deciding Which Evidence Remains Applicable During Repair
+Motivation.
+When code, the test environment, or approved scope
+changes, earlier test results and human judgments may retain only some
+of their original uses. ESR tracks these changes and checks which records
+still support current judgments and which need rechecking. RQ2 compares
+the eﬀects of diﬀerent approaches on success and active developer time over
+25
+
+===== PAGE 26 =====
+complete attempts. We also examine whether the system identiﬁes situations
+requiring human review, stops using invalid support, and retains applicable
+evidence. Finally, we test evidence-update rules on speciﬁed event sequences
+with the judgments each record can support deﬁned in advance.
+All groups use the same CAR and RCS and diﬀer only in how they de-
+termine whether evidence can be reused. Full ESR tracks both execution
+conditions, such as code and tests, and judgment premises, such as behav-
+ioral requirements and approved scope, updating the judgments each record
+can support. For example, even without a change in code or test environ-
+ment, revising the permitted scope may make the previous approval inap-
+plicable to the next edit. Developers check record-to-requirement mappings
+and add omissions. The primary control combines automated dependency
+tracking with manual review of prior judgments. Software tracks changes in
+execution dependencies and ﬂags results for retesting; the developer checks
+whether original behavioral requirements or approvals have changed and de-
+cides whether old records still apply under the latest interpretation.
+The other controls use module-level deactivation and manual record-by-
+record updating, respectively. The former disables relevant evidence for af-
+fected modules and has the developer recheck which records support which
+judgments. The latter supplies version and dependency information to the
+developer, who assesses applicability and updates each record.
+All four
+groups use the same review-signal thresholds, acceptance requirements, per-
+missions, and budgets; the controller chooses its next action using the evi-
+dence deemed applicable by each group.
+Dataset.
+The internal comparison used the same 120 tasks as RQ1,
+with 60 tasks in each material condition and 120 repairs per group. Full
+ESR shared the complete-framework sessions with RQ1 and RQ3; the other
+three groups ran separately. The 120 participants were randomized within
+strata deﬁned by experience and familiarity, with execution order balanced.
+Diﬀerent participants ran diﬀerent conﬁgurations on a given task, and no
+participant attempted the same defect twice.
+On held-out tasks, we compared full ESR with the primary control again
+on 216 Live and 72 Veriﬁed defects. This comparison tested whether the
+internal observations extended to other tasks.
+Conﬁgurations were ﬁxed
+before evaluation, and each task had 3 attempts per conﬁguration by diﬀerent
+participants. These sessions ran separately from RQ4.
+The process analysis reused the 120 complete-framework sessions, anno-
+tated as in Section 4.2.5. At prespeciﬁed points, annotators judged whether
+26
+
+===== PAGE 27 =====
+review was warranted from the materials then visible and compared those
+judgments with the system signals.
+We also sampled 5 evidence records
+uniformly from each session, or all records if fewer were available. The anno-
+tators independently listed the judgments or veriﬁcation requirements each
+record could support, including mappings the system had missed. A third
+researcher adjudicated disagreements. These annotations served only for ret-
+rospective checks; an unlisted mapping did not count as an omission if other
+valid evidence already suﬃced for the same requirement.
+We also tested evidence updates and handback rules in prespeciﬁed sce-
+narios. Each scenario involved one repair target, with the required supporting
+evidence speciﬁed for each requirement in advance. We enumerated diﬀerent
+orderings of approvals, veriﬁcation, version changes, and other events, includ-
+ing delayed and duplicate returns. One conﬁguration supplied all required
+evidence links; the other had an explicitly missing veriﬁcation item.
+Metrics.
+Repair comparisons used the success rate and mean active
+developer time deﬁned in Section 4.2.4. Time spent checking and updating
+evidence, as well as rework, counted toward the complete attempt.
+The
+internal comparisons were exploratory. On held-out tasks, we compared full
+ESR with the primary control separately on Live and Veriﬁed.
+The process analysis examined whether the system recognized situations
+requiring review, identiﬁed evidence-to-judgment links, and updated applica-
+bility correctly. Review-signal precision is the proportion of emitted signals
+that truly required review; recall is the proportion of situations requiring
+review that the system detected. For evidence links, we counted the required
+links identiﬁed by category against the annotators’ judgments and measured
+the error proportion among links proposed by the model and among those re-
+maining after developer checks. We separately measured coverage of links in-
+volving judgment premises. We also counted requirements the system marked
+unmet despite suﬃcient support according to the annotators.
+For the same actions and events, we compared how full ESR and module-
+level deactivation judged earlier records. False deactivation means discarding
+evidence for a judgment it still supports; false retention means continuing
+to use evidence for a judgment it no longer supports.
+By allowing each
+indeterminate record to be either applicable or invalid, we computed the
+lowest and highest possible proportions for each error type. In prespeciﬁed
+scenarios, we also compared incremental updating of aﬀected evidence after
+each event against recomputation from all original records. We checked the
+results item by item: which evidence remained usable, at which stage its
+27
+
+===== PAGE 28 =====
+originating action started, and whether the system permitted more work to
+be delegated to the agent.
+Results. In the exploratory internal comparison, full ESR achieved a
+higher repair success rate than the primary control with less developer eﬀort
+(Table 3). Observed success was 12.5 percentage points higher. Mean active
+developer time was 3.6 minutes lower.
+Developer time included evidence
+checks, updates, and rework in both groups.
+Table 3: Repair success and active developer time by evidence-update method. The last
+two columns give the success-rate gain and developer time saved by full ESR relative to
+each control.
+Update method
+Success (%)↑
+(count)
+Developer
+time (min)↓
+Success
+gain (pp)
+Time saved
+(min)↑
+Full ESR
+90.0 (108)
+17.4 Reference
+Reference
+Module deactivation
+74.2 (89)
+23.8
++15.8
+6.4
+Dependency tracking +
+manual review
+77.5 (93)
+21.0
++12.5
+3.6
+Manual updates
+76.7 (92)
+25.6
++13.3
+8.2
+On held-out Live tasks, full ESR saved 3.9 developer minutes per attempt
+on average relative to dependency tracking with manual review (Table 4).
+The observed success rate was 6.5 percentage points higher with full ESR.
+On Veriﬁed, developers spent 3.6 fewer minutes per attempt on average with
+full ESR. Its observed success rate was 15.3 percentage points higher than
+the control’s.
+Table 4: Evidence-update methods on held-out tasks. The ﬁnal column reports full ESR
+minus control for success (percentage points) and control minus full ESR for developer
+time (minutes).
+Dataset Metric
+Full ESR
+Dependency
+tracking
++ manual review
+Diﬀerence
+Live
+Repair success (%)↑
+(successes/sessions)
+85.3 (553/648)
+78.9 (511/648)
++6.5
+Developer time (min)↓
+17.6
+21.5
+3.9
+Veriﬁed Repair success (%)↑
+(successes/sessions)
+79.2 (171/216)
+63.9 (138/216)
++15.3
+Developer time (min)↓
+17.6
+21.2
+3.6
+28
+
+===== PAGE 29 =====
+The four review signals represented search dispersion, repeated hypothesis
+rejection, scope drift, and inconsistency between observations and expected
+behavior.
+Precision ranged from 80.7% to 92.0%, and recall from 78.8%
+to 90.1%. The checks covered 24480 observation windows; 100 could not
+be classiﬁed as requiring review or not and were excluded from precision
+and recall. The available aggregate does not specify whether multiple signal
+checks at the same time counted as one window or separately, so the number
+of distinct observation times cannot be inferred. In 42 sessions, a premise
+of an earlier judgment became invalid; in 24 of these, execution conditions
+such as code and tests remained valid. These 24 cases show why checking
+execution conditions alone misses judgments that warrant reconsideration.
+Annotators independent of the repairs identiﬁed 1200 required evidence
+links from the original materials. The model found 1140; after developers
+checked the mappings and added omissions, the total rose to 1170. Coverage
+rose from 95.0% to 97.5%, while the error proportion among listed links fell
+from 5.0% to 1.0% (Table 5). For another 24 unregistered links, the mate-
+rials did not establish whether they were required. Treating all of them as
+required or all as unnecessary left post-check coverage at or above 95.6%.
+Judgments used only the materials visible at the time; checking and supple-
+menting links took developers an average of 1.3 minutes per repair, included
+in active developer time.
+Table 5: Evidence-to-judgment links before and after developer checks.
+Metric
+Model proposals
+After developer
+checks
+Required links covered (%)↑
+95.0 (1140/1200) 97.5 (1170/1200)
+Required premise links covered (%)↑
+93.8 (450/480)
+96.3 (462/480)
+Errors among listed links (%)↓
+5.0 (60/1200)
+1.0 (12/1182)
+Supported requirements marked unmet (%)↓
+N/A
+5.0 (24/480)
+Developer check time (min/session)
+N/A
+1.3
+Of 600 sampled records, 396 still supported the original judgment, 180 no
+longer applied, and 24 were indeterminate because materials were insuﬃcient.
+Given identical actions and event sequences, full ESR retained more appli-
+cable records than module-level deactivation. Of the 396 applicable records,
+the methods falsely deactivated 20 and 90, respectively (5.1% versus 22.7%).
+Including indeterminate records, the upper bound on false deactivation with
+full ESR was 7.4%, still below the lower bound of 22.2% for module-level
+29
+
+===== PAGE 30 =====
+deactivation.
+Thus full ESR’s lower false-deactivation rate was robust to
+classiﬁcation of indeterminate records.
+Among the 180 records known to be invalid, full ESR falsely retained 12
+(6.7%). Module-level deactivation falsely retained 21 (11.7%). When the 24
+indeterminate records were also considered, the possible false-retention rates
+for the two methods overlapped. Across all records, the analysis therefore
+leaves open which method falsely retained a smaller proportion.
+In both conﬁgurations, with complete evidence links or one known missing
+check, the system’s judgments matched recomputation from all records for
+every event sequence. A missing required boundary check always prevented
+handback. We then removed two rules separately: one withdraws aﬀected
+support after its basis becomes invalid; the other checks the ﬁrst return
+from an action against its launch snapshot and the latest issue revision.
+Removing either rule produced a shortest erroneous handback sequence of
+5 events. Counting a duplicate return as fresh work in the current stage
+produced a shortest such sequence of 6 events. These tests verify the update
+and handback rules within the speciﬁed links and event space; the preceding
+human checks examine whether the system can identify the required links
+during real repairs.
+Answer to RQ2. Full ESR reduced active developer time over com-
+plete repairs and retained more evidence that still supported its original
+judgment. Against automated dependency tracking with manual judgment
+review, full ESR achieved 12.5 percentage points higher success on internal
+tasks and saved 3.6 developer minutes on average. On held-out Live and
+Veriﬁed tasks, it saved 3.9 and 3.6 minutes, respectively, including evidence
+updates and checks. Developer-checked records covered 97.5% of the links in-
+dependent annotators deemed required. Given the same actions and events,
+full ESR falsely deactivated 5.1% of still-applicable evidence versus 22.7%
+under module-level deactivation.
+4.5. RQ3: Adjusting Delegation During Repair
+Motivation. When the repair direction needs reconsideration, RCS in-
+volves the developer in the decision or gives the developer the lead. Once
+the developer completes and substantiates the agreed work, the system can
+delegate more to the agent, moving from human-led to shared or from shared
+to AI-led control. RCS also schedules authorized actions by estimated time.
+RQ3 explores how these rules aﬀect repair success and time. Researchers sep-
+arately assessed whether the records available at each handback supported
+30
+
+===== PAGE 31 =====
+the decision. With CAR, ESR, permissions, and budgets held ﬁxed, we varied
+only the following RCS rules.
+• One-way control. This group allowed only increases in human involve-
+ment. Even after the issue was resolved, the system could not move from
+human-led to shared or from shared to AI-led control.
+• No stage-completion witness. This group removed the requirement
+(N d
+t ) for records showing completion of the work agreed for the current
+stage before handback. In the complete framework, valid earlier records
+may support judgments but cannot alone establish completion of current-
+stage work.
+This control permitted handback whenever the remaining
+conditions held.
+• Fixed execution order. Like the complete framework, this group re-
+viewed disputes ﬁrst, completed handback work next, and addressed re-
+maining repair requirements last. Each action required authorization and
+satisﬁed prerequisites. For the same acceptance requirement, the com-
+plete framework scheduled admissible actions by estimated time, whereas
+this group used a predetermined order.
+• No increase in human responsibilities. Developers handled review
+issues within their current role; the system did not assign further judgment
+or veriﬁcation duties to them.
+Initial delegation, review requests, and
+handback conditions followed the complete framework, and disputed edits
+still had to pause.
+After a switch from AI-led to shared control, the developer must conﬁrm
+the plan before the ﬁrst edit in the new stage and again when the scope
+changes (Section 3.3). After a switch to human-led control, the developer
+must reassess the cause or specify the next permissible edits, then explain
+the expected behavior and its grounds before handback.
+Each change of
+control starts a stage for which RCS lists the required work.
+Preventing
+increased human involvement changes both the developer’s assigned work
+and the conditions for handback; the contrast therefore tests their joint eﬀect.
+Dataset. We used the same 120 internal tasks as RQ1 (Table 2). The
+complete framework reused existing sessions; the four controls ran separately.
+Diﬀerent participants handled the diﬀerent conﬁgurations for each task. Us-
+ing the annotation procedure in Section 4.2.5, researchers checked 168 hand-
+back decisions made by the complete framework across 96 sessions.
+31
+
+===== PAGE 32 =====
+Metrics. We used the success rate and active developer time deﬁned
+in Section 4.2.4. We also measured machine runtime and end-to-end time
+from repair initiation to termination. Each time measure is a mean across all
+sessions. Machine and end-to-end time savings are the corresponding control
+means minus the complete-framework means, in minutes.
+Researchers checked whether the records available at handback suﬃced
+for its direction. For human-led to shared control, they checked whether the
+developer documented the current diagnosis, intended behavior, and per-
+mitted next edits, with traceable grounds.
+For shared to AI-led control,
+they checked completion of the agreed stage work and passage of targeted
+and prescribed regression checks. They labeled a case suﬃcient when evi-
+dence supported all requirements, insuﬃcient when necessary evidence was
+demonstrably missing, and insuﬃcient material when missing records pre-
+vented judgment. We computed pre-adjudication agreement and unweighted
+Cohen’s κ from the two independent labels.
+Results. Relative to one-way control, allowing more work to return to
+the agent once agreed work was complete saved an average of 8.6 developer
+minutes (Figure 6). Repairs succeeded in 90.0% of sessions with the complete
+framework and 79.2% with one-way control.
+Relative to ﬁxed execution
+order, scheduling by estimated time reduced average machine runtime by 3.7
+minutes. End-to-end time was 6.8 minutes shorter on average.
+Separate comparisons tested two rules: requiring records of completed
+stage work before handback, and allowing developer duties and corresponding
+completion criteria to change when more human judgment is needed. Success
+was 90.0% for the complete framework, 72.5% without a stage-completion
+witness, and 70.0% when human responsibilities could not increase. The dif-
+ferences were 17.5 and 20.0 percentage points, respectively. These contrasts
+support checking completed work before handback and adjusting developer
+responsibilities when review is needed, respectively.
+Of 168 actual handbacks, 146 had suﬃcient grounds in the records avail-
+able at the time (86.9%; Table 6). Each direction had 73 suﬃciently sup-
+ported handbacks, with 92.9% agreement between independent annotators in
+both directions. Another 13 had insuﬃcient grounds, and 9 had insuﬃcient
+material for a judgment. Across 3 sessions, 4 handbacks used invalid records
+as valid evidence. Of these, 2 were among the 13 insuﬃciently supported
+events; in the other 2, independent valid evidence supported all requirements.
+Answer to RQ3. These exploratory comparisons suggest that adjust-
+ing delegation and the order of authorized actions can reduce repair time.
+32
+
+===== PAGE 33 =====
+60
+80
+100
+Rate (%)
+Full framework
+One-way control
+No completion record
+required for this stage
+Fixed action order
+No increase in
+human control
+90.0
+79.2
+72.5
+79.2
+70.0
+(a) Success rate
+10
+20
+30
+Active time (min)
+17.4
+26.0
+16.0
+20.0
+16.3
+(b) Human time
+20
+25
+30
+Run time (min)
+23.5
+23.0
+22.0
+27.2
+24.7
+(c) Machine time
+40
+50
+Time (min)
+42.0
+50.0
+39.5
+48.8
+41.4
+(d) End-to-end
+Figure 6: RCS rule comparisons. Panel (a) shows complete repair success; panels (b)–(d)
+show mean active developer time, machine runtime, and end-to-end time, respectively. All
+three times include every session.
+Table 6: Suﬃciency of the grounds available at handback.
+Direction
+Events
+Final counts: suﬃcient/
+insuﬃcient/
+insuﬃcient material
+Annotator
+agreement
+κ
+Human-led→shared
+84
+73/7/4
+92.9% (78/84)
+0.738
+Shared→AI-led
+84
+73/6/5
+92.9% (78/84)
+0.720
+Relative to one-way control, allowing handback after completion of agreed
+work saved an average of 8.6 developer minutes. Relative to a ﬁxed order,
+scheduling by estimated time saved 3.7 machine minutes and 6.8 minutes
+end to end on average. Requiring a record of completed stage work before
+handback yielded 17.5 percentage points higher success than removing that
+requirement. Increasing human involvement when needed and requiring de-
+velopers to discharge the corresponding duties before handback yielded 20.0
+points higher success than forbidding any increase in human responsibilities.
+4.6. RQ4: Performance of the Complete Framework on Held-Out Tasks
+Motivation. Whereas the ﬁrst three questions examine individual mod-
+ules, RQ4 evaluates the complete framework on held-out tasks. We compare
+success rates and active developer time across methods. Developers inde-
+pendent of the repairs also read the ﬁnal records from the framework or
+ReHAC and explained why work stopped, which requirements were veriﬁed,
+and which still lacked support. We compared the proportion of fully correct
+answers within the time limit and the mean scored time under a common
+rule: actual time for fully correct answers and 8 minutes for incorrect or
+33
+
+===== PAGE 34 =====
+incomplete answers. Repair and subsequent record checking were timed sep-
+arately.
+Dataset. We compared the complete framework and the seven reference
+methods in Section 4.2.3 on the held-out tasks in Table 2.
+On Live and
+Veriﬁed, each method attempted 216 and 72 repairs, respectively, yielding
+1728 and 576 sessions across methods. Here the three ﬁxed modes remained
+unchanged throughout repair. In RQ1, only the starting mode was ﬁxed,
+and later adjustments were permitted. Although scikit-learn appeared in the
+public case study, this evaluation used separately allocated tasks.
+Incoming developers checked all ﬁnal records from the complete frame-
+work and ReHAC on held-out tasks, including failures and budget termina-
+tions. A common interface provided the uncurated records and the same
+scope of original materials, hiding method names and ﬁnal repair outcomes.
+For Live, 36 people who had not participated in the original repairs completed
+432 checks; for Veriﬁed, 24 such people completed 144 checks. Diﬀerent peo-
+ple reviewed the two records for each defect, and no person checked a defect
+twice. Method presentation order was balanced.
+Metrics.
+We compared repair success and active developer time un-
+der the common budgets. The two primary comparisons were against ﬁxed
+shared control and HULA on Live.
+Other repair comparisons were ex-
+ploratory. We compared time saved within each material condition. Three
+sensitivity analyses resampled participants while holding tasks ﬁxed, adjusted
+for execution order and prior experience, or restricted the comparison to par-
+ticipants who had taken no part in the earlier studies.
+After reading a ﬁnal record, the incoming developer had to explain why
+repair stopped, how the original participant interpreted the requirements,
+and which changes had been conﬁrmed. They also identiﬁed the version tar-
+geted by each check, which evidence remained valid, and which requirements
+lacked support. Independent personnel constructed reference answers from
+the then-visible materials; questions, scoring, and comparisons were ﬁxed
+before checking. Each check had an 8-minute limit and counted as successful
+only if all required conclusions and the original records cited for them were
+correct. Correctly identifying a genuine lack of support also earned credit.
+For a successful check, the scored time T ⋆
+i was the actual response time. Any
+wrong answer or unﬁnished check scored 8 minutes, even if submitted early.
+Checking accuracy was the proportion of checks with all answers correct
+within the limit. We subtracted ReHAC’s checking accuracy from the frame-
+work’s accuracy to obtain the diﬀerence in percentage points. Time saved
+34
+
+===== PAGE 35 =====
+was the mean scored time for ReHAC minus that for the framework, in min-
+utes. We used 20,000 crossed resamples to account for tasks, original repair
+participants, and checkers. The two primary tests for reduced scored time,
+one on Live and one on Veriﬁed, each used a one-sided signiﬁcance level of
+0.025 after Bonferroni correction. Accuracy comparisons were exploratory.
+Results. On Live, the complete framework achieved the highest observed
+success among the compared methods (85.2%), with mean active developer
+time of 17.8 minutes (Figure 7). Under ﬁxed shared control, 75.9% of repairs
+succeeded and developers spent an average of 22.6 minutes per attempt. The
+observed success rate was 9.3 percentage points higher with the framework.
+Developers spent an average of 4.8 fewer minutes per attempt.
+50
+60
+70
+80
+90
+100
+Rate (%)
+Full framework
+Fixed AI-led
+Fixed shared
+Fixed human-led
+Developer choice
+SWE-agent
+HULA
+ReHAC
+85.2 (184)
+61.1 (132)
+75.9 (164)
+75.0 (162)
+74.1 (160)
+63.0 (136)
+76.4 (165)
+77.3 (167)
+77.8 (56)
+55.6 (40)
+69.4 (50)
+68.1 (49)
+66.7 (48)
+56.9 (41)
+68.1 (49)
+70.8 (51)
+(a) Success rate
+0
+10
+20
+30
+40
+Active time (min)
+17.8
+7.8
+22.6
+40.8
+18.4
+3.2
+21.0
+18.2
+18.2
+8.1
+22.9
+41.2
+18.8
+3.5
+21.4
+18.7
+(b) Human active time
+-10
+0
+10
+20
+30
+Full framework - comparator (pp)
+Fixed shared
+HULA
++9.3
++8.8
++8.3
++9.7
+(c) Success-rate difference
+0
+2
+4
+6
+8
+Comparator - full framework (min)
+4.8
+3.2
+4.7
+3.2
+(d) Human time saved
+SWE-bench-Live (n = 216)
+SWE-bench Verified (n = 72)
+Figure 7: Repair performance on held-out tasks. Panel (a) shows complete repair success,
+with counts in parentheses; (b) shows mean active developer time. Panels (c) and (d) show
+success-rate diﬀerences and developer time saved, respectively, for the complete framework
+relative to ﬁxed shared control and HULA. Each method ran 216 sessions on Live and 72
+on Veriﬁed; all sessions are included. Solid gray lines mark zero. The dashed green lines
+mark the maximum acceptable success decline in (c) (a diﬀerence of −3 percentage points)
+and the prespeciﬁed minimum mean saving in (d) (2 minutes).
+On Live, the framework’s observed success rate was 8.8 percentage points
+higher than HULA’s. Mean active developer time was 3.2 minutes shorter
+with the framework. Developers spent an average of 40.8 minutes per at-
+35
+
+===== PAGE 36 =====
+tempt under ﬁxed human-led control. In this exploratory comparison, the
+framework saved an average of 23.0 developer minutes per attempt.
+On Veriﬁed, the complete framework had the highest observed success
+rate (77.8%) and averaged 18.2 developer minutes. It saved 4.7 and 23.0
+minutes on average relative to ﬁxed shared and ﬁxed human-led control,
+respectively. Against HULA, the mean saving was 3.2 minutes. Observed
+success was 8.3 and 9.7 percentage points higher than ﬁxed shared control
+and HULA, respectively.
+Across the sensitivity analyses on Live, mean developer time was shorter
+with the framework than with ﬁxed shared control. The observed savings
+relative to HULA varied with the materials provided. Under high context
+on Live, developers spent 4.6 fewer minutes per attempt on average with
+the framework, compared with 1.8 fewer minutes under low context. Among
+participants who had taken no part in the formative study, tuning, or internal
+mechanism study, the mean saving relative to HULA on Live was 2.8 minutes.
+In timed record checks, fully correct answers scored actual response time,
+while incorrect or incomplete answers scored 8 minutes. Mean scored time
+with framework records was 1.72 minutes shorter on Live and 1.84 minutes
+shorter on Veriﬁed than with ReHAC records (Table 7). Both reductions were
+signiﬁcant after the prespeciﬁed Bonferroni correction. Observed checking
+accuracy with framework records was 90.7% and 90.3%, respectively. These
+rates were 10.2 and 13.9 percentage points higher than with ReHAC records.
+Table 7: Incoming developers’ answers using ﬁnal records from the complete framework
+or ReHAC. Fully correct checks scored actual time; incorrect or incomplete checks scored
+8 minutes.
+Dataset Metric
+Full
+framework
+ReHAC Diﬀerence
+Live
+Checking accuracy (%)↑
+(fully correct/checks)
+90.7 (196/216) 80.6 (174/216)
++10.2
+Scored time T ⋆(min)↓
+3.46
+5.18
+1.72
+Veriﬁed Checking accuracy (%)↑
+(fully correct/checks)
+90.3 (65/72)
+76.4 (55/72)
++13.9
+Scored time T ⋆(min)↓
+3.49
+5.33
+1.84
+Answer to RQ4. The framework achieved the highest observed repair
+success on both held-out sets: 85.2% on Live and 77.8% on Veriﬁed. On Live,
+mean developer time savings were 4.8 and 3.2 minutes against ﬁxed shared
+36
+
+===== PAGE 37 =====
+control and HULA. On Veriﬁed, the framework saved 4.7 and 23.0 minutes
+against ﬁxed shared and ﬁxed human-led control, respectively.
+Incoming
+developers using framework records had mean scored checking times 1.72
+and 1.84 minutes shorter than with ReHAC records on Live and Veriﬁed,
+respectively. This diﬀerence reﬂects both the time taken for correct answers
+and the rule assigning 8 minutes to incorrect or incomplete checks.
+5. Discussion
+5.1. Handback Depends on Which Responsibilities Have Been Fulﬁlled
+What can be returned to the agent depends on the responsibilities the de-
+veloper has discharged. After conﬁrming the repair direction, the developer
+can delegate implementation within the approved scope; a further move to
+AI-led control requires completion of the agreed stage work and veriﬁcation
+applicable to the current patch. Direction conﬁrmation and patch veriﬁcation
+thus require diﬀerent handback conditions: plan approval cannot substitute
+for subsequent veriﬁcation. In the exploratory RQ3 comparison, the frame-
+work required less developer time than one-way control, while removing the
+stage-completion witness resulted in lower repair success (Figure 6). These
+observations support reducing human involvement as responsibilities are ful-
+ﬁlled and retaining the grounds for stage completion. The process checks
+nevertheless identiﬁed insuﬃciently supported handbacks (Table 6); specify-
+ing conditions does not guarantee suﬃcient grounds for every handback.
+5.2. Conditions for Adoption
+Adoption depends on the repair success a team requires and the developer
+time it seeks to save. Relative to ﬁxed shared control, the framework’s ob-
+served success rates were 9.3 percentage points higher on Live and 8.3 points
+higher on Veriﬁed (Figure 7). Mean developer time savings were 4.8 and 4.7
+minutes per attempt, respectively. On Live, mean developer time with the
+framework (17.8 minutes) was closer to the means for HULA (21.0 minutes)
+and ReHAC (18.2 minutes) than to that for ﬁxed shared control (22.6 min-
+utes). Teams can measure both outcomes against their current workﬂow on
+representative tasks and judge the diﬀerences against their own requirements.
+Human cost should be assessed in the actual workﬂow. Active developer
+time here covers work within the repair session; scored time for independent
+handoﬀchecks is measured separately under the rules in Section 4.6. These
+37
+
+===== PAGE 38 =====
+measures cover diﬀerent activities and use diﬀerent scoring rules. A reduc-
+tion in scored checking time cannot be directly converted into actual handoﬀ
+time saved or added to repair time saved. In applications involving hand-
+oﬀs, evaluation should also check the correctness of handoﬀconclusions and
+include actual handoﬀwork and subsequent rework in total cost.
+5.3. Threats to Validity
+Internal validity. Unmeasured participant ability, continued learning,
+and root-cause clues in task materials may contribute to group diﬀerences.
+Hidden tests assess only the behavior they cover; passing them does not es-
+tablish that a patch is correct under all conditions (Qi et al., 2015). Silent
+reading and thinking may aﬀect active-time measurement, as may observa-
+tion eﬀects.
+Although method names were hidden in handoﬀchecks, re-
+viewers might have recognized methods from record formats, and process
+annotation was limited by the visible materials. Internal module compar-
+isons and small subgroup results are exploratory; associations in the process
+analysis are not causal conclusions.
+External validity. Tasks were limited to open-source Python defects
+with restorable environments, and the independent evaluation retained the
+same execution model and collaboration conditions. Performance with other
+execution models remains untested, as does generalization to other languages
+or enterprise projects. Some participants had taken part in earlier studies, so
+independent tasks do not constitute a replication in an entirely new popula-
+tion. Success rates for individual repositories may diﬀer from the aggregate
+rates. The handoﬀchecks were speciﬁc to our questions, time limit, and
+scoring rules; transfer to real handoﬀworkﬂows requires further validation.
+6. Related Work
+Automated program repair uses search, semantic analysis, or learning to
+generate candidate patches (Monperrus, 2018; Gazzola et al., 2019).
+For
+repository-level tasks, SWE-bench and SWE-bench-Live link real issue re-
+ports to repository versions and tests to assess whether patches resolve the
+reported problems (Jimenez et al., 2024; Zhang et al., 2025). SWE-agent
+and OpenHands let agents use tools to search code, edit ﬁles, and inspect
+execution results (Yang et al., 2024; Wang et al., 2025). For localization,
+AutoCodeRover retrieves code by class and method; Agentless narrows from
+ﬁles to edit locations, then ﬁlters patches with reproduction and regression
+38
+
+===== PAGE 39 =====
+tests (Zhang et al., 2024; Xia et al., 2025). For patch review, MAGIS uses
+a development agent to edit code and a quality assurance agent to review
+it and give feedback, while PatchPilot revises candidates using veriﬁcation
+results (Tao et al., 2024; Li et al., 2025). Qi et al. (2015) found that some
+patches pass existing tests by removing functionality, illustrating that what
+a passing test establishes depends on the behavior it covers.
+Human judgment during repair can supply behavioral requirements that
+tests do not express. LEARN2FIX presents outputs for given inputs, asks
+users whether the defect occurred, and learns from their labels to iden-
+tify defect-triggering inputs (Geethal et al., 2023). Mixed-initiative inter-
+action and adjustable autonomy address when a human should take over a
+task (Horvitz, 1999; Scerri et al., 2002). HULA asks developers to review or
+revise a coding plan and then give feedback on generated code (Takerngsak-
+siri et al., 2025). ReHAC incorporates task reward and human intervention
+cost in policy learning and uses previous actions and observations to select
+the next actor (Feng et al., 2024). Our RCS determines what work can be
+returned from the responsibilities completed during the current stage. Con-
+ﬁrmation of diagnosis and scope permits bounded implementation, whereas
+moving from shared to AI-led control additionally requires targeted and re-
+gression results for the artifact produced in that stage.
+Human review also depends on developers knowing when to trust system
+recommendations. Work on trust and automation bias argues that reliance
+on automation should match its actual capabilities (Lee and See, 2004; Para-
+suraman and Manzey, 2010). In the decision tasks studied by Bansal et al.
+(2021), adding explanations to system recommendations made participants
+more likely to accept even incorrect advice, without signiﬁcantly improving
+team accuracy. In maze experiments, Vasconcelos et al. (2023) found that
+explanations were more helpful in reducing reliance on incorrect advice when
+verifying advice took less eﬀort than solving the problem independently. In
+our setting, developers must check whether earlier scope approval still ap-
+plies to the current issue revision; our measure of developer eﬀort therefore
+includes checking and rework.
+Whether a record can be reused depends on which changes aﬀect its con-
+clusion.
+Ekstazi selects tests to rerun based on ﬁles accessed during test
+execution; ﬁne-grained veriﬁcation caching uses call and control-ﬂow graphs
+to reuse unaﬀected results; incremental builds use task dependencies to deter-
+mine what to redo (Gligoric et al., 2015; Leino and Wüstholz, 2015; Mokhov
+et al., 2018). Truth maintenance systems record the reasons for accepting a
+39
+
+===== PAGE 40 =====
+judgment, and assumption-based systems track the combinations of assump-
+tions under which a conclusion holds (Doyle, 1979; de Kleer, 1986); PROV-
+DM describes derivation, revision, and invalidation of entities (Moreau and
+Missier, 2013). ESR distinguishes the consequences of changes by repair tar-
+get, evidence purpose, and issue revision. A failure reproduced on the base
+version can still support diagnosis, while accepting the modiﬁed patch re-
+quires veriﬁcation on the current version. If code is unchanged but a newly
+discovered interface contract conﬂicts with an earlier interpretation, RCS
+asks the developer to reconsider approvals that relied on it. On independent
+tasks, we compare full ESR with ﬁne-grained dependency maintenance plus
+human review in terms of repair quality and developer time, keeping the
+executor, delegation rules, and acceptance criteria ﬁxed.
+7. Conclusion
+We presented an adaptive delegation framework for repository-level
+bug repair that adjusts responsibilities as the evidence underlying a repair
+changes.
+At startup, CAR chooses the initial mode from the available
+context. During repair, ESR maintains applicable evidence, distinguishing
+retesting after code changes from human review when judgment premises
+change.
+RCS uses this distinction to schedule human involvement and
+returns control to the agent when the corresponding responsibilities and
+handback conditions have been met.
+On independent tasks with CAR and RCS ﬁxed, full ESR achieved higher
+observed repair success than ﬁne-grained dependency tracking with manual
+review. The diﬀerences were 6.5 percentage points on SWE-bench-Live and
+15.3 points on SWE-bench Veriﬁed. Mean developer time savings were 3.9
+and 3.6 minutes, respectively. The complete framework achieved 85.2% re-
+pair success on Live. Against ﬁxed shared control and HULA, it saved an
+average of 4.8 and 3.2 developer minutes, respectively. On both independent
+task sets, framework records yielded shorter scored times for timed hand-
+oﬀchecks than ReHAC records. These results support adjusting delegation
+according to evidence applicability and retaining veriﬁable grounds for sub-
+sequent handoﬀs.
+Acknowledgments
+This work was supported in part by the National Natural Science Foun-
+dation of China under Grant No. 62562038 and in part by the Gan Po Talent
+40
+
+===== PAGE 41 =====
+Support Program-Academic and Technical Leaders Training Program in Ma-
+jor Disciplines of Jiangxi Province under Grant No. 20243BCE51007.
+Declaration of generative AI and AI-assisted technologies in the
+manuscript preparation process
+The authors acknowledge the use of ChatGPT for language reﬁnement
+during manuscript preparation. All ﬁnal content was reviewed and approved
+by the authors.
+References
+Moreau, L., Missier, P. (Eds.), 2013. PROV-DM: The PROV Data Model.
+W3C Recommendation. URL: https://www.w3.org/TR/2013/REC-pro
+v-dm-20130430/. 30 April 2013.
+Bansal, G., Wu, T., Zhou, J., Fok, R., Nushi, B., Kamar, E., Ribeiro, M.T.,
+Weld, D.S., 2021. Does the Whole Exceed its Parts? The Eﬀect of AI
+Explanations on Complementary Team Performance, in: Proceedings of
+the 2021 CHI Conference on Human Factors in Computing Systems, pp.
+1–16. doi:10.1145/3411764.3445717.
+Becker, J., Rush, N., Barnes, E., Rein, D., 2025. Measuring the impact of
+early-2025 AI on experienced open-source developer productivity. URL:
+https://arxiv.org/abs/2507.09089, doi:10.48550/arXiv.2507.0908
+9, arXiv:2507.09089.
+Van den Bossche, J., 2018a. add check for assume_ﬁnite conﬁg. GitHub
+Commit 891f244. URL: https://github.com/scikit-learn/scikit-l
+earn/commit/891f24440ad834fb3968876f446bb74ea0903725. septem-
+ber 12, 2018. Accessed 2026-10-09.
+Van den Bossche, J., 2018b. BUG: always raise on NaN in OneHotEncoder
+for object dtype data. GitHub Commit 7cb8ad4. URL: https://gith
+ub.com/scikit-learn/scikit-learn/commit/7cb8ad48a5202ffa79
+218b66a331164b9c5716bc. initial patch, September 7, 2018. Accessed
+2026-10-09.
+41
+
+===== PAGE 42 =====
+Chowdhury, N., Aung, J., Chan, J.S., Jaﬀe, O., Sherburn, D., Starace, G.,
+Mays, E., Dias, R., Aljubeh, M., Glaese, M., Jimenez, C.E., Yang, J., Ho,
+L., Patwardhan, T., Liu, K., Madry, A., 2024. Introducing SWE-bench
+Veriﬁed. OpenAI. URL: https://openai.com/index/introducing-swe
+-bench-verified/. accessed 2026-09-30.
+Doyle, J., 1979. A Truth Maintenance System. Artiﬁcial Intelligence 12,
+231–272. doi:10.1016/0004-3702(79)90008-0.
+Feng, X., Chen, Z.Y., Qin, Y., Lin, Y., Chen, X., Liu, Z., Wen, J.R., 2024.
+Large Language Model-based Human-Agent Collaboration for Complex
+Task Solving, in: Findings of the Association for Computational Linguis-
+tics: EMNLP 2024, Association for Computational Linguistics. pp. 1336–
+1357. URL: https://aclanthology.org/2024.findings-emnlp.72/,
+doi:10.18653/v1/2024.findings-emnlp.72.
+Gazzola, L., Micucci, D., Mariani, L., 2019. Automatic Software Repair: A
+Survey. IEEE Transactions on Software Engineering 45, 34–67. doi:10.1
+109/TSE.2017.2755013.
+Geethal, C., Böhme, M., Pham, V.T., 2023. Human-in-the-loop automatic
+program repair. IEEE Transactions on Software Engineering 49, 4526–
+4549. URL: https://doi.org/10.1109/TSE.2023.3305052, doi:10.110
+9/TSE.2023.3305052.
+GitHub Staﬀ, 2026. Octoverse: Commits, pushes, reach new highs in 2026 as
+developers build with agents. The GitHub Blog. URL: https://github
+.blog/news-insights/octoverse/octoverse-commits-pushes-reach
+-new-highs-in-2026-as-developers-build-with-agents/. published
+October 28, 2026. Accessed 2026-11-05.
+Gligoric, M., Eloussi, L., Marinov, D., 2015. Practical Regression Test Se-
+lection with Dynamic File Dependencies, in: Proceedings of the 2015 In-
+ternational Symposium on Software Testing and Analysis, Association for
+Computing Machinery. pp. 211–222. doi:10.1145/2771783.2771784.
+Horvitz, E., 1999. Principles of Mixed-Initiative User Interfaces, in: Proceed-
+ings of the SIGCHI Conference on Human Factors in Computing Systems,
+Association for Computing Machinery. pp. 159–166. doi:10.1145/302979
+.303030.
+42
+
+===== PAGE 43 =====
+Jimenez, C.E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., Narasimhan,
+K.R., 2024.
+SWE-bench:
+Can Language Models Resolve Real-World
+GitHub Issues?, in: The Twelfth International Conference on Learning
+Representations. URL: https://openreview.net/forum?id=VTF8yNQM
+66.
+jnothman, 2018. Review comment on the ﬁnite-input conﬁguration in pull
+request #12033. GitHub Review Comment. URL: https://github.com
+/scikit-learn/scikit-learn/pull/12033#discussion_r216127411.
+september 8, 2018. Accessed 2026-10-09.
+jorisvandenbossche, 2018a. BUG: always raise on NaN in OneHotEncoder
+for object dtype data. GitHub Pull Request #12033. URL: https://gith
+ub.com/scikit-learn/scikit-learn/pull/12033. merged September
+13, 2018. Accessed 2026-10-09.
+jorisvandenbossche, 2018b.
+BUG: OneHotEncoder(string values) handles
+NaN as category on transform step. scikit-learn, GitHub Issue #12018.
+URL: https://github.com/scikit-learn/scikit-learn/issues/12
+018. accessed 2026-10-08.
+Kheliﬁ, S., Ouni, A., Khemaja, M., 2026.
+Behind agentic pull requests:
+An empirical study on developer interventions in AI agent-authored pull
+requests, in: Proceedings of the 23rd International Conference on Mining
+Software Repositories, Association for Computing Machinery. pp. 842–846.
+URL: https://doi.org/10.1145/3793302.3793586, doi:10.1145/3793
+302.3793586.
+de Kleer, J., 1986. An Assumption-Based TMS. Artiﬁcial Intelligence 28,
+127–162. doi:10.1016/0004-3702(86)90080-9.
+Lee, J.D., See, K.A., 2004. Trust in Automation: Designing for Appropri-
+ate Reliance. Human Factors: The Journal of the Human Factors and
+Ergonomics Society 46, 50–80. doi:10.1518/hfes.46.1.50.30392.
+Leino, K.R.M., Wüstholz, V., 2015. Fine-Grained Caching of Veriﬁcation
+Results, in: Computer Aided Veriﬁcation, Springer. pp. 380–397. doi:10
+.1007/978-3-319-21690-4_22.
+Li, H., Tang, Y., Wang, S., Guo, W., 2025. PatchPilot: A Cost-Eﬃcient
+Software Engineering Agent with Early Attempts on Formal Veriﬁcation,
+43
+
+===== PAGE 44 =====
+in: Proceedings of the 42nd International Conference on Machine Learning,
+pp. 35922–35941. URL: https://proceedings.mlr.press/v267/li25c
+f.html.
+Mokhov, A., Mitchell, N., Peyton Jones, S., 2018. Build Systems à la Carte.
+Proceedings of the ACM on Programming Languages 2. doi:10.1145/32
+36774.
+Monperrus, M., 2018. Automatic Software Repair: A Bibliography. ACM
+Computing Surveys 51, 1–24. doi:10.1145/3105906.
+Parasuraman, R., Manzey, D.H., 2010. Complacency and Bias in Human Use
+of Automation: An Attentional Integration. Human Factors: The Journal
+of the Human Factors and Ergonomics Society 52, 381–410. doi:10.1177/
+0018720810376055.
+Qi, Z., Long, F., Achour, S., Rinard, M., 2015. An Analysis of Patch Plau-
+sibility and Correctness for Generate-and-Validate Patch Generation Sys-
+tems, in: Proceedings of the 2015 International Symposium on Software
+Testing and Analysis, Association for Computing Machinery. pp. 24–36.
+doi:10.1145/2771783.2771791.
+Scerri, P., Pynadath, D.V., Tambe, M., 2002. Towards Adjustable Autonomy
+for the Real World. Journal of Artiﬁcial Intelligence Research 17, 171–228.
+doi:10.1613/jair.1037.
+Takerngsaksiri, W., Pasuksmit, J., Thongtanunam, P., Tantithamthavorn,
+C., Zhang, R., Jiang, F., Li, J., Cook, E., Chen, K., Wu, M., 2025. Human-
+In-The-Loop Software Development Agents, in: 2025 IEEE/ACM 47th
+International Conference on Software Engineering: Software Engineering
+in Practice (ICSE-SEIP), IEEE. pp. 342–352. doi:10.1109/ICSE-SEIP6
+6354.2025.00036.
+Tao, W., Zhou, Y., Wang, Y., Zhang, W., Zhang, H., Cheng, Y., 2024.
+MAGIS: LLM-Based Multi-Agent Framework for GitHub Issue Resolution,
+in: Advances in Neural Information Processing Systems, pp. 51963–51993.
+doi:10.52202/079017-1647.
+Vasconcelos, H., Jörke, M., Grunde-McLaughlin, M., Gerstenberg, T., Bern-
+stein, M.S., Krishna, R., 2023. Explanations Can Reduce Overreliance on
+44
+
+===== PAGE 45 =====
+AI Systems During Decision-Making. Proceedings of the ACM on Human-
+Computer Interaction 7, 1–38. doi:10.1145/3579605.
+Wang, X., Li, B., Song, Y., Xu, F.F., Tang, X., Zhuge, M., Pan, J., Song,
+Y., Li, B., Singh, J., Tran, H.H., Li, F., Ma, R., Zheng, M., Qian, B.,
+Shao, D., Muennighoﬀ, N., Zhang, Y., Hui, B., Lin, J., Brennan, R.,
+Peng, H., Ji, H., Neubig, G., 2025.
+OpenHands: An Open Platform
+for AI Software Developers as Generalist Agents, in:
+The Thirteenth
+International Conference on Learning Representations.
+URL: https:
+//openreview.net/forum?id=OJd3ayDDoF.
+Xia, C.S., Deng, Y., Dunn, S., Zhang, L., 2025. Demystifying LLM-Based
+Software Engineering Agents. Proceedings of the ACM on Software Engi-
+neering 2, 801–824. doi:10.1145/3715754.
+Yang, J., Jimenez, C.E., Wettig, A., Lieret, K., Yao, S., Narasimhan,
+K.R., Press, O., 2024. SWE-agent: Agent-Computer Interfaces Enable
+Automated Software Engineering, in:
+Advances in Neural Information
+Processing Systems, Curran Associates, Inc.. pp. 50528–50652.
+URL:
+https://proceedings.neurips.cc/paper_files/paper/2024/hash
+/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html,
+doi:10.52202/079017-1601.
+Zhang, L., He, S., Zhang, C., Kang, Y., Li, B., Xie, C., Wang, J., Wang, M.,
+Huang, Y., Fu, S., Nallipogu, E., Lin, Q., Dang, Y., Rajmohan, S., Zhang,
+D., 2025. Swe-bench goes live!, in: Advances in Neural Information Pro-
+cessing Systems 38, Neural Information Processing Systems Foundation,
+Inc. (NeurIPS). pp. 163347–163372. doi:10.52202/085713-4923.
+Zhang, Y., Ruan, H., Fan, Z., Roychoudhury, A., 2024. AutoCodeRover:
+Autonomous Program Improvement, in: Proceedings of the 33rd ACM
+SIGSOFT International Symposium on Software Testing and Analysis,
+pp. 1592–1604. doi:10.1145/3650212.3680384.
+45

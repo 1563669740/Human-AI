@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-3555",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "b728ef778f4d693a67bd9d11eaab00ad30c6802f",
+  "created_at": "2025-06-25T01:18:08",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Credentials for additional indexes configured with PDM are not passed to uv\n### Describe the bug\n\nI have several indexes configured with PDM in the global config file (~/.config/pdm/config.toml). One is a mirror for PyPI, the others are additional internal indexes. All indexes require authentication.\nWhen using `uv` with PDM (`PDM_USE_UV` = `True`), all the indexes are passed to `uv` on the command line but without the credentials which obviously causes operations trying to access these indexes to fail.\n\n### To reproduce\n\n1. Use latest PDM (tested with 2.25.0) and also install uv (tested with 0.7.13)\n2. Configure an index with PDM that requires authentication in ~/.config/pdm/config.toml\n3. Create a new empty project (`pdm init`) and configure it to use uv (`pdm config -l use_uv true`)\n4. Try to install a dependency that is only available on the the private index\n5. The installation fails with the following message: \"No solution found when resolving dependencies: Because <your-dependency> was not found in the package registry and your project depends on <your-dependency>, we can conclude that your project's requirements are unsatisfiable.\"\n\nAt the moment I can work around this issue, by providing a uv config (~/.config/uv/uv.conf) that repeats the indexes configured with PDM.\n\n### Expected Behavior\n\nIdeally, PDM would pass the credentials for its configured indexes to uv when it is called under the hood.\n\n### Environment Information\n\n```text\nPDM version:\n 2.25.0\nPython Interpreter:\n /home/<redacted>/tmp/uv-test-credentials/.venv/bin/python (3.10)\nProject Root:\n /home/<redacted>/tmp/uv-test-credentials\nLocal Packages:\n\nINFO: PDM 2.25.0 is installed, while 2.25.3 is available.\nPlease run `pdm self update` to upgrade.\nRun `pdm config check_update false` to disable the check.\n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.10.17\",\n \"os_name\": \"posix\",\n \"platform_machine\": \"x86_64\",\n \"platform_release\": \"6.6.87.2-microsoft-standard-WSL2\",\n \"platform_system\": \"Linux\",\n \"platform_version\": \"#1 SMP PREEMPT_DYNAMIC Thu Jun 5 18:30:46 UTC 2025\",\n \"python_full_version\": \"3.10.17\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.10\",\n \"sys_platform\": \"linux\"\n}\nINFO: PDM 2.25.0 is installed, while 2.25.3 is available.\nPlease run `pdm self update` to upgrade.\nRun `pdm config check_update false` to disable the check.\n```\n\n### Verbose Command Output\n\n```text\nAdding packages to default dependencies: <redacted-package>\nINFO: Using uv is experimental and might break due to uv updates.\nRunning uv lock command: ['/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/bin/python3', '-m', 'uv', 'lock', '-p', '/home/<redacted-user>/tmp/uv-test-credentials/.venv/bin/python', '--verbose', '--index-url', 'https://<redacted-host>/repository/api/pypi/pypi-remote/simple', '--extra-index-url', 'https://<redacted-host>/repository/api/pypi/<redacted-repo1>/simple', '--extra-index-url',\n'https://<redacted-host>/repository/api/pypi/<redacted-repo2>/simple', '--index-strategy=unsafe-best-match', '-P', '<redacted-package>']\nDEBUG uv 0.7.13\nDEBUG Found workspace root: `/home/<redacted-user>/tmp/uv-test-credentials`\nDEBUG Adding root workspace member: `/home/<redacted-user>/tmp/uv-test-credentials`\nDEBUG Using Python request `/home/<redacted-user>/tmp/uv-test-credentials/.venv/bin/python` from explicit request\nDEBUG Checking for Python environment at `.venv`\nDEBUG The project environment's Python version satisfies the request: `path `.venv/bin/python``\nDEBUG Using request timeout of 30s\nDEBUG Ignoring existing lockfile due to `--upgrade-package`\nDEBUG Found static `pyproject.toml` for: uv-test-credentials @ file:///home/<redacted-user>/tmp/uv-test-credentials\nDEBUG No workspace root found, using project root\nDEBUG Solving with installed Python version: 3.10.17\nDEBUG Solving with target Python version: ==3.10.*\nDEBUG Adding direct dependency: uv-test-credentials*\nDEBUG Searching for a compatible version of uv-test-credentials @ file:///home/<redacted-user>/tmp/uv-test-credentials (*)\nDEBUG Adding direct dependency: <redacted-package>*\nDEBUG Found stale response for: https://<redacted-host>/repository/api/pypi/<redacted-repo1>/simple/<redacted-package>/\nDEBUG Sending revalidation request for: https://<redacted-host>/repository/api/pypi/<redacted-repo1>/simple/<redacted-package>/\nDEBUG No cache entry for: https://<redacted-host>/repository/api/pypi/pypi-remote/simple/<redacted-package>/\nDEBUG Found stale response for: https://<redacted-host>/repository/api/pypi/<redacted-repo2>/simple/<redacted-package>/\nDEBUG Sending revalidation request for: https://<redacted-host>/repository/api/pypi/<redacted-repo2>/simple/<redacted-package>/\nDEBUG No netrc file found\nDEBUG Searching for a compatible version of <redacted-package> (*)\nDEBUG No compatible version found for: <redacted-package>\nDEBUG Recording unit propagation conflict of <redacted-package> from incompatibility of (uv-test-credentials)\nDEBUG Searching for a compatible version of uv-test-credentials @ file:///home/<redacted-user>/tmp/uv-test-credentials (<0.1.0 | >0.1.0)\nDEBUG No compatible version found for: uv-test-credentials\n × No solution found when resolving dependencies:\n ╰─▶ Because <redacted-package> was not found in the package registry and your project depends on <redacted-package>, we can conclude that your project's requirements are unsatisfiable.\nTraceback (most recent call last):\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/bin/pdm\", line 8, in <module>\n sys.exit(main())\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/core.py\", line 391, in main\n return core.main(args or sys.argv[1:])\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/core.py\", line 270, in main\n raise cast(Exception, err).with_traceback(traceback) from None\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/core.py\", line 265, in main\n self.handle(project, options)\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/core.py\", line 195, in handle\n command.handle(project, options)\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/cli/commands/add.py\", line 71, in handle\n self.do_add(\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/cli/commands/add.py\", line 159, in do_add\n resolved = do_lock(\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/cli/actions.py\", line 135, in do_lock\n resolved, new_groups = resolver.resolve()\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/site-packages/pdm/resolver/uv.py\", line 188, in resolve\n subprocess.run(uv_lock_command, cwd=self.project.root, check=True)\n File \"/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/lib/python3.10/subprocess.py\", line 526, in run\n raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/<redacted-user>/dev/python/python3.10-pdm2.25.0/bin/python3', '-m', 'uv', 'lock', '-p', '/home/<redacted-user>/tmp/uv-test-credentials/.venv/bin/python', '--verbose', '--index-url', 'https://<redacted-host>/repository/api/pypi/pypi-remote/simple', '--extra-index-url', 'https://<redacted-host>/repository/api/pypi/<redacted-repo1>/simple', '--extra-index-url', 'https://<redacted-host>/repository/api/pypi/<redacted-repo2>/simple', '--index-strategy=unsafe-best-match', '-P', '<redacted-package>']' returned non-zero exit status 1.\n```\n\n### Additional Context\n\n_No response_\n\n### Are you willing to submit a PR to fix this bug?\n\n- [ ] Yes, I would like to submit a PR.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3555",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run test -rA -n auto"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-3555",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "b728ef778f4d693a67bd9d11eaab00ad30c6802f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3555",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

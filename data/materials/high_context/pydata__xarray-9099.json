@@ -1,0 +1,276 @@
+{
+  "task_id": "pydata__xarray-9099",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "9237f90d35a64561aba5117c66cfbd43839528f8",
+  "created_at": "2024-06-12T09:14:37",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "Allow `.chunk` for datasets with duplicated dimension names, e.g. Sentinel-3 OLCI files\n### What is your issue?\n\nSentinel-3 OLCI files (e.g. taken from Copernicus Data Space Ecosystem) come with duplicate dimensions which causes xarray `2023.12.0` to raise after https://github.com/pydata/xarray/pull/8491. Specifically `instrument_data.nc` cannot be opened anymore:\n```python\nimport xarray as xr\n\ndataset = xr.open_dataset(\"instrument_data.nc\", decode_cf=True, mask_and_scale=True, chunks=\"auto\")\n```\nResults in the now expected ValueError:\n```\nValueError: This function cannot handle duplicate dimensions, but dimensions {'bands'} appear more than once on this object's dims: ('bands', 'bands')\n```\n`ncdump -h` prints:\n```\nnetcdf instrument_data {\ndimensions:\n bands = 21 ;\n columns = 4865 ;\n detectors = 3700 ;\n rows = 1953 ;\nvariables:\n float FWHM(bands, detectors) ;\n FWHM:_FillValue = -1.f ;\n FWHM:ancillary_variables = \"detector_index lambda0\" ;\n FWHM:long_name = \"OLCI bandwidth (Full Widths at Half Maximum)\" ;\n FWHM:units = \"nm\" ;\n FWHM:valid_max = 650.f ;\n FWHM:valid_min = 0.f ;\n short detector_index(rows, columns) ;\n detector_index:_FillValue = -1s ;\n detector_index:coordinates = \"time_stamp altitude latitude longitude\" ;\n detector_index:long_name = \"Detector index\" ;\n detector_index:valid_max = 3699s ;\n detector_index:valid_min = 0s ;\n byte frame_offset(rows, columns) ;\n frame_offset:_FillValue = -128b ;\n frame_offset:long_name = \"Re-sampling along-track frame offset\" ;\n frame_offset:valid_max = 15b ;\n frame_offset:valid_min = -15b ;\n float lambda0(bands, detectors) ;\n lambda0:_FillValue = -1.f ;\n lambda0:ancillary_variables = \"detector_index FWHM\" ;\n lambda0:long_name = \"OLCI characterised central wavelength\" ;\n lambda0:units = \"nm\" ;\n lambda0:valid_max = 1040.f ;\n lambda0:valid_min = 390.f ;\n float relative_spectral_covariance(bands, bands) ;\n relative_spectral_covariance:_FillValue = NaNf ;\n relative_spectral_covariance:ancillary_variables = \"lambda0\" ;\n relative_spectral_covariance:long_name = \"Relative spectral covariance matrix\" ;\n float solar_flux(bands, detectors) ;\n solar_flux:_FillValue = -1.f ;\n solar_flux:ancillary_variables = \"detector_index lambda0\" ;\n solar_flux:long_name = \"In-band solar irradiance, seasonally corrected\" ;\n solar_flux:units = \"mW.m-2.nm-1\" ;\n solar_flux:valid_max = 2500.f ;\n solar_flux:valid_min = 500.f ;\n\n// global attributes:\n :absolute_orbit_number = 29437U ;\n :ac_subsampling_factor = 64US ;\n :al_subsampling_factor = 1US ;\n :comment = \" \" ;\n :contact = \"eosupport@copernicus.esa.int\" ;\n :creation_time = \"2023-12-20T07:20:24Z\" ;\n :history = \" 2023-12-20T07:20:24Z: PUGCoreProcessor JobOrder.3302865.xml\" ;\n :institution = \"PS2\" ;\n :netCDF_version = \"4.2 of Jan 13 2023 10:05:23 $\" ;\n :processing_baseline = \"OL__L1_.003.03.01\" ;\n :product_name = \"S3B_OL_1_EFR____20231220T045944_20231220T050110_20231220T072024_0085_087_290_1980_PS2_O_NR_003.SEN3\" ;\n :references = \"S3IPF PDS 004.1 - i2r6 - Product Data Format Specification - OLCI Level 1, S3IPF PDS 002 - i1r8 - Product Data Format Specification - Product Structures, S3IPF DPM 002 - i2r9 - Detailed Processing Model - OLCI Level 1\" ;\n :resolution = \"[ 270 294 ]\" ;\n :source = \"IPF-OL-1-EO 06.17\" ;\n :start_time = \"2023-12-20T04:59:43.719978Z\" ;\n :stop_time = \"2023-12-20T05:01:09.611725Z\" ;\n :title = \"OLCI Level 1b Product, Instrument Data Set\" ;\n}\n```\n\nThe `relative_spectral_covariance` variable has duplicate dimensions. What do you suggest doing in such cases? \n\nI guess this is related to https://github.com/pydata/xarray/issues/1378.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9099",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-9099",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "9237f90d35a64561aba5117c66cfbd43839528f8",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9099",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+    "files_total": 368,
+    "python_files": 207,
+    "top_level": [
+      {
+        "name": "xarray",
+        "files": 178,
+        "dirs": 13
+      },
+      {
+        "name": "doc",
+        "files": 97,
+        "dirs": 11
+      },
+      {
+        "name": "asv_bench",
+        "files": 23,
+        "dirs": 1
+      },
+      {
+        "name": ".github",
+        "files": 20,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 19,
+        "dirs": 9
+      },
+      {
+        "name": "ci",
+        "files": 12,
+        "dirs": 1
+      },
+      {
+        "name": "licenses",
+        "files": 8,
+        "dirs": 0
+      },
+      {
+        "name": "properties",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "design_notes",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".binder",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "xarray/tests",
+        "py_files": 66,
+        "bytes": 2541777
+      },
+      {
+        "path": "xarray/core",
+        "py_files": 47,
+        "bytes": 2336147
+      },
+      {
+        "path": "asv_bench/benchmarks",
+        "py_files": 21,
+        "bytes": 64766
+      },
+      {
+        "path": "xarray/backends",
+        "py_files": 15,
+        "bytes": 248429
+      },
+      {
+        "path": "xarray/namedarray",
+        "py_files": 10,
+        "bytes": 134430
+      },
+      {
+        "path": "xarray/coding",
+        "py_files": 8,
+        "bytes": 186305
+      },
+      {
+        "path": "properties",
+        "py_files": 6,
+        "bytes": 16495
+      },
+      {
+        "path": "xarray/plot",
+        "py_files": 6,
+        "bytes": 260616
+      },
+      {
+        "path": "xarray",
+        "py_files": 5,
+        "bytes": 65027
+      },
+      {
+        "path": "xarray/util",
+        "py_files": 5,
+        "bytes": 43126
+      },
+      {
+        "path": "doc/gallery",
+        "py_files": 4,
+        "bytes": 4078
+      },
+      {
+        "path": "xarray/testing",
+        "py_files": 3,
+        "bytes": 34181
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 1553
+      },
+      {
+        "path": "ci",
+        "py_files": 2,
+        "bytes": 7961
+      }
+    ],
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "test_files": 73,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 207
+      },
+      {
+        "ext": ".rst",
+        "files": 50
+      },
+      {
+        "ext": ".yml",
+        "files": 26
+      },
+      {
+        "ext": ".png",
+        "files": 17
+      },
+      {
+        "ext": "<none>",
+        "files": 14
+      },
+      {
+        "ext": ".md",
+        "files": 12
+      },
+      {
+        "ext": ".ipynb",
+        "files": 9
+      },
+      {
+        "ext": ".yaml",
+        "files": 8
+      }
+    ],
+    "full_snapshot": "repo_structure/pydata__xarray.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -n 4 --timeout 180 -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "visible_test_entry_points": [
+      "properties/test_encode_decode.py",
+      "properties/test_index_manipulation.py",
+      "properties/test_pandas_roundtrip.py",
+      "properties/test_properties.py",
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_assertions.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_backends_common.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_backends_locks.py",
+      "xarray/tests/test_backends_lru_cache.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/benchmarks-last-release.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

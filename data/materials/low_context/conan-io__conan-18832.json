@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-18832",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "5ec22cfb4784cfc6c9e09c44d0b11032cc3f155b",
+  "created_at": "2025-08-26T14:40:45",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[question] Why is CMAKE_FIND_PACKAGE_PREFER_CONFIG=ON by default?\n### Environment details\n\n* Operating System+version: Ubuntu2\n* Compiler+version: irrelevant\n* Conan version: 1.60.1\n* Python version: 3.8.10\n\n\n### Steps to reproduce\n\nCMakeToolchain generator sets by default `set(CMAKE_FIND_PACKAGE_PREFER_CONFIG ON)`.\nThis causes issues during different builds. E.g. QT provides some own cmake modules\n\nRef: https://github.com/qt/qtbase/tree/fa522eb8becba3243aae8bee191f6f60672434f2/cmake\n\nSince conan sets `set(CMAKE_FIND_PACKAGE_PREFER_CONFIG ON)`, cmake won't consider those modules first and the build will fail (e.g. since the original clang ClangConfig.cmake is found first). \nThis enforces users to actively set `tc.variables[\"CMAKE_FIND_PACKAGE_PREFER_CONFIG\"]=\"ON\"`, or the global conf `tools.cmake.cmaketoolchain:find_package_prefer_config=False`. \n\nIs this intended?\n\nI will create a test for this. \n\n### Logs\n\n_No response_\nCMakeConfigDeps: issues when there is a built-in CMake module\nThe current implementation of `CMakeConfigDeps` will prioritise modules by default if they exist\n\n\n\nhttps://github.com/conan-io/conan-center-index/issues/28208",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18832",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18832",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "5ec22cfb4784cfc6c9e09c44d0b11032cc3f155b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18832",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

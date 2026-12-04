@@ -1,0 +1,5 @@
+# Only these three are needed.  pyarrow is required to read the task parquet
+# files under data/_raw; pandas is used by experiments/tasks.py.
+numpy>=1.23
+pandas>=1.5
+pyarrow>=10.0

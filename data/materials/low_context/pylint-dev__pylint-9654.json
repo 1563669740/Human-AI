@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-9654",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "adf0535a392100093ced71d096905d861c03ee23",
+  "created_at": "2024-05-19T20:08:35",
+  "stage": "tuning",
+  "condition": "high_context",
+  "issue_report": "False Positive on contextmanager-generator-missing-cleanup / W0135 When Using With Expression in the ContextManager\n### Bug description\nThe `contextmanager-generator-missing-cleanup` warning triggers a false positive (by my understanding of the warning) when a `yield` expression is fully cleaned up by a surrounding `with` statement (or multiple with statements). \n\nBelow is a simplified example of the issue:\n\n```python\nimport contextlib\n\n\n@contextlib.contextmanager\ndef cm():\n with open(\"/tmp/test\", \"wb+\") as contextvar:\n yield contextvar.fileno()\n\n\ndef genfunc_with_cm(): # [contextmanager-generator-missing-cleanup]\n with cm() as context:\n yield context * 2\n```\n\nThe warning can be silenced with the guidance from https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/contextmanager-generator-missing-cleanup.html . But by my understanding this is an unnecessary warning in this case. The `with` statement in `cm()` does the 'right thing' when `yield` throws `GeneratorExit` and closes the file.\n\n\n### Configuration\n\n_No response_\n\n### Command used\n\n```shell\npylint ./test.py\n```\n\n\n### Pylint output\n\n```python\n************* Module test\nW test.py:10: The context used in function 'genfunc_with_cm' will not be exited. (contextmanager-generator-missing-cleanup | W0135)\n```\n\n\n### Expected behavior\n\nI would expect the `contextmanager-generator-missing-cleanup` to only warn when there is extra cleanup required in a `contextmanager` outside of `with` statements. \n\nI think you see the intention of these cases being supported in the `good_cm_yield_none()` example in https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/contextmanager-generator-missing-cleanup.html\n\nIf there's nothing to clean up: the warning should not be generated.\n\n### Pylint version\n\n```shell\npylint 3.2.0\nastroid 3.2.0\nPython 3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0]\n```\n\n\n### OS / Environment\n\nUbuntu 22.04 LTS\n\n### Additional dependencies\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9654",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9654",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "adf0535a392100093ced71d096905d861c03ee23",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9654",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

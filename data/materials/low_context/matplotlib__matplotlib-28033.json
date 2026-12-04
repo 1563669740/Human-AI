@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-28033",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "380bba1d0b4f3665afdb164ad784dd234ccb8de3",
+  "created_at": "2024-04-05T20:25:31",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: `ax.stairs()` creates inaccurate `fill` for the plot \n### Bug summary\n\nI was working on a code to achieve the following look: \n\n![image](https://github.com/matplotlib/matplotlib/assets/8880777/7aae54ff-ff30-4ace-8f9d-cc40804b640c)\n\nI got there by combining `ax.plot()` and `ax.fill_between()` functions. But then I've learnt about the `ax.stairs()` function which is suppose to plot in a step-like fashion and allows to add fill under the line **in one go**.\n\nHowever, when I tried `ax.stairs()` I got the following result:\n\n![image](https://github.com/matplotlib/matplotlib/assets/8880777/0c016dfe-486d-47f7-b542-76516545f77f)\n\nThe bug (I think):\n* the fill is completely wrong - it doesn't stretch between `x-axis` and the line\n\nSecondary issues:\n* I don't think there's a way to have a separate colour for line and fill at the moment, when I set a colour, line disappears - this is especially visibile when I set e.g. `alpha=0.1`\n* I've got a feeling that somehow the grid ends up on top of the plot when I call `ax.stairs()`\n\n### Code for reproduction\n\n```python\npython\nimport matplotlib.pyplot as plt\n\nx = [1, 4, 10, 12, 15, 20]\ny = [2, 4, 1, 3, 1, 4]\n\nfig, axs = plt.subplots(\n 2, 1,\n figsize=(16,10),\n facecolor=\"white\",\n sharex=True,\n sharey=True\n)\nfig.suptitle(\n \"ax.stairs()\",\n fontsize=20,\n)\n\n# plot points\nfor ax in axs:\n ax.scatter(\n x, y,\n marker=\"X\",\n s=275,\n linewidth=1.5,\n edgecolor=\"black\",\n facecolor=\"white\",\n zorder=100 # crude way to keep the points always on top\n )\n\naxs[0].stairs(\n values=y, # step height\n edges=[x[0], *x], # edge width\n baseline=None,\n color=\"red\",\n fill=True,\n label=\"steps-pre: duplicate 1st element in `edges=[x[0], *x]`\"\n)\naxs[1].stairs(\n values=y, # step height\n edges=[*x, x[-1]], # edge\n baseline=None,\n color=\"green\",\n fill=True,\n alpha=0.1,\n label=\"steps-post: duplicate last element in `edges=[*x, x[-1]]`\"\n)\n\n# set axis limits\naxs[0].set_ylim(0, 5.5)\naxs[0].set_yticks(range(1, 6))\naxs[0].set_xlim(0, 21)\naxs[1].set_xticks(range(1, 21))\n\n# add legend\nfor ax in axs:\n ax.legend(\n fontsize=16,\n loc=\"upper center\",\n facecolor=\"whitesmoke\",\n edgecolor=\"none\"\n )\n\n # Update font size of the 'x' and 'y' axis labels\n ax.tick_params(\n axis=\"both\",\n labelsize=16\n )\n\n ax.grid(\n color=\"gainsboro\",\n linewidth=0.5\n )\n\n# Remove spines\nfor position in [\"top\", \"right\"]:\n for ax in axs:\n ax.spines[position].set_visible(False)\n\nplt.tight_layout()\n```\n```\n\n\n### Actual outcome\n\n![image](https://github.com/matplotlib/matplotlib/assets/8880777/f726f74e-5d28-488d-bf66-6536093b3227)\n\n\n### Expected outcome\n\n![image](https://github.com/matplotlib/matplotlib/assets/8880777/88a1c5e4-f50f-4b30-8f41-59f69aeee169)\n\n\n### Additional information\n\n_No response_\n\n### Operating system\n\nWindows \n\n### Matplotlib Version\n\n3.7.2\n\n### Matplotlib Backend\n\nmodule://matplotlib_inline.backend_inline\n\n### Python version\n\n3.10.2\n\n### Jupyter version\n\nIPython : 8.14.0 ipykernel : 6.25.1 ipywidgets : not installed jupyter_client : 8.3.0 jupyter_core : 5.3.1 jupyter_server : not installed jupyterlab : not installed nbclient : not installed nbconvert : not installed nbformat : not installed notebook : not installed qtconsole : not installed traitlets : 5.9.0\n\n### Installation\n\npip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28033",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28033",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "380bba1d0b4f3665afdb164ad784dd234ccb8de3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28033",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

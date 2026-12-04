@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12087",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "f90b506a9ff2b202fbec707be776cfa590519a14",
+  "created_at": "2024-03-14T11:13:18",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "[intersphinx] `'<' not supported between instances of 'dict' and 'dict'` in incremental builds\n### Describe the bug\n\nI've been using the **intersphinx** extension for a while with good results. However, the remote resource started using different release codenames such that what used to be words are now decimal numbers.\n\n### How to Reproduce\n\nURL components:\n\nbefore: **zed**\nnow: **2023.1**\n\nMy `conf.py` now looks like this:\n\n```\nintersphinx_mapping = {\n 'cdg': ('https://docs.openstack.org/project-deploy-guide/charm-deployment-guide/2023.1', None)\n }\n```\n\nWhen I build my doc set I now get this error:\n\n```\nloading intersphinx inventory from https://docs.openstack.org/project-deploy-guide/charm-deployment-guide/2023.1/objects.inv...\n\nExtension error (sphinx.ext.intersphinx):\nHandler <function load_mappings at 0x7f9ecd08acb0> for event 'builder-inited' threw an exception (exception: '<' not supported between instances of 'dict' and 'dict')\nERROR: InvocationError for command /home/ubuntu/git/openstack-guides/charm-guide/.tox/docs/bin/sphinx-build -j auto -W -d doc/build/doctrees -b html doc/source doc/build/html (exited with code 2)\n```\n\nI can download the `objects.inv` file and inspect it with no issues:\n\n```\nwget https://docs.openstack.org/project-deploy-guide/charm-deployment-guide/2023.1/objects.inv\n\npython3 -m sphinx.ext.intersphinx objects.inv\nstd:doc\n configure-openstack Configure OpenStack : configure-openstack.html\n index OpenStack Charms Deployment Guide : index.html\n install-juju Install Juju : install-juju.html\n install-maas Install MAAS : install-maas.html\n install-openstack Install OpenStack : install-openstack.html\n install-openstack-juju-status OpenStack cloud : install-openstack-juju-status.html\nstd:label\n genindex Index : genindex.html\n install_maas Install MAAS : install-maas.html#id1\n install_openstack_juju_status OpenStack cloud : install-openstack-juju-status.html#install-openstack-juju-status\n modindex Module Index : py-modindex.html\n neutron_networking Neutron networking : install-openstack.html#neutron-networking\n ovs_bridge Create OVS bridge : install-maas.html#ovs-bridge\n public_networking Set up public networking : configure-openstack.html#public-networking\n py-modindex Python Module Index : py-modindex.html\n search Search Page : search.html\n tag_nodes Tag nodes : install-maas.html#tag-nodes\n test_openstack Final results and dashboard access : install-openstack.html#test-openstack\n```\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-5.19.0-1024-aws-x86_64-with-glibc2.35)\nPython version: 3.10.6 (main, May 29 2023, 11:10:38) [GCC 11.3.0])\nPython implementation: CPython\nSphinx version: 7.0.1\nDocutils version: 0.20.1\nJinja2 version: 3.1.2\nPygments version: 2.15.1\n```\n\n\n### Sphinx extensions\n\n_No response_\n\n### Additional context\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12087",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12087",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "f90b506a9ff2b202fbec707be776cfa590519a14",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12087",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

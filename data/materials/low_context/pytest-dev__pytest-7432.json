@@ -1,0 +1,40 @@
+{
+  "task_id": "pytest-dev__pytest-7432",
+  "dataset": "SWE-bench Verified",
+  "repo": "pytest-dev/pytest",
+  "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+  "created_at": "2020-06-29T21:51:15+00:00",
+  "stage": "heldout_verified",
+  "condition": "high_context",
+  "issue_report": "skipping: --runxfail breaks pytest.mark.skip location reporting\npytest versions: 5.4.x, current master\n\nWhen `@pytest.mark.skip`/`skipif` marks are used to skip a test, for example\n\n```py\nimport pytest\n@pytest.mark.skip\ndef test_skip_location() -> None:\n assert 0\n```\n\nthe expected skip location reported should point to the item itself, and this is indeed what happens when running with `pytest -rs`:\n\n```\nSKIPPED [1] test_it.py:3: unconditional skip\n```\n\nHowever, adding `pytest -rs --runxfail` breaks this:\n\n```\nSKIPPED [1] src/_pytest/skipping.py:238: unconditional skip\n```\n\nThe `--runxfail` is only about xfail and should not affect this at all.\n\n---\n\nHint: the bug is in `src/_pytest/skipping.py`, the `pytest_runtest_makereport` hook.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "pytest-dev__pytest-7432",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pytest-dev/pytest",
+      "version": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

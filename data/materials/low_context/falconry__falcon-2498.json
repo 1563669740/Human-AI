@@ -1,0 +1,52 @@
+{
+  "task_id": "falconry__falcon-2498",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "c8e7d1dd5af65939d30d88a0fbc6aa2f2c920935",
+  "created_at": "2025-07-22T15:24:51",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "WebSocket sinks\nIt seems that using sinks to match a WebSocket request is currently undocumented, and it leads to sloppy behaviour/mismatched typing, although it surprisingly works, in a sense. But the sink then receives a `ws` object instead of `resp`, so a sink method that is unaware of the possibility will likely just error out when trying to set unexpected attributes on `ws`.\n\nA decision is needed how we want this to work, and what can be considered a fix, and not a breaking change.\nOTOH, we have clearly documented the sink callable in `add_sink()` as taking `req` and `resp` parameters, so I think we can afford some redesign here. Alternatively, we could add a flag governing this behaviour.\n\nOne way to architect this is to add a `ws` parameter along the lines of [`App.add_error_handler()`](https://falcon.readthedocs.io/en/stable/api/app.html#falcon.asgi.App.add_error_handler). However, sinks can accept arbitrary `**kwargs`...",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2498",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2498",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "c8e7d1dd5af65939d30d88a0fbc6aa2f2c920935",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2498",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

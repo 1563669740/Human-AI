@@ -1,0 +1,373 @@
+{
+  "seed": 20260601,
+  "requested_total": 552,
+  "collected_total": 359,
+  "by_stage": {
+    "formative": 89,
+    "heldout_live": 100,
+    "heldout_verified": 72,
+    "mechanism": 74,
+    "tuning": 24
+  },
+  "by_condition": {
+    "high_context": 178,
+    "low_context": 181
+  },
+  "by_repo_condition": {
+    "conan-io/conan|high_context": 36,
+    "conan-io/conan|low_context": 36,
+    "django/django|high_context": 12,
+    "django/django|low_context": 12,
+    "falconry/falcon|high_context": 8,
+    "falconry/falcon|low_context": 8,
+    "matplotlib/matplotlib|high_context": 30,
+    "matplotlib/matplotlib|low_context": 30,
+    "pdm-project/pdm|high_context": 17,
+    "pdm-project/pdm|low_context": 18,
+    "pydata/xarray|high_context": 14,
+    "pydata/xarray|low_context": 15,
+    "pylint-dev/pylint|high_context": 12,
+    "pylint-dev/pylint|low_context": 12,
+    "pytest-dev/pytest|high_context": 6,
+    "pytest-dev/pytest|low_context": 6,
+    "python-babel/babel|high_context": 6,
+    "python-babel/babel|low_context": 6,
+    "scikit-learn/scikit-learn|high_context": 12,
+    "scikit-learn/scikit-learn|low_context": 12,
+    "sphinx-doc/sphinx|high_context": 19,
+    "sphinx-doc/sphinx|low_context": 20,
+    "sympy/sympy|high_context": 6,
+    "sympy/sympy|low_context": 6
+  },
+  "shortfall": {
+    "SWE-bench-Live::pydata/xarray": {
+      "requested": 60,
+      "collected": 29,
+      "reason": "all eligible instances already in the released pool"
+    },
+    "SWE-bench-Live::sphinx-doc/sphinx": {
+      "requested": 60,
+      "collected": 39,
+      "reason": "all eligible instances already in the released pool"
+    },
+    "SWE-bench-Live::pdm-project/pdm": {
+      "requested": 60,
+      "collected": 35,
+      "reason": "all eligible instances already in the released pool"
+    },
+    "SWE-bench-Live::python-babel/babel": {
+      "requested": 72,
+      "collected": 12,
+      "reason": "all eligible instances already in the released pool"
+    },
+    "SWE-bench-Live::falconry/falcon": {
+      "requested": 72,
+      "collected": 16,
+      "reason": "all eligible instances already in the released pool"
+    }
+  },
+  "pairing": {
+    "features": [
+      "test_count",
+      "issue_chars",
+      "patch_lines"
+    ],
+    "test_runtime_proxy": "FAIL_TO_PASS + PASS_TO_PASS count",
+    "module_size_proxy": "reference patch line count (added+removed)",
+    "pairs": 359,
+    "complete_pairs": 0,
+    "mean_pair_distance": 0.918,
+    "smd_by_repo": [
+      {
+        "repo": "conan-io/conan",
+        "smd_test_count": -0.013,
+        "smd_issue_chars": -0.093,
+        "smd_patch_lines": -0.035
+      },
+      {
+        "repo": "django/django",
+        "smd_test_count": 0.053,
+        "smd_issue_chars": 0.122,
+        "smd_patch_lines": -0.083
+      },
+      {
+        "repo": "falconry/falcon",
+        "smd_test_count": -0.045,
+        "smd_issue_chars": 0.056,
+        "smd_patch_lines": -0.047
+      },
+      {
+        "repo": "matplotlib/matplotlib",
+        "smd_test_count": 0.027,
+        "smd_issue_chars": 0.004,
+        "smd_patch_lines": -0.011
+      },
+      {
+        "repo": "pdm-project/pdm",
+        "smd_test_count": 0.108,
+        "smd_issue_chars": 0.029,
+        "smd_patch_lines": 0.018
+      },
+      {
+        "repo": "pydata/xarray",
+        "smd_test_count": 0.015,
+        "smd_issue_chars": -0.021,
+        "smd_patch_lines": 0.092
+      },
+      {
+        "repo": "pylint-dev/pylint",
+        "smd_test_count": -0.011,
+        "smd_issue_chars": 0.085,
+        "smd_patch_lines": -0.069
+      },
+      {
+        "repo": "pytest-dev/pytest",
+        "smd_test_count": 0.167,
+        "smd_issue_chars": 0.23,
+        "smd_patch_lines": 0.02
+      },
+      {
+        "repo": "python-babel/babel",
+        "smd_test_count": 0.539,
+        "smd_issue_chars": 0.084,
+        "smd_patch_lines": 0.293
+      },
+      {
+        "repo": "scikit-learn/scikit-learn",
+        "smd_test_count": 0.011,
+        "smd_issue_chars": 0.036,
+        "smd_patch_lines": -0.092
+      },
+      {
+        "repo": "sphinx-doc/sphinx",
+        "smd_test_count": 0.08,
+        "smd_issue_chars": -0.035,
+        "smd_patch_lines": -0.037
+      },
+      {
+        "repo": "sympy/sympy",
+        "smd_test_count": -0.072,
+        "smd_issue_chars": 0.035,
+        "smd_patch_lines": 0.171
+      }
+    ]
+  },
+  "balance": [
+    {
+      "stage": "formative",
+      "repo": "matplotlib/matplotlib",
+      "condition": "high_context",
+      "n": 30,
+      "test_count_mean": 8182.6,
+      "issue_chars_mean": 1726.07,
+      "patch_lines_mean": 25.47
+    },
+    {
+      "stage": "formative",
+      "repo": "matplotlib/matplotlib",
+      "condition": "low_context",
+      "n": 30,
+      "test_count_mean": 8189.67,
+      "issue_chars_mean": 1730.9,
+      "patch_lines_mean": 25.1
+    },
+    {
+      "stage": "formative",
+      "repo": "pydata/xarray",
+      "condition": "high_context",
+      "n": 14,
+      "test_count_mean": 13822.36,
+      "issue_chars_mean": 2744.0,
+      "patch_lines_mean": 124.14
+    },
+    {
+      "stage": "formative",
+      "repo": "pydata/xarray",
+      "condition": "low_context",
+      "n": 15,
+      "test_count_mean": 13875.53,
+      "issue_chars_mean": 2706.0,
+      "patch_lines_mean": 146.27
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "conan-io/conan",
+      "condition": "high_context",
+      "n": 36,
+      "test_count_mean": 3997.94,
+      "issue_chars_mean": 2162.22,
+      "patch_lines_mean": 32.92
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "conan-io/conan",
+      "condition": "low_context",
+      "n": 36,
+      "test_count_mean": 3993.94,
+      "issue_chars_mean": 1811.03,
+      "patch_lines_mean": 30.64
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "falconry/falcon",
+      "condition": "high_context",
+      "n": 8,
+      "test_count_mean": 3552.12,
+      "issue_chars_mean": 582.88,
+      "patch_lines_mean": 136.5
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "falconry/falcon",
+      "condition": "low_context",
+      "n": 8,
+      "test_count_mean": 3546.62,
+      "issue_chars_mean": 607.12,
+      "patch_lines_mean": 125.62
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "python-babel/babel",
+      "condition": "high_context",
+      "n": 6,
+      "test_count_mean": 6993.5,
+      "issue_chars_mean": 1166.67,
+      "patch_lines_mean": 43.33
+    },
+    {
+      "stage": "heldout_live",
+      "repo": "python-babel/babel",
+      "condition": "low_context",
+      "n": 6,
+      "test_count_mean": 7182.5,
+      "issue_chars_mean": 1224.83,
+      "patch_lines_mean": 76.33
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "django/django",
+      "condition": "high_context",
+      "n": 12,
+      "test_count_mean": 82.92,
+      "issue_chars_mean": 1043.5,
+      "patch_lines_mean": 13.25
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "django/django",
+      "condition": "low_context",
+      "n": 12,
+      "test_count_mean": 89.67,
+      "issue_chars_mean": 1140.83,
+      "patch_lines_mean": 11.67
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "pytest-dev/pytest",
+      "condition": "high_context",
+      "n": 6,
+      "test_count_mean": 49.5,
+      "issue_chars_mean": 1995.83,
+      "patch_lines_mean": 10.0
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "pytest-dev/pytest",
+      "condition": "low_context",
+      "n": 6,
+      "test_count_mean": 55.0,
+      "issue_chars_mean": 2552.0,
+      "patch_lines_mean": 10.17
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "condition": "high_context",
+      "n": 12,
+      "test_count_mean": 61.5,
+      "issue_chars_mean": 2554.75,
+      "patch_lines_mean": 14.92
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "condition": "low_context",
+      "n": 12,
+      "test_count_mean": 62.08,
+      "issue_chars_mean": 2618.42,
+      "patch_lines_mean": 13.17
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "sympy/sympy",
+      "condition": "high_context",
+      "n": 6,
+      "test_count_mean": 66.33,
+      "issue_chars_mean": 1079.0,
+      "patch_lines_mean": 7.5
+    },
+    {
+      "stage": "heldout_verified",
+      "repo": "sympy/sympy",
+      "condition": "low_context",
+      "n": 6,
+      "test_count_mean": 62.17,
+      "issue_chars_mean": 1115.67,
+      "patch_lines_mean": 9.33
+    },
+    {
+      "stage": "mechanism",
+      "repo": "pdm-project/pdm",
+      "condition": "high_context",
+      "n": 17,
+      "test_count_mean": 875.24,
+      "issue_chars_mean": 3971.06,
+      "patch_lines_mean": 49.71
+    },
+    {
+      "stage": "mechanism",
+      "repo": "pdm-project/pdm",
+      "condition": "low_context",
+      "n": 18,
+      "test_count_mean": 881.06,
+      "issue_chars_mean": 4121.06,
+      "patch_lines_mean": 50.94
+    },
+    {
+      "stage": "mechanism",
+      "repo": "sphinx-doc/sphinx",
+      "condition": "high_context",
+      "n": 19,
+      "test_count_mean": 2021.26,
+      "issue_chars_mean": 1956.58,
+      "patch_lines_mean": 40.74
+    },
+    {
+      "stage": "mechanism",
+      "repo": "sphinx-doc/sphinx",
+      "condition": "low_context",
+      "n": 20,
+      "test_count_mean": 2027.3,
+      "issue_chars_mean": 1901.6,
+      "patch_lines_mean": 39.05
+    },
+    {
+      "stage": "tuning",
+      "repo": "pylint-dev/pylint",
+      "condition": "high_context",
+      "n": 12,
+      "test_count_mean": 1872.83,
+      "issue_chars_mean": 1599.42,
+      "patch_lines_mean": 54.08
+    },
+    {
+      "stage": "tuning",
+      "repo": "pylint-dev/pylint",
+      "condition": "low_context",
+      "n": 12,
+      "test_count_mean": 1872.42,
+      "issue_chars_mean": 1716.75,
+      "patch_lines_mean": 48.0
+    }
+  ]
+}

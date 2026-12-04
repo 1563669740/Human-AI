@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2544",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "6471521a5c161aba98c4d323dc457db0f2b80b9c",
+  "created_at": "2024-01-09T12:09:56",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Environment variable substitution in `cmd` scripts\n## Is your feature/enhancement proposal related to a problem? Please describe.\n\nWhen I tried migrating a project's tasks from [Poe the Poet](https://poethepoet.natn.io), an independent task runner for Poetry, I ran into a feature that is important to me missing.\n\nPoe can substitute environment variables in `cmd` tasks, which are like PDM `cmd` scripts. Here is an example of how I use it:\n\n```toml\n[tool.poe.env]\n\"PYTHON_SOURCES\" = \"src tests\"\n\n[tool.poe.tasks.format]\ncmd = \"ruff format ${PYTHON_SOURCES}\"\nhelp = \"Run the Ruff formatter\"\n\n[tool.poe.tasks.lint]\ncmd = \"ruff check ${PYTHON_SOURCES}\"\nhelp = \"Run Ruff\"\n```\n\nI find this useful because it allows you to avoid repeating yourself without invoking an external shell. Why `shell` scripts aren't a sufficient alternative: the shell depends on the platform. On Windows this is still `cmd.exe`, which has an incompatible syntax for variable substitution.\n\n## Describe the solution you'd like\n\nI would like to be able to substitute environment variables as `{env:PYTHON_SOURCES}` or something similar consistent with existing PDM syntax (`{args}` and `{pdm}`) in `cmd` scripts.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2544",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2544",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "6471521a5c161aba98c4d323dc457db0f2b80b9c",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2544",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

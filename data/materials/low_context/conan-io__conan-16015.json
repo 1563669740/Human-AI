@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16015",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "52f2435b4217a35886f9bfa5140f8f6e7e0a7409",
+  "created_at": "2024-04-04T12:37:45",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[question] Packaging prebuilt projects with existing FooConfing.cmake and Generating Multiple CMake Presets \n### What is your question?\n\nHello,\n\nI apologize for my lack of English,\nWe use conan to package manage our projects that use cmake and are used in various operating systems (macos, linux, android) and architectures (arm64, x86_64, x86, armv7, armv6). We can only use Conan for already compiled binaries because we need complex build systems to compile projects and even have to use docker for armv6 because the GCC version we use is extremely old (4.2.3) and the toolchain can only run on x86 Linux.\n\nWhile developing the projects, we wrote a script that loads these packages with conan for all architectures and operating systems and creates a CMakePresets.json containing separate presets for each configuration. The presets contain their own FOO_DIR cache values.\n\nThe problem is that we need to rewrite this script for each project, and we cannot use CMakeToolChain or CMakeDeps because the presets they create are for only one configuration.\n\nI wonder if there is a way to force CMakeToolChain and CMakeDeps to create presets for multiple configurations?\n\nAlso we don't want to edit our CMake files for conan and we dont want to use conan as a build tool because cmake do this excellently and we are not comfortable to depend on conan entirely even if its self hosted. \n### Have you read the CONTRIBUTING guide?\n\n- [x] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16015",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16015",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "52f2435b4217a35886f9bfa5140f8f6e7e0a7409",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16015",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

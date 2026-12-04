@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_record.schema.json",
+  "title": "ESR evidence record with applicability conditions and support links",
+  "type": "object",
+  "required": [
+    "record_id",
+    "session_id",
+    "kind",
+    "source_event",
+    "purpose",
+    "conditions",
+    "conclusion",
+    "supported",
+    "applicable"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "tool_result",
+        "human_decision"
+      ]
+    },
+    "source_event": {
+      "type": "object",
+      "required": [
+        "action_id",
+        "actor",
+        "started_at"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "stage_index": {
+          "type": "integer"
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "diagnosis",
+        "implementation",
+        "targeted_check",
+        "regression_check",
+        "scope_approval",
+        "interpretation"
+      ]
+    },
+    "conditions": {
+      "type": "object",
+      "properties": {
+        "execution": {
+          "type": "object",
+          "properties": {
+            "code_version": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "commit / patch hash"
+            },
+            "test_files_digest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "environment_digest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dependencies_digest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "premises": {
+          "type": "object",
+          "properties": {
+            "task_interpretation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "interface_contracts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approved_scope": {
+              "type": "object",
+              "properties": {
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/path"
+                  }
+                },
+                "modules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "behaviors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "error",
+        "reproduced",
+        "approved",
+        "rejected",
+        "confirmed",
+        "disputed",
+        "inconclusive"
+      ]
+    },
+    "supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "target_kind",
+          "target_id"
+        ],
+        "properties": {
+          "target_kind": {
+            "type": "string",
+            "enum": [
+              "obligation",
+              "issue"
+            ]
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "issue_revision": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "link_id",
+          "dependency_type"
+        ],
+        "properties": {
+          "link_id": {
+            "type": "string"
+          },
+          "to_record": {
+            "type": "string"
+          },
+          "dependency_type": {
+            "type": "string",
+            "enum": [
+              "execution",
+              "premise"
+            ]
+          },
+          "reverse_index": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "applicable": {
+      "type": "boolean",
+      "description": "still supports its target under current conditions"
+    },
+    "invalidated_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "developer_checked": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

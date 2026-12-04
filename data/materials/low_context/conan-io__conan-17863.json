@@ -1,0 +1,53 @@
+{
+  "task_id": "conan-io__conan-17863",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "86f29e137a10bb6ed140c1a8c05c3099987b13c5",
+  "created_at": "2025-02-27T11:20:42",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] Environment.dumps() write prepended variable in reverse order.\n### Describe the bug\n\nEnvironment details: Windows, Conan 2.12.2, Python 3.10.11\n\nI use Environment.dumps() to create profiles that I can reuse later. However, I noticed that all variables that prepend paths using those generated profiles were in the reverse order.\n\n### How to reproduce it\n\nCreate a conanfile and generate a dummy environment: \n\n```python\ndef generate(self):\n env = Environment()\n env.prepend_path(\"DUMMY_ENV\", \"should finish last\")\n env.prepend_path(\"DUMMY_ENV\", \"should finish first\")\n print(env.dumps())\n env.vars(self).save_script(\"dummy_env\")\n```\n\nCheck the resulting environment script: \n\n```batch\nrem we are in the generated dummy_env.bat\n\nset \"DUMMY_ENV=should finish first;should finish last;%DUMMY_ENV%\"\n```\n\nNow in comparison create a profile with the dumped environment: \n\n```\n# we are in the created dummy_env.profile\n\n[buildenv]\nDUMMY_ENV=+(path)should finish first\nDUMMY_ENV=+(path)should finish last\n```\n\nIf we use this profile to generate the environment instead of the environment script, the variable will be set in the wrong order:\n\n```batch\nrem we are in the generated conanbuild*.bat\n\nset \"DUMMY_ENV=should finish last;should finish first%DUMMY_ENV%\"\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17863",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA test",
+      "pytest -rA --ignore=test/performance/test_large_graph.py test"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-17863",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "86f29e137a10bb6ed140c1a8c05c3099987b13c5",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17863",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "sympy__sympy-13757",
+  "dataset": "SWE-bench Verified",
+  "repo": "sympy/sympy",
+  "base_commit": "a5e6a101869e027e7930e694f8b1cfb082603453",
+  "created_at": "2017-12-17T11:08:44+00:00",
+  "stage": "heldout_verified",
+  "condition": "low_context",
+  "issue_report": "Multiplying an expression by a Poly does not evaluate when the expression is on the left side of the multiplication\nTested in Python 3.4 64-bit and 3.6 64-bit\nVersion: 1.1.2.dev0\n```\n>>> Poly(x)*x\nPoly(x**2, x, domain='ZZ')\n\n>>> x*Poly(x)\nx*Poly(x, x, domain='ZZ')\n\n>>> -2*Poly(x)\nPoly(-2*x, x, domain='ZZ')\n\n>>> S(-2)*Poly(x)\n-2*Poly(x, x, domain='ZZ')\n\n>>> Poly(x)*S(-2)\nPoly(-2*x, x, domain='ZZ')\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "sympy__sympy-13757",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sympy/sympy",
+      "version": "a5e6a101869e027e7930e694f8b1cfb082603453",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

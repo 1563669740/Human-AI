@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-17132",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "d8db468afbac9410d0ba5209ac9c4a58224c3864",
+  "created_at": "2024-10-08T14:08:17",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] conan_server authorization oddity\nI noticed a quite unexpected and potentially dangerous oddity with the way `conan_server` handles authorization.\n\nWhen a package without user and channel is uploaded like \"MyPackage/1.0@\" the reference gets stored with user=None.\nWhat is odd is that `conan_server` does not check any permission-rules when the user requesting data equals the user of the ref.\nThis means that even if the permission rules explicitly have a rule like\n```\n[read_permissions]\n*/*@*/*: some_user\n```\nan anonymous user can still read the package. Further on anonymous users can always read the package-index (`conan search...`) as those seem to be handled as ref belonging to user `None`. On the other hand, if you are logged in as some other user \"some_user2\", you will be denied to read the package.\n\nThis behaviour is due to a shortcut in `authorize.py` (in conans/server/service) which reads\n```\nclass BasicAuthorizer(Authorizer):\n \"\"\"\n Reads permissions from the config file (server.cfg)\n \"\"\"\n....\n def check_read_conan(self, username, ref):\n \"\"\"\n username: User that request to read the conans\n ref: ConanFileReference\n \"\"\"\n if ref.user == username:\n return\n\n self._check_any_rule_ok(username, self.read_permissions, ref)\n```\nHere you can clearly see that rules are not checked for such cases.\n\nThis is quite unexpected, not clearly documented and this potentially dangerous.\nAnonymous users will always be able to search server-contents and download packages without user/channel - no matter what the server.conf says.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17132",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-17132",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "d8db468afbac9410d0ba5209ac9c4a58224c3864",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17132",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-30467",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "1f8ff336c84e15e648c5ce7379fc29c523d821a2",
+  "created_at": "2025-08-25T20:39:53",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "[ENH]: Allow ignoring x-extent (but not y-extent) of xticklabels when computing axes extents (e.g. for geometry manager)\n### Problem\n\nCurrently, if an xtick is at the very edge of an x-axis, and thus the xticklabel \"overhangs\" further, then it will be taken into account for constrained_layout (CL) purposes. Unfortunately, this means that the axes size, after CL runs, will depend on whether there is such an \"edge\" xtick. In some cases, it may be preferable to ignore the x-extent of that ticklabel, even if it ends up \"going over\" the edge of the figure, to maintain the same axes size. (An example use case is when exporting multiple figures, all with similar axes only differing by whether there's an overhanging xticklabel, to SVG, as with this format one can just readjust the viewport of the SVG to unclip the ticklabel.)\n\nConcretely, consider the following example:\n```python\nfrom pylab import *\n\nax = plt.figure(layout=\"constrained\", figsize=(3, 3)).add_subplot(xlim=(-.1, 1.1))\nax = plt.figure(layout=\"constrained\", figsize=(3, 3)).add_subplot(xlim=(0, 1))\n\nshow()\n```\nRight now the axes have slightly different physical sizes, because the second one is reduced to give room to the edge tick at x=1.\n\nI would like to be able to do something like (\\*)\n```python\nfrom pylab import *\n\nax = plt.figure(layout=\"constrained\", figsize=(3, 3)).add_subplot(xlim=(-.1, 1.1))\nax = plt.figure(layout=\"constrained\", figsize=(3, 3)).add_subplot(xlim=(0, 1))\nax.figure.draw_without_rendering()\nax.xaxis.majorTicks[-1].label1.set_in_layout(False)\n\nshow()\n```\nto force the last xtick to be ignored for CL purposes.\n\nMaking this work is actually relatively easy; I believe the patch is simply\n```patch\ndiff --git i/lib/matplotlib/axis.py w/lib/matplotlib/axis.py\nindex fafdf92017..a9b31ebb4e 100644\n--- i/lib/matplotlib/axis.py\n+++ w/lib/matplotlib/axis.py\n@@ -1335,9 +1335,11 @@ class Axis(martist.Artist):\n if renderer is None:\n renderer = self.get_figure(root=True)._get_renderer()\n return ([tick.label1.get_window_extent(renderer)\n- for tick in ticks if tick.label1.get_visible()],\n+ for tick in ticks\n+ if tick.label1.get_visible() and tick.label1.get_in_layout()],\n [tick.label2.get_window_extent(renderer)\n- for tick in ticks if tick.label2.get_visible()])\n+ for tick in ticks\n+ if tick.label2.get_visible() and tick.label2.get_in_layout()])\n \n def get_tightbbox(self, renderer=None, *, for_layout_only=False):\n \"\"\"\n```\nbut a few questions remain\n- The end-user experience is not great if one really needs to do (\\*); can we design a better API?\n- Ideally, I only want to ignore the x-extent of the xticklabels, not their y-extent (although in practice I'm saved by the fact that *other* xticks contribute the necessary info for the y-extent). Should we introduce set_in_layout_x() and set_in_layout_y()?\n\nOf course, the same applies for the y-extent of yticklabels.\n\n### Proposed solution\n\nSee above.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30467",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA -v"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-30467",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "1f8ff336c84e15e648c5ce7379fc29c523d821a2",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30467",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

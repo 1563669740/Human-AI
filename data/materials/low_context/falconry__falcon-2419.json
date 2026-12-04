@@ -1,0 +1,52 @@
+{
+  "task_id": "falconry__falcon-2419",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "77d5e6394a88ead151c9469494749f95f06b24bf",
+  "created_at": "2024-12-09T12:04:12",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "Media handler for `text/plain`\nAs proposed by @maxking on Gitter:\n> I have been trying to add support for msgpack in Mailman's API ([mailman/mailman!977](https://gitlab.com/mailman/mailman/-/merge_requests/977)) and in the process of doing that, I am trying to move off of doing the serialization in our code and setting the request.body/text to setting the `response.media` (in the actual resource) and `response.content_type` (before hand, in a middleware using `request.accept`) to let Falcon do the right thing. One thing I started noticing is that we were still returning some plain text and there is no default handler for `text/plain` response (presumably because it can be done with `response.text` or something). I was wondering if y'all would be open to adding a handler for text/plain, which basically works like identity?",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2419",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA tests"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2419",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "77d5e6394a88ead151c9469494749f95f06b24bf",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2419",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

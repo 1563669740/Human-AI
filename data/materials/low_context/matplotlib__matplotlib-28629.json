@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-28629",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "30f803b2e9b5e237c5c31df57f657ae69bec240d",
+  "created_at": "2024-07-30T16:54:25",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "[Bug]: `Axis.set_in_layout` not respected?\n### Bug summary\n\nIf a tick label appears right at the end of an axis, constrained layout increases the gap between the subplots to accommodate it. This is reasonable behaviour, but sometimes I would like to turn it off. I tried setting `xaxis.set_in_layout(False)`, but that doesn't seem to make a difference. Should it work?\n\n### Code for reproduction\n\n```Python\nimport matplotlib.pyplot as plt\n\n\ndef example_plot(xmax): \n fig, (ax1, ax2) = plt.subplots(ncols=2, layout='constrained')\n \n ax1.set_xlim([0, xmax])\n ax1.set_xticks([0, 100])\n ax1.xaxis.set_in_layout(False)\n \n fig.savefig(f'example_x{xmax}.png')\n \n plt.close(fig)\n \n \nfor xmax in 100, 120:\n example_plot(xmax)\n```\n\n\n### Actual outcome\n\n`example_x120.png`\n![example_x120](https://github.com/user-attachments/assets/986b6055-55c4-4c8e-beb0-10c61d36fcba)\n`example_x100.png`\n![example_x100](https://github.com/user-attachments/assets/4a3feefb-b26c-4384-b5ce-2d8ef99e200f)\n\nWhen the \"100\" tick label is at the end of the x-axis the gap between the subplots is bigger.\n\n### Expected outcome\n\nI would like the gap between the subplots to not depend on the \"100\" label.\n\n### Additional information\n\nI haven't tried, but suspect we could make this work by just returning `None` here if `for_layout_only` is `True` and `self.get_in_layout` is `False`.\nhttps://github.com/matplotlib/matplotlib/blob/040091e9ea35df756ee838fe8b83a9deabe16f26/lib/matplotlib/axis.py#L1365-L1366\n\n### Operating system\n\nRHEL7\n\n### Matplotlib Version\n\n3.9.1\n\n### Matplotlib Backend\n\nQtAgg\n\n### Python version\n\n3.12.4\n\n### Jupyter version\n\nN/A\n\n### Installation\n\nconda",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28629",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28629",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "30f803b2e9b5e237c5c31df57f657ae69bec240d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28629",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-29285",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "7405482fdf3eba989ceb27e6ea71968e356d0b33",
+  "created_at": "2024-12-11T19:56:13",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "[Bug]: Poly3DCollection initialization cannot properly handle parameter verts when it is a list of nested tuples and shade is False \n### Bug summary\n\nThe initialization of an `mpl_toolkits.mplot3d.Poly3DCollection` object cannot properly handle the parameter `verts` when `verts` = a list of (N, 3) array-like nested tuples, and `shade=False`.\n\n### Code for reproduction\n\n```Python\nfrom mpl_toolkits.mplot3d import art3d\ncorners = ((0, 0, 0), (0, 5, 0), (5, 5, 0), (5, 0, 0))\ntri = art3d.Poly3DCollection([corners], shade=True) # Failed when shade=True\n# tri = art3d.Poly3DCollection([corners]) # Passed with the default setting shade=False\n```\n\n\n### Actual outcome\n\n---------------------------------------------------------------------------\nTypeError Traceback (most recent call last)\nCell In[3], line 1\n----> 1 tri = art3d.Poly3DCollection([corners], shade=True)\n\nFile ~/anaconda3/envs/testmpl/lib/python3.12/site-packages/mpl_toolkits/mplot3d/art3d.py:905, in Poly3DCollection.__init__(self, verts, zsort, shade, lightsource, *args, **kwargs)\n 875 \"\"\"\n 876 Parameters\n 877 ----------\n (...)\n 902 and _edgecolors properties.\n 903 \"\"\"\n 904 if shade:\n--> 905 normals = _generate_normals(verts)\n 906 facecolors = kwargs.get('facecolors', None)\n 907 if facecolors is not None:\n\nFile ~/anaconda3/envs/testmpl/lib/python3.12/site-packages/mpl_toolkits/mplot3d/art3d.py:1222, in _generate_normals(polygons)\n 1220 n = len(ps)\n 1221 i1, i2, i3 = 0, n//3, 2*n//3\n-> 1222 v1[poly_i, :] = ps[i1, :] - ps[i2, :]\n 1223 v2[poly_i, :] = ps[i2, :] - ps[i3, :]\n 1224 return np.cross(v1, v2)\n\nTypeError: tuple indices must be integers or slices, not tuple\n\n### Expected outcome\n\nNo error.\n\n### Additional information\n\nWhen `shade=True`, the `__init__` function will first call the function `_generate_normals(polygons)`, where `polygons=verts`. In our case, `verts` is not an instance of `np.ndarray` but a list, so it enters the for loop:\n```python\n for poly_i, ps in enumerate(polygons):\n n = len(ps)\n i1, i2, i3 = 0, n//3, 2*n//3\n v1[poly_i, :] = ps[i1, :] - ps[i2, :]\n v2[poly_i, :] = ps[i2, :] - ps[i3, :]\n```\n`polygons` is `[((0, 0, 0), (0, 5, 0), (5, 5, 0), (5, 0, 0))]`, and `ps` is a nested tuple, so we need to convert `ps` to `np.ndarray` before using the array slicing like `ps[i1, :]`. A possible fix may be setting `ps = np.asarray(ps)` before array slicing.\n\n### Operating system\n\n_No response_\n\n### Matplotlib Version\n\n3.9.2\n\n### Matplotlib Backend\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\nNone",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29285",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-29285",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "7405482fdf3eba989ceb27e6ea71968e356d0b33",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29285",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

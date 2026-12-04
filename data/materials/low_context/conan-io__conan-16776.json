@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16776",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+  "created_at": "2024-08-03T13:10:38",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] export_sources fails if a local repo does not contain the recipe revision being exported\n### Describe the bug\n\nIn a setup where a local repo has higher priority than a remote repo, and a particular recipe revision only exists in the remote repo, operations that involve export_sources for this recipe will fail rather than downloading the sources from the remote.\n\n### How to reproduce it\n\n* Add an empty folder as a local repo at index 0, and ensure conancenter is enabled at index 1.\n* Run `conan create` with a conanfile that requires any package from the conancenter repo.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16776",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16776",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16776",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

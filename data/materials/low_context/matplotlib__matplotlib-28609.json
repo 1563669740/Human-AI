@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-28609",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "e6f2b0c72be421f3b324a55fca1dbc367405cce5",
+  "created_at": "2024-07-23T20:37:00",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: set_url without effect for instances of Line2D with linestyle 'none'\n### Bug summary\n\nBug summary\nUsing SVG-backend, set_url does nothing for for instances of Line2D with linestyle='none', whereas it works for other objects.\nRelated to closed issue: https://github.com/matplotlib/matplotlib/issues/17336\n\n### Code for reproduction\n\n```Python\nfrom matplotlib import pyplot as plt\n\nf = plt.figure()\ns = plt.scatter([1, 2, 3], [4, 5, 6])\ns.set_urls(['http://www.bbc.co.uk/news', 'http://www.google.com', None])\np = plt.plot([1, 3], [6, 5], linestyle='none', color='green', marker='x')\np[0].set_url('http://www.duckduckgo.com')\n\nprint(s.get_urls())\nprint(p[0].get_url())\n\nimport io\nsvg = io.StringIO()\nf.savefig(svg, format='svg')\nf.savefig('test.svg', format='svg')\n\nassert \"http://www.google.com\" in svg.getvalue()\nassert \"http://www.duckduckgo.com\" in svg.getvalue()\n```\n\n\n### Actual outcome\n\nException has occurred: AssertionError\nexception: no description\n File \"/home/peunting/from matplotlib import pyplot as plt.py\", line 18, in <module>\n assert \"http://www.duckduckgo.com\" in svg.getvalue()\nAssertionError: \n\n### Expected outcome\n\nBoth http://www.google.com and http://www.duckduckgo.com should be present in the svg. When the svg is opened in a browser, the plot markers of the line plot should be clickable as well.\n\n### Additional information\n\n_No response_\n\n### Operating system\n\nRocky\n\n### Matplotlib Version\n\n3.8.2\n\n### Matplotlib Backend\n\nQtAgg\n\n### Python version\n\n3.10.12\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\npip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28609",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28609",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "e6f2b0c72be421f3b324a55fca1dbc367405cce5",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28609",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

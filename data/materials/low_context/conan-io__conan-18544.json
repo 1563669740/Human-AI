@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-18544",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "e8ab0ba46ba4d7791193af9478d973f91dbd5d25",
+  "created_at": "2025-06-26T12:37:16",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[feature] Improve cache check-integrity output\n### What is your suggestion?\n\nAfter implementing https://github.com/conan-io/conan/pull/18527, I found an issue with the output of this command.\n\nCurrently, the output of the `conan cache check-integrity` command is somewhat confusing, as it does not display the revisions of the recipe and packages, making it unclear which package it is referring to.\n\n```\n$ conan cache check-integrity hello*\nFound 3 pkg/version recipes matching hello* in local cache\nhello/0.1: Integrity checked: ok\nhello/0.1:dee9f7f985eb1c20e3c41afaa8c35e2a34b5ae0b: Integrity checked: ok\nhello/0.1: Integrity checked: ok\nhello/0.1:522dcea5982a3f8a5b624c16477e47195da2f84f: Integrity checked: ok\nhello/0.1: Integrity checked: ok\nhello/0.1:522dcea5982a3f8a5b624c16477e47195da2f84f: Integrity checked: ok\nhello/0.1: Integrity checked: ok\nhello/0.1:522dcea5982a3f8a5b624c16477e47195da2f84f: Integrity checked: ok\nhello/0.1:522dcea5982a3f8a5b624c16477e47195da2f84f: Integrity checked: ok\nhello/0.1:522dcea5982a3f8a5b624c16477e47195da2f84f: Integrity checked: ok\nhello/0.1: Integrity checked: ok\nhello/0.1:63fead0844576fc02943e16909f08fcdddd6f44b: Integrity checked: ok\n...\n```\n\nI think the output should include the revisions, like:\n\n```\nhello/0.1#fesf46f56s6f7ef7ad123fesf46f56s6f7ef7ad123a: Integrity checked: ok\nhello/0.1#fesf46f56s6f7ef7ad123fesf46f56s6f7ef7ad123a:63fead0844576fc02943e16909f08fcdddd6f44b#ae65f56e5fa5ee5afe65f6ea5fee52132faedfdaa7: Integrity checked: ok\n```\n\nAs this is the reference that could be used to check the issue if the check integrity fails:\n\n```\n$ conan cache path hello/0.1#fesf46f56s6f7ef7ad123fesf46f56s6f7ef7ad123a:63fead0844576fc02943e16909f08fcdddd6f44b#ae65f56e5fa5ee5afe65f6ea5fee52132faedfdaa7\n```\n\ncc/ @AbrilRBS \n\n### Have you read the CONTRIBUTING guide?\n\n- [x] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18544",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18544",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "e8ab0ba46ba4d7791193af9478d973f91dbd5d25",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18544",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

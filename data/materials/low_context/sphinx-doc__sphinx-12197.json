@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12197",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "f0d8e2ef5e8b5887d5d5aac5a547a8b573e80309",
+  "created_at": "2024-03-24T18:18:48",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "[linkcheck] PDF anchor (`...pdf#anchor`) leads to `'utf-8' codec can't decode byte ...`\n### Describe the bug\n\nRelated to https://github.com/sphinx-doc/sphinx/issues/7694.\n\nNote that [the query symbol `?` is not required]( https://en.wikipedia.org/wiki/URL#Syntax) when using an anchor (i.e., `#fragment`).\n\n### How to Reproduce\n\n`index.rst`:\n```rst\n`link1 <https://wci.llnl.gov/sites/wci/files/2020-08/LLNL-SM-654357.pdf?#page=226>`_\n`link2 <https://wci.llnl.gov/sites/wci/files/2020-08/LLNL-SM-654357.pdf#page=226>`_\n`link3 <https://docs.python.org/3/whatsnew/3.11.html?#whatsnew311-pep654>`_\n`link4 <https://docs.python.org/3/whatsnew/3.11.html#whatsnew311-pep654>`_\n```\n\n```bash\n$ sphinx-build -b linkcheck . build\n```\n\nOutput:\n\n```\n( index: line 1) ok https://docs.python.org/3/whatsnew/3.11.html#whatsnew311-pep654\n( index: line 1) redirect https://docs.python.org/3/whatsnew/3.11.html?#whatsnew311-pep654 - with unknown code to https://docs.python.org/3/whatsnew/3.11.html#whatsnew311-pep654\n( index: line 1) broken https://wci.llnl.gov/sites/wci/files/2020-08/LLNL-SM-654357.pdf#page=226 - 'utf-8' codec can't decode byte 0xe2 in position 10: invalid continuation byte\n( index: line 1) broken https://wci.llnl.gov/sites/wci/files/2020-08/LLNL-SM-654357.pdf?#page=226 - 'utf-8' codec can't decode byte 0xe2 in position 10: invalid continuation byte\n```\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-6.0.12-arch1-1-x86_64-with-glibc2.36)\nPython version: 3.10.8 (main, Nov 1 2022, 14:18:21) [GCC 12.2.0])\nPython implementation: CPython\nSphinx version: 5.3.0\nDocutils version: 0.19\nJinja2 version: 3.1.2\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12197",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv -rA --durations 25"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12197",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "f0d8e2ef5e8b5887d5d5aac5a547a8b573e80309",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12197",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

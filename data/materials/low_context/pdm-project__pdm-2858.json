@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2858",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "d5acc2700f9495325411ff10b0e4971b19c296fc",
+  "created_at": "2024-04-29T01:35:21",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Inconsistent behaviour of `pdm add` in mode direct_minimal_versions\n- [ x] I have searched the issue tracker and believe that this is not a duplicate.\n\n## Steps to reproduce\n\n1. Create an empty project, with no dependencies\n2. run `pdm lock --strategy direct_minimal_versions` to activate the locking strategy\n3. run `pdm add django`. This will modify the pyproject file to install the latest compatible django package (-> `django>=4.2.11` for python 3.9)\n4. run again `pdm add django`. The pyproject file will now be modified to install the earliest compatible django package (-> `django>=1.1.3`)\n\n\n## Expected behavior\n\n* Running `pdm add` a second time should have no effect\n\n## Environment Information\n\n```bash\n# Paste the output of `pdm info && pdm info --env` below:\nPDM version:\n 2.15.1\nPython Interpreter:\n D:\\tmp\\test_pdm\\.venv\\Scripts\\python.exe (3.9)\nProject Root:\n D:/tmp/test_pdm\nLocal Packages:\n\n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.9.13\",\n \"os_name\": \"nt\",\n \"platform_machine\": \"AMD64\",\n \"platform_release\": \"10\",\n \"platform_system\": \"Windows\",\n \"platform_version\": \"10.0.19045\",\n \"python_full_version\": \"3.9.13\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.9\",\n \"sys_platform\": \"win32\"\n}\n```\n\n## Discussion\n\n* One could wonder whether `pdm add` should look for the latest or earliest compatible version on its first call. IMHO, the latest version should be sought, even in direct_minimal_versions strategy, since that strategy specifies how the lock file consistency with the pyproject file is enforced, not how the pyproject file is specified\n* Another issue is what `pdm add` should do with respect to what is already specified in the pyproject file. The documentation doesn't say much about the policies followed by PDM if `pdm add` is called for an already-specified dependency\n* When reading the documentation, it is not obvious how to reliably increase the lower bounds of the dependencies specified in the pyproject file with PDM. Should we always first edit the pyproject file and then run `pdm install`?\n\nThanks for the awesome work done on PDM!",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2858",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2858",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "d5acc2700f9495325411ff10b0e4971b19c296fc",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2858",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

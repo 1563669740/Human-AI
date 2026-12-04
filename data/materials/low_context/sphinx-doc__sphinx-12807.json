@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12807",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "1c131dfffe2d359eda93f7d4cc6d920fbe76efe4",
+  "created_at": "2024-08-20T13:35:16",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Double slashes when generating the inventory file URL\n### Describe the bug\n\nThis might be considered an edge case but I've noticed that if the value tuple of a `intersphinx_mapping` contains a base URI with a trailing slash and `None` as the inventory file, Sphinx will try to load a URL with double slashes.\n\n### How to Reproduce\n\nUsing Sphinx 8.0.2 set the following in the `conf.py` file of a `sphinx-quickstart` project:\n\n```python\nextensions = [\"sphinx.ext.intersphinx\"]\nintersphinx_mapping = {'python': ('https://docs.python.org/3/', None)}\n```\n\nRun `make html` and notice the double slashes in the output message:\n\n```console\n...\nloading intersphinx inventory 'python' from https://docs.python.org/3//objects.inv ...\n...\n```\n\nThe double slashes URL could be problematic depending on the web server setup.\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-6.5.0-45-generic-x86_64-with-glibc2.35)\nPython version: 3.10.12 (main, Jul 29 2024, 16:56:48) [GCC 11.4.0])\nPython implementation: CPython\nSphinx version: 8.0.2\nDocutils version: 0.21.2\nJinja2 version: 3.1.4\nPygments version: 2.18.0\n```\n\n\n### Sphinx extensions\n\n```python\n[\"sphinx.ext.intersphinx\"]\n```\n\n\n### Additional context\n\nI think the problem could have been introduced in https://github.com/sphinx-doc/sphinx/pull/12087 where:\n\nhttps://github.com/sphinx-doc/sphinx/blob/f90b506a9ff2b202fbec707be776cfa590519a14/sphinx/ext/intersphinx/_load.py#L185-L186\n\nwas changed into:\n\nhttps://github.com/sphinx-doc/sphinx/blob/fadb6b10cb15d2a8ce336cee307dcb3ff64680bd/sphinx/ext/intersphinx/_load.py#L214\n\n`posixpath.join` removes the trailing slash in the target URI, but the f-string doesn't.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12807",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12807",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "1c131dfffe2d359eda93f7d4cc6d920fbe76efe4",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12807",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

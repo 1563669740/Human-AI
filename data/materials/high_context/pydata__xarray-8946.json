@@ -1,0 +1,276 @@
+{
+  "task_id": "pydata__xarray-8946",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "f0ee037fae05cf4b69b26bae632f9297e81272ca",
+  "created_at": "2024-04-15T20:07:42",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "`where` dtype upcast with numpy 2\n### What happened?\n\nI'm testing my code with numpy 2.0 and current `main` xarray and dask and ran into a change that I guess is expected given the way xarray does things, but want to make sure as it could be unexpected for many users.\n\nDoing `DataArray.where` with an integer array less than 64-bits and an integer as the new value will upcast the array to 64-bit integers (python's `int`). With old versions of numpy this would preserve the dtype of the array. As far as I can tell the relevant xarray code hasn't changed so this seems to be more about numpy making things more consistent.\n\nThe main problem seems to come down to:\n\nhttps://github.com/pydata/xarray/blob/d933578ebdc4105a456bada4864f8ffffd7a2ced/xarray/core/duck_array_ops.py#L218\n\nAs this converts my scalar input `int` to a numpy array. If it didn't do this array conversion then numpy works as expected. See the MCVE for the xarray specific example, but here's the numpy equivalent:\n\n```python\nimport numpy as np\n\na = np.zeros((2, 2), dtype=np.uint16)\n\n# what I'm intending to do with my xarray `data_arr.where(cond, 2)`\nnp.where(a != 0, a, 2).dtype\n# dtype('uint16')\n\n# equivalent to what xarray does:\nnp.where(a != 0, a, np.asarray(2)).dtype\n# dtype('int64')\n\n# workaround, cast my scalar to a specific numpy type\nnp.where(a != 0, a, np.asarray(np.uint16(2))).dtype\n# dtype('uint16')\n```\n\nFrom a numpy point of view, the second where call makes sense that 2 arrays should be upcast to the same dtype so they can be combined. But from an xarray user point of view, I'm entering a scalar so I expect it to be the same as the first where call above.\n\n### What did you expect to happen?\n\nSee above.\n\n### Minimal Complete Verifiable Example\n\n```Python\nimport xarray as xr\nimport numpy as np\n\ndata_arr = xr.DataArray(np.array([1, 2], dtype=np.uint16))\nprint(data_arr.where(data_arr == 2, 3).dtype)\n# int64\n```\n\n\n### MVCE confirmation\n\n- [X] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [X] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [X] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [X] New issue — a search of GitHub Issues suggests this is not a duplicate.\n- [X] Recent environment — the issue occurs with the latest version of xarray and its dependencies.\n\n### Relevant log output\n\n_No response_\n\n### Anything else we need to know?\n\nNumpy 1.x preserves the dtype.\n\n```python\nIn [1]: import numpy as np\n\nIn [2]: np.asarray(2).dtype\nOut[2]: dtype('int64')\n\nIn [3]: a = np.zeros((2, 2), dtype=np.uint16)\n\nIn [4]: np.where(a != 0, a, np.asarray(2)).dtype\nOut[4]: dtype('uint16')\n\nIn [5]: np.where(a != 0, a, np.asarray(np.uint16(2))).dtype\nOut[5]: dtype('uint16')\n```\n\n### Environment\n\n<details>\n\n```\nINSTALLED VERSIONS\n------------------\ncommit: None\npython: 3.11.4 | packaged by conda-forge | (main, Jun 10 2023, 18:08:17) [GCC 12.2.0]\npython-bits: 64\nOS: Linux\nOS-release: 6.4.6-76060406-generic\nmachine: x86_64\nprocessor: x86_64\nbyteorder: little\nLC_ALL: None\nLANG: en_US.UTF-8\nLOCALE: ('en_US', 'UTF-8')\nlibhdf5: 1.14.2\nlibnetcdf: 4.9.2\n\nxarray: 2023.10.2.dev21+gfcdc8102\npandas: 2.2.0.dev0+495.gecf449b503\nnumpy: 2.0.0.dev0+git20231031.42c33f3\nscipy: 1.12.0.dev0+1903.18d0a2f\nnetCDF4: 1.6.5\npydap: None\nh5netcdf: 1.2.0\nh5py: 3.10.0\nNio: None\nzarr: 2.16.1\ncftime: 1.6.3\nnc_time_axis: None\nPseudoNetCDF: None\niris: None\nbottleneck: 1.3.7.post0.dev7\ndask: 2023.10.1+4.g91098a63\ndistributed: 2023.10.1+5.g76dd8003\nmatplotlib: 3.9.0.dev0\ncartopy: None\nseaborn: None\nnumbagg: None\nfsspec: 2023.6.0\ncupy: None\npint: 0.22\nsparse: None\nflox: None\nnumpy_groupies: None\nsetuptools: 68.0.0\npip: 23.2.1\nconda: None\npytest: 7.4.0\nmypy: None\nIPython: 8.14.0\nsphinx: 7.1.2\n```\n\n\n</details>\n\n⚠️ Nightly upstream-dev CI failed ⚠️\n[Workflow Run URL](https://github.com/pydata/xarray/actions/runs/9457361390)\n<details><summary>Python 3.12 Test Summary</summary>\n\n```\nxarray/tests/test_duck_array_ops.py::TestOps::test_where_type_promotion: AssertionError: assert dtype('float64') == <class 'numpy.float32'>\n + where dtype('float64') = array([ 1., nan]).dtype\n + and <class 'numpy.float32'> = np.float32\nxarray/tests/test_duck_array_ops.py::TestDaskOps::test_where_type_promotion: AssertionError: assert dtype('float64') == <class 'numpy.float32'>\n + where dtype('float64') = array([ 1., nan]).dtype\n + and <class 'numpy.float32'> = np.float32\nxarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_dtype[float32]: AssertionError: assert dtype('float64') == dtype('float32')\n + where dtype('float64') = <xarray.DataArray (x: 3)> Size: 24B\\ndask.array<truediv, shape=(3,), dtype=float64, chunksize=(3,), chunktype=numpy.ndarray>\\nCoordinates:\\n * x (x) int64 24B 1 2 3.dtype\n + and dtype('float32') = <xarray.DataArray (x: 3)> Size: 12B\\narray([1. , 1.5, 2. ], dtype=float32)\\nCoordinates:\\n * x (x) int64 24B 1 2 3.dtype\n```\n\n</details>",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8946",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-8946",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "f0ee037fae05cf4b69b26bae632f9297e81272ca",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8946",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+    "files_total": 368,
+    "python_files": 207,
+    "top_level": [
+      {
+        "name": "xarray",
+        "files": 178,
+        "dirs": 13
+      },
+      {
+        "name": "doc",
+        "files": 97,
+        "dirs": 11
+      },
+      {
+        "name": "asv_bench",
+        "files": 23,
+        "dirs": 1
+      },
+      {
+        "name": ".github",
+        "files": 20,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 19,
+        "dirs": 9
+      },
+      {
+        "name": "ci",
+        "files": 12,
+        "dirs": 1
+      },
+      {
+        "name": "licenses",
+        "files": 8,
+        "dirs": 0
+      },
+      {
+        "name": "properties",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "design_notes",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".binder",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "xarray/tests",
+        "py_files": 66,
+        "bytes": 2541777
+      },
+      {
+        "path": "xarray/core",
+        "py_files": 47,
+        "bytes": 2336147
+      },
+      {
+        "path": "asv_bench/benchmarks",
+        "py_files": 21,
+        "bytes": 64766
+      },
+      {
+        "path": "xarray/backends",
+        "py_files": 15,
+        "bytes": 248429
+      },
+      {
+        "path": "xarray/namedarray",
+        "py_files": 10,
+        "bytes": 134430
+      },
+      {
+        "path": "xarray/coding",
+        "py_files": 8,
+        "bytes": 186305
+      },
+      {
+        "path": "properties",
+        "py_files": 6,
+        "bytes": 16495
+      },
+      {
+        "path": "xarray/plot",
+        "py_files": 6,
+        "bytes": 260616
+      },
+      {
+        "path": "xarray",
+        "py_files": 5,
+        "bytes": 65027
+      },
+      {
+        "path": "xarray/util",
+        "py_files": 5,
+        "bytes": 43126
+      },
+      {
+        "path": "doc/gallery",
+        "py_files": 4,
+        "bytes": 4078
+      },
+      {
+        "path": "xarray/testing",
+        "py_files": 3,
+        "bytes": 34181
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 1553
+      },
+      {
+        "path": "ci",
+        "py_files": 2,
+        "bytes": 7961
+      }
+    ],
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "test_files": 73,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 207
+      },
+      {
+        "ext": ".rst",
+        "files": 50
+      },
+      {
+        "ext": ".yml",
+        "files": 26
+      },
+      {
+        "ext": ".png",
+        "files": 17
+      },
+      {
+        "ext": "<none>",
+        "files": 14
+      },
+      {
+        "ext": ".md",
+        "files": 12
+      },
+      {
+        "ext": ".ipynb",
+        "files": 9
+      },
+      {
+        "ext": ".yaml",
+        "files": 8
+      }
+    ],
+    "full_snapshot": "repo_structure/pydata__xarray.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -n 4 --timeout 180 -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "visible_test_entry_points": [
+      "properties/test_encode_decode.py",
+      "properties/test_index_manipulation.py",
+      "properties/test_pandas_roundtrip.py",
+      "properties/test_properties.py",
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_assertions.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_backends_common.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_backends_locks.py",
+      "xarray/tests/test_backends_lru_cache.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/benchmarks-last-release.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

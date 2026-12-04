@@ -1,0 +1,311 @@
+{
+  "task_id": "conan-io__conan-17051",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "216d3acf9a0047a258ac2f3a0645f2dc9a04c630",
+  "created_at": "2024-09-24T10:43:02",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] PkgConfigDeps could not set package component pkg_config_name\n### Describe the bug\n\nThe Conan generator [PkgConfigDeps](https://docs.conan.io/2/reference/tools/gnu/pkgconfigdeps.html#pkgconfigdeps) could not create a new .pc file when trying to customize it via `set_property`. Example:\n\n```python\n deps = PkgConfigDeps(self)\n deps.set_property(\"foo::bar\", \"pkg_config_name\", \"libfoo-qux-3.0\")\n deps.generate()\n```\n\nThe expected .pc file for `bar` component would be `libfoo-qux-3.0.pc`. However, it will generate `foobar.pc` instead.\n\n### Environment \n\nOS: Linux Ubuntu 16.04 (docker image conanio/gcc11-ubuntu16.04:2.7.0)\nConan version: 2.7.0\nCompiler: GCC 11.4.0\n\n\n### How to reproduce it\n\nYou can use a real recipe from CCI to validate the case:\n\n```python\nfrom conan import ConanFile\nfrom conan.tools.gnu import PkgConfigDeps\n\nclass Foo(ConanFile):\n requires = \"libnl/3.8.0\"\n\n def generators(self):\n pkg_config_deps = PkgConfigDeps(self)\n pkg_config_deps.set_property(\"libnl::nl-genl\", \"pkg_config_name\", \"libnl-genl-3.0\")\n pkg_config_deps.generate()\n```\n\n\nThe current recipe revision in CCI (https://github.com/conan-io/conan-center-index/blob/3797812abb1af51e1656968b4fb51522ca3663fc/recipes/libnl/all/conanfile.py) has the follow component:\n\n self.cpp_info.components[\"nl-genl\"].libs = [\"nl-genl-3\"]\n\nThe same will result as `libnl-nl-genl.pc`. Even when using `set_property`, the `pkg_config_name` will not work, it will keep always the same.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17051",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest . -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-17051",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "216d3acf9a0047a258ac2f3a0645f2dc9a04c630",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17051",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+    "files_total": 1041,
+    "python_files": 1004,
+    "top_level": [
+      {
+        "name": "test",
+        "files": 668,
+        "dirs": 123
+      },
+      {
+        "name": "conan",
+        "files": 220,
+        "dirs": 44
+      },
+      {
+        "name": "conans",
+        "files": 129,
+        "dirs": 21
+      },
+      {
+        "name": ".",
+        "files": 12,
+        "dirs": 5
+      },
+      {
+        "name": ".github",
+        "files": 9,
+        "dirs": 1
+      },
+      {
+        "name": ".ci",
+        "files": 3,
+        "dirs": 1
+      }
+    ],
+    "packages": [
+      {
+        "path": "conan/cli/commands",
+        "py_files": 24,
+        "bytes": 140666
+      },
+      {
+        "path": "test/integration/conanfile",
+        "py_files": 22,
+        "bytes": 84870
+      },
+      {
+        "path": "conans/model",
+        "py_files": 20,
+        "bytes": 213608
+      },
+      {
+        "path": "test/integration/remote",
+        "py_files": 19,
+        "bytes": 90601
+      },
+      {
+        "path": "test/functional/toolchains/cmake/cmakedeps",
+        "py_files": 18,
+        "bytes": 189476
+      },
+      {
+        "path": "test/integration/command",
+        "py_files": 18,
+        "bytes": 190299
+      },
+      {
+        "path": "conan/api/subapi",
+        "py_files": 17,
+        "bytes": 114568
+      },
+      {
+        "path": "conan/internal/api/new",
+        "py_files": 17,
+        "bytes": 60865
+      },
+      {
+        "path": "test/integration/command_v2",
+        "py_files": 17,
+        "bytes": 184080
+      },
+      {
+        "path": "test/integration/package_id",
+        "py_files": 17,
+        "bytes": 156750
+      },
+      {
+        "path": "test/integration/lockfile",
+        "py_files": 16,
+        "bytes": 161289
+      },
+      {
+        "path": "test/functional/toolchains/cmake",
+        "py_files": 15,
+        "bytes": 204308
+      },
+      {
+        "path": "test/unittests/util",
+        "py_files": 15,
+        "bytes": 42998
+      },
+      {
+        "path": "conans/client/graph",
+        "py_files": 14,
+        "bytes": 130363
+      },
+      {
+        "path": "test/functional/toolchains/meson",
+        "py_files": 14,
+        "bytes": 55080
+      },
+      {
+        "path": "test/integration",
+        "py_files": 14,
+        "bytes": 43521
+      },
+      {
+        "path": "test/integration/graph",
+        "py_files": 14,
+        "bytes": 92437
+      },
+      {
+        "path": "test/integration/configuration",
+        "py_files": 13,
+        "bytes": 58121
+      },
+      {
+        "path": "conans/client",
+        "py_files": 12,
+        "bytes": 92699
+      },
+      {
+        "path": "test/unittests/model",
+        "py_files": 12,
+        "bytes": 64867
+      },
+      {
+        "path": "test/unittests/tools/files",
+        "py_files": 12,
+        "bytes": 53518
+      },
+      {
+        "path": "test/functional/layout",
+        "py_files": 11,
+        "bytes": 77162
+      },
+      {
+        "path": "conan/test/utils",
+        "py_files": 10,
+        "bytes": 60816
+      },
+      {
+        "path": "conan/tools/gnu",
+        "py_files": 10,
+        "bytes": 105575
+      },
+      {
+        "path": "test/functional/command",
+        "py_files": 10,
+        "bytes": 96561
+      }
+    ],
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "test_files": 528,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 1004
+      },
+      {
+        "ext": "<none>",
+        "files": 9
+      },
+      {
+        "ext": ".txt",
+        "files": 9
+      },
+      {
+        "ext": ".md",
+        "files": 5
+      },
+      {
+        "ext": ".yml",
+        "files": 4
+      },
+      {
+        "ext": ".svg",
+        "files": 3
+      },
+      {
+        "ext": ".props",
+        "files": 2
+      },
+      {
+        "ext": ".jenkins",
+        "files": 1
+      }
+    ],
+    "full_snapshot": "repo_structure/conan-io__conan.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest . -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "visible_test_entry_points": [
+      "conan/test/utils/test_files.py",
+      "test/functional/command/config_install_test.py",
+      "test/functional/command/devflow_test.py",
+      "test/functional/command/export_test.py",
+      "test/functional/command/new_test.py",
+      "test/functional/command/profile_test.py",
+      "test/functional/command/runner_test.py",
+      "test/functional/command/test_build.py",
+      "test/functional/command/test_custom_symlink_home.py",
+      "test/functional/command/test_install_deploy.py",
+      "test/functional/layout/test_build_system_layout_helpers.py",
+      "test/functional/layout/test_editable_cmake.py",
+      "test/functional/layout/test_editable_cmake_components.py",
+      "test/functional/layout/test_editable_msbuild.py",
+      "test/functional/layout/test_exports_sources.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

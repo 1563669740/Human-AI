@@ -1,0 +1,240 @@
+{
+  "task_id": "python-babel__babel-1196",
+  "dataset": "SWE-bench-Live",
+  "repo": "python-babel/babel",
+  "base_commit": "d7a7589a6cee3aa4c68de60f4d69a9cdad50a7ff",
+  "created_at": "2025-03-04T17:35:04",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "Regression in Babel 2.17.0: pybabel extract drops comments for multi-line strings\n**Description**\nAfter upgrading to Babel 2.17.0, I noticed that pybabel extract no longer respects translator comments (# NOTE:) when the corresponding translatable string spans multiple lines. This was not an issue in Babel 2.16.0, making this a regression.\n\n**Steps to Reproduce**\nGiven the following Python code:\n\n```\n'test_string': StringWithMeta(\n # NOTE: Text describing a test string\n string=_(\n 'Text string that is on a new line'\n ),\n),\n```\n\nRunning pybabel extract with Babel 2.17.0 and the parameter --add-comments='NOTE' results in the .pot file missing the comment, whereas in Babel 2.16.0, the comment is correctly extracted.\n\n**Expected Behavior**\nThe comment should appear in the .pot file:\n```\n#. NOTE: Text describing a test string\nmsgid \"Text string that is on a new line\"\nmsgstr \"\"\n```\n\nActual Behavior (Babel 2.17.0 Output)\n```\nmsgid \"Text string that is on a new line\"\nmsgstr \"\"\n```\nThe # NOTE: comment is missing.\n\n**Additional Findings**\nDowngrading to Babel 2.16.0 restores the expected behavior.\nThis only happens when the string spans multiple lines.\nSingle-line strings still retain their comments.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1196",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "python-babel__babel-1196",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "python-babel/babel",
+      "version": "d7a7589a6cee3aa4c68de60f4d69a9cdad50a7ff",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1196",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+    "files_total": 163,
+    "python_files": 72,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 64,
+        "dirs": 17
+      },
+      {
+        "name": "docs",
+        "files": 44,
+        "dirs": 7
+      },
+      {
+        "name": "babel",
+        "files": 30,
+        "dirs": 3
+      },
+      {
+        "name": ".",
+        "files": 16,
+        "dirs": 7
+      },
+      {
+        "name": "scripts",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": ".github",
+        "files": 2,
+        "dirs": 1
+      },
+      {
+        "name": "cldr",
+        "files": 1,
+        "dirs": 0
+      },
+      {
+        "name": "contrib",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests",
+        "py_files": 15,
+        "bytes": 134911
+      },
+      {
+        "path": "tests/messages",
+        "py_files": 14,
+        "bytes": 163142
+      },
+      {
+        "path": "babel",
+        "py_files": 11,
+        "bytes": 268901
+      },
+      {
+        "path": "babel/messages",
+        "py_files": 11,
+        "bytes": 175252
+      },
+      {
+        "path": "babel/localtime",
+        "py_files": 5,
+        "bytes": 10620
+      },
+      {
+        "path": "scripts",
+        "py_files": 5,
+        "bytes": 50557
+      },
+      {
+        "path": "tests/messages/data/project",
+        "py_files": 3,
+        "bytes": 433
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 4278
+      },
+      {
+        "path": "tests/interop",
+        "py_files": 2,
+        "bytes": 572
+      }
+    ],
+    "test_roots": [
+      "tests"
+    ],
+    "test_files": 37,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 72
+      },
+      {
+        "ext": ".rst",
+        "files": 29
+      },
+      {
+        "ext": ".toml",
+        "files": 13
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      },
+      {
+        "ext": ".po",
+        "files": 6
+      },
+      {
+        "ext": ".cfg",
+        "files": 4
+      },
+      {
+        "ext": ".txt",
+        "files": 3
+      }
+    ],
+    "full_snapshot": "repo_structure/python-babel__babel.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/interop/test_jinja2_interop.py",
+      "tests/messages/test_catalog.py",
+      "tests/messages/test_checkers.py",
+      "tests/messages/test_extract.py",
+      "tests/messages/test_frontend.py",
+      "tests/messages/test_js_extract.py",
+      "tests/messages/test_jslexer.py",
+      "tests/messages/test_mofile.py",
+      "tests/messages/test_normalized_string.py",
+      "tests/messages/test_plurals.py",
+      "tests/messages/test_pofile.py",
+      "tests/messages/test_setuptools_frontend.py",
+      "tests/messages/test_toml_config.py",
+      "tests/test_core.py",
+      "tests/test_date_intervals.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

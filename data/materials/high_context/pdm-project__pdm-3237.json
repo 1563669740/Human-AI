@@ -1,0 +1,327 @@
+{
+  "task_id": "pdm-project__pdm-3237",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "fba5a6a65c37c2b9307c4d6c8ce3aacf7abb7c92",
+  "created_at": "2024-10-31T07:54:56",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "[bug] pdm fails to build whl when use_uv is True\n- [x] I have searched the issue tracker and believe that this is not a duplicate.\n\n**Make sure you run commands with `-v` flag before pasting the output.**\n\n## Steps to reproduce\n\nset `pdm config use_uv false`, then make a pdm project, and run `pdm build`, it fails with log\n```\npdm.termui: Preparing environment(Isolated mode) for PEP 517 build...\npdm.termui: Error occurs\nTraceback (most recent call last):\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\termui.py\", line 260, in logging\n yield logger\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\cli\\commands\\build.py\", line 62, in do_build\n sdist_file = SdistBuilder(project.root, project.environment).build(dest)\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\builders\\base.py\", line 84, in wrapper\n return func(*args, **kwargs)\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\builders\\sdist.py\", line 14, in build\n self.install(self._requires, shared=True)\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\builders\\base.py\", line 322, in install\n install_requirements(missing, env)\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\installers\\core.py\", line 45, in install_requirements\n syncer.synchronize()\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\installers\\uv.py\", line 39, in synchronize\n builder.build_uv_lock(include_self=self.install_self)\n File \"C:\\Users\\c.men\\AppData\\Roaming\\pdm\\venv\\lib\\site-packages\\pdm\\formats\\uv.py\", line 100, in build_uv_lock\n group = req.groups[0]\nIndexError: list index out of range\n```\n\n## Actual behavior\n\nIt fails\n\n## Expected behavior\n\nIt successes just as use_uv is False\n\n## Environment Information\n\nI'm using pdm==2.19.3. I checked the source code, and found that when building whl, the Synchronizer's requirements would be just `pdm-backend`, with `groups=[]`, so `req.groups[0]` would be out of range. In my opinion, the simplest way is to run `uv build` when `use_uv ` is True, it seems `uv build` can recognize the contents in `[tool.pdm.build]` such as `excludes`, `is-purelib`, etc. But `uv build` doesn't support `--no-sdist`, so if `pdm build --no-sdist`, `tar.gz` should be removed after `uv build` is called.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3237",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-3237",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "fba5a6a65c37c2b9307c4d6c8ce3aacf7abb7c92",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3237",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3275dfd082df245956f8999caa595999b5beb7f7",
+    "files_total": 353,
+    "python_files": 208,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 162,
+        "dirs": 46
+      },
+      {
+        "name": "src",
+        "files": 130,
+        "dirs": 22
+      },
+      {
+        "name": "docs",
+        "files": 27,
+        "dirs": 5
+      },
+      {
+        "name": ".",
+        "files": 17,
+        "dirs": 8
+      },
+      {
+        "name": ".github",
+        "files": 5,
+        "dirs": 2
+      },
+      {
+        "name": "chatbot",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "news",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "tasks",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "typings",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "src/pdm/cli/commands",
+        "py_files": 24,
+        "bytes": 141553
+      },
+      {
+        "path": "tests/cli",
+        "py_files": 24,
+        "bytes": 211703
+      },
+      {
+        "path": "src/pdm/models",
+        "py_files": 20,
+        "bytes": 155151
+      },
+      {
+        "path": "src/pdm",
+        "py_files": 10,
+        "bytes": 71100
+      },
+      {
+        "path": "tests",
+        "py_files": 9,
+        "bytes": 68644
+      },
+      {
+        "path": "src/pdm/cli/commands/venv",
+        "py_files": 8,
+        "bytes": 20573
+      },
+      {
+        "path": "tests/models",
+        "py_files": 8,
+        "bytes": 29682
+      },
+      {
+        "path": "src/pdm/formats",
+        "py_files": 7,
+        "bytes": 33334
+      },
+      {
+        "path": "src/pdm/cli",
+        "py_files": 6,
+        "bytes": 65953
+      },
+      {
+        "path": "src/pdm/installers",
+        "py_files": 6,
+        "bytes": 44154
+      },
+      {
+        "path": "src/pdm/project",
+        "py_files": 6,
+        "bytes": 58873
+      },
+      {
+        "path": "src/pdm/resolver",
+        "py_files": 6,
+        "bytes": 32091
+      },
+      {
+        "path": "src/pdm/builders",
+        "py_files": 5,
+        "bytes": 15259
+      },
+      {
+        "path": "src/pdm/models/in_process",
+        "py_files": 5,
+        "bytes": 15688
+      },
+      {
+        "path": "src/pdm/environments",
+        "py_files": 4,
+        "bytes": 19069
+      },
+      {
+        "path": "src/pdm/cli/commands/publish",
+        "py_files": 3,
+        "bytes": 23327
+      },
+      {
+        "path": "tasks",
+        "py_files": 3,
+        "bytes": 5732
+      },
+      {
+        "path": "tests/fixtures/projects/test-removal",
+        "py_files": 3,
+        "bytes": 0
+      },
+      {
+        "path": "src/pdm/cli/commands/fix",
+        "py_files": 2,
+        "bytes": 6592
+      },
+      {
+        "path": "src/pdm/pep582",
+        "py_files": 2,
+        "bytes": 4358
+      },
+      {
+        "path": "tests/fixtures/projects/demo-#-with-hash",
+        "py_files": 2,
+        "bytes": 374
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure",
+        "py_files": 2,
+        "bytes": 387
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure-no-dep",
+        "py_files": 2,
+        "bytes": 288
+      },
+      {
+        "path": "tests/fixtures/projects/demo-module",
+        "py_files": 2,
+        "bytes": 50
+      },
+      {
+        "path": "tests/fixtures/projects/demo-parent-package/package-a",
+        "py_files": 2,
+        "bytes": 142
+      }
+    ],
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "test_files": 84,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 208
+      },
+      {
+        "ext": ".md",
+        "files": 40
+      },
+      {
+        "ext": ".toml",
+        "files": 25
+      },
+      {
+        "ext": ".whl",
+        "files": 20
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".txt",
+        "files": 7
+      },
+      {
+        "ext": ".json",
+        "files": 7
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      }
+    ],
+    "full_snapshot": "repo_structure/pdm-project__pdm.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pdm run pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/cli/test_add.py",
+      "tests/cli/test_build.py",
+      "tests/cli/test_cache.py",
+      "tests/cli/test_config.py",
+      "tests/cli/test_fix.py",
+      "tests/cli/test_hooks.py",
+      "tests/cli/test_init.py",
+      "tests/cli/test_install.py",
+      "tests/cli/test_list.py",
+      "tests/cli/test_lock.py",
+      "tests/cli/test_others.py",
+      "tests/cli/test_outdated.py",
+      "tests/cli/test_publish.py",
+      "tests/cli/test_python.py",
+      "tests/cli/test_remove.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

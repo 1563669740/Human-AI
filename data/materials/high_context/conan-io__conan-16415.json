@@ -1,0 +1,311 @@
+{
+  "task_id": "conan-io__conan-16415",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "a474e3d67c1a0acfc4f8fa7db2f71de4bd089466",
+  "created_at": "2024-06-06T07:59:48",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] Consistent command results and error messages accross install/create and graph\n### What is your suggestion?\n\nWhen a dependency is `missing` or `invalid`, CLI commands `install`, `create`, etc, will output pertinent error messages and the exit code of the application will be `!=0`, meaning the command failed.\n\nMaking some tests, we have found an inconsistency all along `conan graph` subcommands.\n`conan graph info` and `conan graph build-order` should output the same errors as `install` does and should fail in the same way. This does not imply when an error is found not generating the graph output. Commands should generate same graph output but they should fail.\n\n## Example\n\n```sh\n conan install --requires \"unleash-client-cpp/1.3.0\"\n```\n\n<details>\n\n```\n\n======== Input profiles ========\nProfile host:\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=apple-clang\ncompiler.cppstd=gnu17\ncompiler.libcxx=libc++\ncompiler.version=15\nos=Macos\n\nProfile build:\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=apple-clang\ncompiler.cppstd=gnu17\ncompiler.libcxx=libc++\ncompiler.version=15\nos=Macos\n\n\n======== Computing dependency graph ========\nGraph root\n cli\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e - Cache\n libcurl/8.6.0#752cd9c3df0e9487b72301862f15a965 - Cache\n nlohmann_json/3.11.3#45828be26eb619a2e04ca517bb7b828d - Cache\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522 - Cache\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2 - Cache\nBuild requirements\n autoconf/2.71#f9307992909d7fb3df459340f1932809 - Cache\n automake/1.16.5#058bda3e21c36c9aa8425daf3c1faf50 - Cache\n gnu-config/cci.20210814#dc430d754f465e8c74463019672fb97b - Cache\n libtool/2.4.7#08316dad5c72c541ed21e039e4cf217b - Cache\n m4/1.4.19#b38ced39a01e31fef5435bc634461fd2 - Cache\n meson/1.2.2#04bdfb85d665c82b08a3510aee3ffd19 - Cache\n ninja/1.11.1#77587f8c8318662ac8e5a7867eb4be21 - Cache\n pkgconf/2.1.0#27f44583701117b571307cf5b5fe5605 - Cache\nResolved version ranges\n libcurl/[>=7.78.0 <9]: libcurl/8.6.0\n zlib/[>=1.2.11 <2]: zlib/1.3.1\n\n======== Computing necessary packages ========\ncpr/1.10.5: Compatible package ID 01269d344dd5584f4884dfbce8b9b77ae08480e6 equal to the default package ID: Skipping it.\ncpr/1.10.5: Checking 5 compatible configurations\ncpr/1.10.5: Compatible configurations not found in cache, checking servers\ncpr/1.10.5: 'dfee4b06bfe93e4207413fffd653ec0bb2ef0d5c': compiler.cppstd=17\ncpr/1.10.5: '1b581912b6a996992095ec289d8a10caf974e2df': compiler.cppstd=20\ncpr/1.10.5: 'b59d6a6f26a2d7f87370035527ef219122bb9093': compiler.cppstd=gnu20\ncpr/1.10.5: '7b4224207f3ce01b81f5d00add4296667a22e2ba': compiler.cppstd=23\ncpr/1.10.5: '839343c67d23729138e2ac0c4c4386e281cd1ffc': compiler.cppstd=gnu23\nunleash-client-cpp/1.3.0: Compatible package ID e73661f3afc6efaa3f8ba17b9263163c204f8c52 equal to the default package ID: Skipping it.\nunleash-client-cpp/1.3.0: Checking 5 compatible configurations\nunleash-client-cpp/1.3.0: Compatible configurations not found in cache, checking servers\nunleash-client-cpp/1.3.0: '6332c366c6c529367a2b716abd77f657b96d3c47': compiler.cppstd=17\nunleash-client-cpp/1.3.0: '9194788030461f5d772c319ed4b3d745e75e2d47': compiler.cppstd=20\nunleash-client-cpp/1.3.0: 'ee3dc95e09fa0d284e807bdf988a10a5cc6e59c9': compiler.cppstd=gnu20\nunleash-client-cpp/1.3.0: '4ff0d71ebb4d6a0900ca4e36b2b780168848c458': compiler.cppstd=23\nunleash-client-cpp/1.3.0: 'dafb9907f23cc61560a25535b18340c225627896': compiler.cppstd=gnu23\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e:01269d344dd5584f4884dfbce8b9b77ae08480e6 - Missing\n libcurl/8.6.0#752cd9c3df0e9487b72301862f15a965:267b943cf33985f9448f72c97e42fcdb5094fcf5 - Missing\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522:e73661f3afc6efaa3f8ba17b9263163c204f8c52 - Missing\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2:2ee39e692ca4177b4b689b15bc1f2cfdf8f83706 - Missing\nBuild requirements\nSkipped binaries\n nlohmann_json/3.11.3, autoconf/2.71, automake/1.16.5, gnu-config/cci.20210814, libtool/2.4.7, m4/1.4.19, meson/1.2.2, ninja/1.11.1, pkgconf/2.1.0\nERROR: Missing binary: cpr/1.10.5:01269d344dd5584f4884dfbce8b9b77ae08480e6\nERROR: Missing binary: libcurl/8.6.0:267b943cf33985f9448f72c97e42fcdb5094fcf5\nERROR: Missing binary: unleash-client-cpp/1.3.0:e73661f3afc6efaa3f8ba17b9263163c204f8c52\nERROR: Missing binary: zlib/1.3.1:2ee39e692ca4177b4b689b15bc1f2cfdf8f83706\n\nzlib/1.3.1: WARN: Can't find a 'zlib/1.3.1' package binary '2ee39e692ca4177b4b689b15bc1f2cfdf8f83706' for the configuration:\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=apple-clang\ncompiler.version=15\nos=Macos\n[options]\nfPIC=True\nshared=False\n\nERROR: Missing prebuilt package for 'cpr/1.10.5', 'libcurl/8.6.0', 'unleash-client-cpp/1.3.0', 'zlib/1.3.1'. You can try:\n - List all available packages using 'conan list zlib/1.3.1:* -r=remote'\n - Explain missing binaries: replace 'conan install ...' with 'conan graph explain ...'\n - Try to build locally from sources using the '--build=cpr/1.10.5 --build=libcurl/8.6.0 --build=unleash-client-cpp/1.3.0 --build=zlib/1.3.1' argument\n\nMore Info at 'https://docs.conan.io/2/knowledge/faq.html#error-missing-prebuilt-package'\n\n```\n</details>\n\n```sh\nconan graph info --requires \"unleash-client-cpp/1.3.0\" > /dev/null\n```\n\n<details>\n\n```\n======== Computing dependency graph ========\nGraph root\n cli\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e - Cache\n libcurl/8.6.0#752cd9c3df0e9487b72301862f15a965 - Cache\n nlohmann_json/3.11.3#45828be26eb619a2e04ca517bb7b828d - Cache\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522 - Cache\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2 - Cache\nBuild requirements\n autoconf/2.71#f9307992909d7fb3df459340f1932809 - Cache\n automake/1.16.5#058bda3e21c36c9aa8425daf3c1faf50 - Cache\n gnu-config/cci.20210814#dc430d754f465e8c74463019672fb97b - Cache\n libtool/2.4.7#08316dad5c72c541ed21e039e4cf217b - Cache\n m4/1.4.19#b38ced39a01e31fef5435bc634461fd2 - Cache\n meson/1.2.2#04bdfb85d665c82b08a3510aee3ffd19 - Cache\n ninja/1.11.1#77587f8c8318662ac8e5a7867eb4be21 - Cache\n pkgconf/2.1.0#27f44583701117b571307cf5b5fe5605 - Cache\nResolved version ranges\n libcurl/[>=7.78.0 <9]: libcurl/8.6.0\n zlib/[>=1.2.11 <2]: zlib/1.3.1\n\n======== Computing necessary packages ========\ncpr/1.10.5: Compatible package ID 01269d344dd5584f4884dfbce8b9b77ae08480e6 equal to the default package ID: Skipping it.\ncpr/1.10.5: Checking 5 compatible configurations\ncpr/1.10.5: Compatible configurations not found in cache, checking servers\ncpr/1.10.5: 'dfee4b06bfe93e4207413fffd653ec0bb2ef0d5c': compiler.cppstd=17\ncpr/1.10.5: '1b581912b6a996992095ec289d8a10caf974e2df': compiler.cppstd=20\ncpr/1.10.5: 'b59d6a6f26a2d7f87370035527ef219122bb9093': compiler.cppstd=gnu20\ncpr/1.10.5: '7b4224207f3ce01b81f5d00add4296667a22e2ba': compiler.cppstd=23\ncpr/1.10.5: '839343c67d23729138e2ac0c4c4386e281cd1ffc': compiler.cppstd=gnu23\nunleash-client-cpp/1.3.0: Compatible package ID e73661f3afc6efaa3f8ba17b9263163c204f8c52 equal to the default package ID: Skipping it.\nunleash-client-cpp/1.3.0: Checking 5 compatible configurations\nunleash-client-cpp/1.3.0: Compatible configurations not found in cache, checking servers\nunleash-client-cpp/1.3.0: '6332c366c6c529367a2b716abd77f657b96d3c47': compiler.cppstd=17\nunleash-client-cpp/1.3.0: '9194788030461f5d772c319ed4b3d745e75e2d47': compiler.cppstd=20\nunleash-client-cpp/1.3.0: 'ee3dc95e09fa0d284e807bdf988a10a5cc6e59c9': compiler.cppstd=gnu20\nunleash-client-cpp/1.3.0: '4ff0d71ebb4d6a0900ca4e36b2b780168848c458': compiler.cppstd=23\nunleash-client-cpp/1.3.0: 'dafb9907f23cc61560a25535b18340c225627896': compiler.cppstd=gnu23\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e:01269d344dd5584f4884dfbce8b9b77ae08480e6 - Missing\n libcurl/8.6.0#752cd9c3df0e9487b72301862f15a965:267b943cf33985f9448f72c97e42fcdb5094fcf5 - Missing\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522:e73661f3afc6efaa3f8ba17b9263163c204f8c52 - Missing\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2:2ee39e692ca4177b4b689b15bc1f2cfdf8f83706 - Missing\nBuild requirements\nSkipped binaries\n nlohmann_json/3.11.3, autoconf/2.71, automake/1.16.5, gnu-config/cci.20210814, libtool/2.4.7, m4/1.4.19, meson/1.2.2, ninja/1.11.1, pkgconf/2.1.0\n\n-------- Basic graph information --------\n```\n</details>\n\n```sh\nconan graph build-order --order-by=recipe --requires \"unleash-client-cpp/1.3.0\" > /dev/null\n```\n\n<details>\n\n```\n\n======== Computing dependency graph ========\nGraph root\n cli\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e - Cache\n libcurl/8.8.0#9170903d66d6f6e6795fbb566a403129 - Cache\n nlohmann_json/3.11.3#45828be26eb619a2e04ca517bb7b828d - Cache\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522 - Cache\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2 - Cache\nBuild requirements\n autoconf/2.71#f9307992909d7fb3df459340f1932809 - Cache\n automake/1.16.5#058bda3e21c36c9aa8425daf3c1faf50 - Cache\n gnu-config/cci.20210814#dc430d754f465e8c74463019672fb97b - Cache\n libtool/2.4.7#08316dad5c72c541ed21e039e4cf217b - Cache\n m4/1.4.19#b38ced39a01e31fef5435bc634461fd2 - Cache\n meson/1.2.2#04bdfb85d665c82b08a3510aee3ffd19 - Cache\n ninja/1.11.1#77587f8c8318662ac8e5a7867eb4be21 - Cache\n pkgconf/2.1.0#27f44583701117b571307cf5b5fe5605 - Cache\nResolved version ranges\n libcurl/[>=7.78.0 <9]: libcurl/8.8.0\n zlib/[>=1.2.11 <2]: zlib/1.3.1\n\n======== Computing necessary packages ========\ncpr/1.10.5: Compatible package ID 6da29aec5517b05e82cc36e7f0cea25b756592a1 equal to the default package ID: Skipping it.\ncpr/1.10.5: Checking 5 compatible configurations\ncpr/1.10.5: Compatible configurations not found in cache, checking servers\ncpr/1.10.5: '7c482b127e0f60686b2846e9000db88c8e11666f': compiler.cppstd=17\ncpr/1.10.5: '8190a0a48706aaa6e73601f80ccad90dfb634831': compiler.cppstd=20\ncpr/1.10.5: '033edebf48b9a193f4775cf79a226f42000d28f2': compiler.cppstd=gnu20\ncpr/1.10.5: '4e3c016827f1e0890c20a8270f1157bc59399749': compiler.cppstd=23\ncpr/1.10.5: 'a938cbada2ed4cf609e1017660a982a2d845dfe8': compiler.cppstd=gnu23\nunleash-client-cpp/1.3.0: Compatible package ID 31826f3ddae6dc65d0a7c1f89aee57b356b02c35 equal to the default package ID: Skipping it.\nunleash-client-cpp/1.3.0: Checking 5 compatible configurations\nunleash-client-cpp/1.3.0: Compatible configurations not found in cache, checking servers\nunleash-client-cpp/1.3.0: '075884ad7d4ee0b37c12ff00532b073d1d95a6ed': compiler.cppstd=17\nunleash-client-cpp/1.3.0: 'd1b62f23ae496268defae946797d055b11f8ad07': compiler.cppstd=20\nunleash-client-cpp/1.3.0: '1d89d0c5293777c413984d998ab350e8c256ff3f': compiler.cppstd=gnu20\nunleash-client-cpp/1.3.0: '8dbe067233297ceac6a97a9cfdc6f0511d43e42d': compiler.cppstd=23\nunleash-client-cpp/1.3.0: '0d0154f2b3f41e640700de62e84302ebd7f3ad54': compiler.cppstd=gnu23\nRequirements\n cpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e:6da29aec5517b05e82cc36e7f0cea25b756592a1 - Missing\n libcurl/8.8.0#9170903d66d6f6e6795fbb566a403129:da91ff7ebbce6962ceee923568a6793fa42e7ebe - Missing\n unleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522:31826f3ddae6dc65d0a7c1f89aee57b356b02c35 - Missing\n zlib/1.3.1#f52e03ae3d251dec704634230cd806a2:2ee39e692ca4177b4b689b15bc1f2cfdf8f83706 - Missing\nBuild requirements\nSkipped binaries\n nlohmann_json/3.11.3, autoconf/2.71, automake/1.16.5, gnu-config/cci.20210814, libtool/2.4.7, m4/1.4.19, meson/1.2.2, ninja/1.11.1, pkgconf/2.1.0\n\n======== Computing the build order ========\nzlib/1.3.1#f52e03ae3d251dec704634230cd806a2:2ee39e692ca4177b4b689b15bc1f2cfdf8f83706 - Missing\nlibcurl/8.8.0#9170903d66d6f6e6795fbb566a403129:da91ff7ebbce6962ceee923568a6793fa42e7ebe - Missing\ncpr/1.10.5#a227f2a4f0deed3ee1f8b8237477129e:6da29aec5517b05e82cc36e7f0cea25b756592a1 - Missing\nunleash-client-cpp/1.3.0#a4354a616cd5bdb81354825229954522:31826f3ddae6dc65d0a7c1f89aee57b356b02c35 - Missing\n```\n</details>\n\nAs it can be easily seen, the graph info and build-order commands does not output the expected errors.\n\n### Have you read the CONTRIBUTING guide?\n\n- [X] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16415",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest . -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16415",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "a474e3d67c1a0acfc4f8fa7db2f71de4bd089466",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16415",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+    "files_total": 1041,
+    "python_files": 1004,
+    "top_level": [
+      {
+        "name": "test",
+        "files": 668,
+        "dirs": 123
+      },
+      {
+        "name": "conan",
+        "files": 220,
+        "dirs": 44
+      },
+      {
+        "name": "conans",
+        "files": 129,
+        "dirs": 21
+      },
+      {
+        "name": ".",
+        "files": 12,
+        "dirs": 5
+      },
+      {
+        "name": ".github",
+        "files": 9,
+        "dirs": 1
+      },
+      {
+        "name": ".ci",
+        "files": 3,
+        "dirs": 1
+      }
+    ],
+    "packages": [
+      {
+        "path": "conan/cli/commands",
+        "py_files": 24,
+        "bytes": 140666
+      },
+      {
+        "path": "test/integration/conanfile",
+        "py_files": 22,
+        "bytes": 84870
+      },
+      {
+        "path": "conans/model",
+        "py_files": 20,
+        "bytes": 213608
+      },
+      {
+        "path": "test/integration/remote",
+        "py_files": 19,
+        "bytes": 90601
+      },
+      {
+        "path": "test/functional/toolchains/cmake/cmakedeps",
+        "py_files": 18,
+        "bytes": 189476
+      },
+      {
+        "path": "test/integration/command",
+        "py_files": 18,
+        "bytes": 190299
+      },
+      {
+        "path": "conan/api/subapi",
+        "py_files": 17,
+        "bytes": 114568
+      },
+      {
+        "path": "conan/internal/api/new",
+        "py_files": 17,
+        "bytes": 60865
+      },
+      {
+        "path": "test/integration/command_v2",
+        "py_files": 17,
+        "bytes": 184080
+      },
+      {
+        "path": "test/integration/package_id",
+        "py_files": 17,
+        "bytes": 156750
+      },
+      {
+        "path": "test/integration/lockfile",
+        "py_files": 16,
+        "bytes": 161289
+      },
+      {
+        "path": "test/functional/toolchains/cmake",
+        "py_files": 15,
+        "bytes": 204308
+      },
+      {
+        "path": "test/unittests/util",
+        "py_files": 15,
+        "bytes": 42998
+      },
+      {
+        "path": "conans/client/graph",
+        "py_files": 14,
+        "bytes": 130363
+      },
+      {
+        "path": "test/functional/toolchains/meson",
+        "py_files": 14,
+        "bytes": 55080
+      },
+      {
+        "path": "test/integration",
+        "py_files": 14,
+        "bytes": 43521
+      },
+      {
+        "path": "test/integration/graph",
+        "py_files": 14,
+        "bytes": 92437
+      },
+      {
+        "path": "test/integration/configuration",
+        "py_files": 13,
+        "bytes": 58121
+      },
+      {
+        "path": "conans/client",
+        "py_files": 12,
+        "bytes": 92699
+      },
+      {
+        "path": "test/unittests/model",
+        "py_files": 12,
+        "bytes": 64867
+      },
+      {
+        "path": "test/unittests/tools/files",
+        "py_files": 12,
+        "bytes": 53518
+      },
+      {
+        "path": "test/functional/layout",
+        "py_files": 11,
+        "bytes": 77162
+      },
+      {
+        "path": "conan/test/utils",
+        "py_files": 10,
+        "bytes": 60816
+      },
+      {
+        "path": "conan/tools/gnu",
+        "py_files": 10,
+        "bytes": 105575
+      },
+      {
+        "path": "test/functional/command",
+        "py_files": 10,
+        "bytes": 96561
+      }
+    ],
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "test_files": 528,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 1004
+      },
+      {
+        "ext": "<none>",
+        "files": 9
+      },
+      {
+        "ext": ".txt",
+        "files": 9
+      },
+      {
+        "ext": ".md",
+        "files": 5
+      },
+      {
+        "ext": ".yml",
+        "files": 4
+      },
+      {
+        "ext": ".svg",
+        "files": 3
+      },
+      {
+        "ext": ".props",
+        "files": 2
+      },
+      {
+        "ext": ".jenkins",
+        "files": 1
+      }
+    ],
+    "full_snapshot": "repo_structure/conan-io__conan.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest . -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "visible_test_entry_points": [
+      "conan/test/utils/test_files.py",
+      "test/functional/command/config_install_test.py",
+      "test/functional/command/devflow_test.py",
+      "test/functional/command/export_test.py",
+      "test/functional/command/new_test.py",
+      "test/functional/command/profile_test.py",
+      "test/functional/command/runner_test.py",
+      "test/functional/command/test_build.py",
+      "test/functional/command/test_custom_symlink_home.py",
+      "test/functional/command/test_install_deploy.py",
+      "test/functional/layout/test_build_system_layout_helpers.py",
+      "test/functional/layout/test_editable_cmake.py",
+      "test/functional/layout/test_editable_cmake_components.py",
+      "test/functional/layout/test_editable_msbuild.py",
+      "test/functional/layout/test_exports_sources.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

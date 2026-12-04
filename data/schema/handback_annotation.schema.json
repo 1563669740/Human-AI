@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "handback_annotation.schema.json",
+  "title": "Two-annotator sufficiency label for one control handback (Sec. 4.2.5)",
+  "type": "object",
+  "required": [
+    "handback_event_id",
+    "session_id",
+    "direction",
+    "annotator_id",
+    "label"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "handback_event_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "human_led_to_shared",
+        "shared_to_ai_led"
+      ]
+    },
+    "annotator_id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "enum": [
+        "sufficient",
+        "insufficient",
+        "insufficient_material"
+      ]
+    },
+    "grounds_checked": {
+      "type": "object",
+      "properties": {
+        "diagnosis_documented": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "intended_behavior_documented": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "permitted_next_edits_documented": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "traceable_grounds_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stage_work_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "targeted_checks_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "regression_checks_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "blinded_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adjudicated": {
+      "type": "boolean"
+    },
+    "adjudicated_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "sufficient",
+        "insufficient",
+        "insufficient_material",
+        null
+      ]
+    },
+    "adjudicator_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

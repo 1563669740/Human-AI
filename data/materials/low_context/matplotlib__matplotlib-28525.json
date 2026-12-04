@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-28525",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "0fd212d11cf87a200eb2cfd5b0357d05fc7b3f32",
+  "created_at": "2024-07-08T14:19:46",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: inconsistent colorbar pad for `ImageGrid` with `cbar_mode=\"single\"`\n### Bug summary\n\n`ImageGrid` with `cbar_mode=\"single\"` adds the `axes_pad` between the axes and the colorbar if the colorbar is to the left or at the bottom. That seems inconsistent and unnecessary as the space can be controlled with `cbar_pad`.\n\n### Code for reproduction\n\n```Python\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.axes_grid1 import ImageGrid\n\n\nfig = plt.figure(figsize=(6, 6))\n\nsubfigs = fig.subfigures(2, 2, wspace=0.07, hspace=0.1, linewidth=1)\nfigs = subfigs.flatten()\n\nlocations = [\"left\", \"bottom\", \"right\", \"top\"]\n\nfor fig, location in zip(figs, locations):\n\n fig.set_edgecolor(\"r\")\n\n axgr = ImageGrid(\n fig,\n 111,\n nrows_ncols=(1, 1),\n axes_pad=1. / 2.54,\n cbar_mode=\"single\",\n cbar_location=location,\n cbar_pad=0. / 2.54,\n )\n ax = axgr.axes_all[0]\n ax.text(0.5, 0.5, f\"{location=}\", transform=ax.transAxes, va=\"center\", ha=\"center\")\n ax.set(xticks=[], yticks=[])\n \n cbax = axgr.cbar_axes[0]\n cbax.set(xticks=[], yticks=[])\n\n plt.savefig(\"cbar_mode_single.png\")\n```\n\n\n### Actual outcome\n\n![cbar_mode_single](https://github.com/matplotlib/matplotlib/assets/10194086/526d6c03-5228-485e-83c6-a9781d72a90e)\n\n\n### Expected outcome\n\nI expect all colorbars to hug the axes.\n\n### Additional information\n\n- As mentioned this only happens for `cbar_mode=\"single\"` and `cbar_location` `\"left\"` or `\"bottom\"`\n- This behavior seems to have been around since forever.\n- There is the `cbar_pad` param which can be used to control the distance between axes and colorbar\n- Note that both `cbar_pad` and `axes_pad` are added between the axes and the colorbar\n- I am happy to open to open a PR, but don't see a way to deprecate this gracefully\n\n---\n\n- the space is added in these lines respectively:\n https://github.com/matplotlib/matplotlib/blob/479bd7a0cad2b77ef522c1dd6d65080a4da62b4f/lib/mpl_toolkits/axes_grid1/axes_grid.py#L442-L443\n https://github.com/matplotlib/matplotlib/blob/479bd7a0cad2b77ef522c1dd6d65080a4da62b4f/lib/mpl_toolkits/axes_grid1/axes_grid.py#L471-L472\n- This is tested in\nhttps://github.com/matplotlib/matplotlib/blob/479bd7a0cad2b77ef522c1dd6d65080a4da62b4f/lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py#L420\n- and the image: https://github.com/matplotlib/matplotlib/blob/479bd7a0cad2b77ef522c1dd6d65080a4da62b4f/lib/mpl_toolkits/axes_grid1/tests/baseline_images/test_axes_grid1/image_grid_single_bottom_label_mode_1.png\n\n### Operating system\n\n_No response_\n\n### Matplotlib Version\n\n3.8.4\n\n### Matplotlib Backend\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\nconda",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28525",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28525",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "0fd212d11cf87a200eb2cfd5b0357d05fc7b3f32",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28525",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

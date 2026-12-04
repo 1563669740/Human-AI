@@ -1,0 +1,11 @@
+﻿stage,condition,tasks,issue_chars_median,test_count_median,patch_lines_median
+formative,high_context,44,1540.0,8309.5,23.0
+formative,low_context,45,1521.0,8287.0,14.0
+heldout_live,high_context,50,843.0,3942.0,18.0
+heldout_live,low_context,50,995.0,3935.5,15.5
+heldout_verified,high_context,36,1191.5,49.0,4.5
+heldout_verified,low_context,36,1451.5,40.5,10.0
+mechanism,high_context,36,1729.0,1925.0,19.0
+mechanism,low_context,38,1602.5,1900.5,23.5
+tuning,high_context,12,996.5,1860.5,19.0
+tuning,low_context,12,1229.0,1857.5,36.5

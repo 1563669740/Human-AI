@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-9709",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "9f8dcbd6a9d37d56a14b747b83d97d6b8527a2ab",
+  "created_at": "2024-06-07T06:12:55",
+  "stage": "tuning",
+  "condition": "high_context",
+  "issue_report": "Use \"symilar -d args\" error\n### Bug description\n\n```python\nIn fedora38\n\ncat > test.py << EOF\n#!/usr/bin/env python3\n\nprint('test')\nEOF\n\nsymilar -d 4 test.py test.py\n```\n\n### Command used\n\n```shell\nsymilar.py\n```\n\n\n### Pylint output\n\n```python\n[root@e6aaae57a5ab ~]# symilar -d 4 test.py test.py\nTraceback (most recent call last):\n File \"/usr/bin/symilar\", line 8, in <module>\n sys.exit(run_symilar())\n ^^^^^^^^^^^^^\n File \"/usr/lib/python3.11/site-packages/pylint/__init__.py\", line 84, in run_symilar\n SimilarRun(argv or sys.argv[1:])\n File \"/usr/lib/python3.11/site-packages/pylint/checkers/similar.py\", line 931, in Run\n min_lines = int(val)\n ^^^^^^^^\nValueError: invalid literal for int() with base 10: ''\n```\n\n\n### Expected behavior\n```\n[root@e6aaae57a5ab ~]# symilar --duplicates 4 test.py test.py\nTOTAL lines=6 duplicates=0 percent=0.00\n```\n### Pylint version\n\n```shell\npylint 2.17.4\nastroid 2.15.4\npython 3.11.5\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9709",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9709",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "9f8dcbd6a9d37d56a14b747b83d97d6b8527a2ab",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9709",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

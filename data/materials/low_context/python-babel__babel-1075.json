@@ -1,0 +1,52 @@
+{
+  "task_id": "python-babel__babel-1075",
+  "dataset": "SWE-bench-Live",
+  "repo": "python-babel/babel",
+  "base_commit": "1a03526e2dda9818424c400530163464a2e74b9b",
+  "created_at": "2024-04-24T12:51:46",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "format_timedelta() for minutes=1 and hours=1 with narrow format and pt_BR locale returns an empty string\n## Overview Description\n\nformat_timedelta() for minutes=1 and hours=1 with narrow format and pt_BR locale returns an empty string.\n\n## Steps to Reproduce\n\n```pycon\n>>> import babel\n>>> babel.__version__\n'2.10.3'\n>>> from datetime import timedelta\n>>> from babel import dates\n>>> dates.format_timedelta(timedelta(seconds=1), format='narrow', locale='pt_BR')\n'1 s'\n>>> dates.format_timedelta(timedelta(minutes=1), format='narrow', locale='pt_BR')\n''\n>>> dates.format_timedelta(timedelta(hours=1), format='narrow', locale='pt_BR')\n''\n>>> dates.format_timedelta(timedelta(days=1), format='narrow', locale='pt_BR')\n'1 dia'\n>>> dates.format_timedelta(timedelta(days=30), format='narrow', locale='pt_BR')\n'1 mês'\n>>> dates.format_timedelta(timedelta(days=365), format='narrow', locale='pt_BR')\n'1 ano'\n```\n\n## Actual Results\n\nSee \"Steps to Reproduce\"\n\n## Expected Results\n\nProbably, `1 hora` and `1 min`.\n\n## Reproducibility\n\nAlways.\n\n## Additional Information\n\nIn common/main/pt.xml file:\n\n* `duration-hour` has only `displayName` element\n* `duration-minute` is missing\n\n```xml\n <unitLength type=\"narrow\">\n ...\n <unit type=\"duration-day\">\n <displayName>dia</displayName>\n <unitPattern count=\"one\">{0} dia</unitPattern>\n <unitPattern count=\"other\">{0} dias</unitPattern>\n <perUnitPattern>{0}/dia</perUnitPattern>\n </unit>\n <unit type=\"duration-hour\">\n <displayName>hora</displayName>\n </unit>\n <unit type=\"duration-second\">\n <displayName>seg</displayName>\n <unitPattern count=\"one\">{0} s</unitPattern>\n <unitPattern count=\"other\">{0} s</unitPattern>\n <perUnitPattern>{0}/seg</perUnitPattern>\n </unit>\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1075",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "python-babel__babel-1075",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "python-babel/babel",
+      "version": "1a03526e2dda9818424c400530163464a2e74b9b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1075",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

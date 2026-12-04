@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-10045",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "2e0c41f66ee7a9fddbc517a3ca75a2ce0cf2efd1",
+  "created_at": "2024-10-25T23:40:31",
+  "stage": "tuning",
+  "condition": "high_context",
+  "issue_report": "Undocumented `--colorized` option for pyreverse in 3.2.0-dev0 docs\n### Bug description\n\nIn latest docs (3.2.0-dev-0) (at time of writing) there was no documentation for the --colorized option:\nhttps://pylint.readthedocs.io/en/latest/pyreverse.html\n\nI raise this issue because we've had a PR opened to integrate the option in a down-stream tool:\n[sphinx-pyreverse](https://github.com/alendit/sphinx-pyreverse)\n\n\n### Configuration\n\n_No response_\n\n### Command used\n\n```shell\nopen https://pylint.readthedocs.io/en/latest/pyreverse.html\n```\n\n\n### Pylint output\n\n```python\nn/a\n```\n\n\n### Expected behavior\n\nThat the feature be documented :)\n\n### Pylint version\n\n```shell\npylint 3.2.0-dev\n```\n\n\n### OS / Environment\n\nn/a\n\n### Additional dependencies\n\n```python\nn/a\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10045",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-10045",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "2e0c41f66ee7a9fddbc517a3ca75a2ce0cf2efd1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10045",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

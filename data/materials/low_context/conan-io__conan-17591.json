@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-17591",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "eb95f5b9472f8d75888d0ffcecba32e17a882423",
+  "created_at": "2025-01-17T16:21:00",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "strip_root behaviour with pattern differs between tools.unzip and tools.untargz\n### Environment details\n\nConan version 1.57.0\n\n### Steps to reproduce\n\nConsider an archive with a structure like this\n\n- root_dir/a.txt\n- root_dir/b.txt\n\nThis is compressed once as .tar.gz and once as .zip. I would expect this command:\n\n`conans.tools.unzip(\"archive.XXX\", pattern=\"a.txt\", strip_root=True)`\n\nto extract a.txt. But this only happens for the .tar.gz archive. For the zip, I need to specify root_dir in the pattern.\n\nBoth behaviours can be argued for (though I'd say if I pass strip_root, I have expressed I do not care about the root directory, and do not want to pass its name in my pattern -- that's half the point of the option) but it should certainly be consistent.\n\n### Logs\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17591",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest . -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-17591",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "eb95f5b9472f8d75888d0ffcecba32e17a882423",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17591",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

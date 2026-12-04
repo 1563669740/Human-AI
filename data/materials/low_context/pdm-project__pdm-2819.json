@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2819",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "cd07cbf413c5f55006308856660ee1208285c83b",
+  "created_at": "2024-04-15T14:02:23",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Allow setting PDM_PREFER_BINARY in pyproject.toml\nCurrently to make pdm prefer binaries (a sensible default when working teams across different archs and machines) you have to use an env var. It would be nice to be able to set this in pyproject.toml so it happens automatically.\n\nI'm guessing by the use of an env var that passing the state around is non-trivial. What about allowing setting any env var in pyproject.toml and having pdm set it? (extending what's already possible for `tool.pdm.scripts`)\n\nIf this is already possible and I've missed it, sorry!",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2819",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2819",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "cd07cbf413c5f55006308856660ee1208285c83b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2819",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2817",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "a1b0cb24d51cfd4ab3760c86e432416f5bb6f7b3",
+  "created_at": "2024-04-15T09:47:52",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Editable install shouldn't be cached\n- [x] I have searched the issue tracker and believe that this is not a duplicate.\n\n**Make sure you run commands with `-v` flag before pasting the output.**\n\n## Steps to reproduce\n\nThere are multiple reproducible issues with editable caching. I hit multiple since the 2.14 release, here's the main cases\n\n### Different projects, same name\n\nJust create 2 different `pdm` self-installable projects (`distribution=true`) with the same name (`test-project` or `demo` are realistic candidates) without using git.\n\nThe first project editable self-install will be OK.\nThe 2nd one will have the same cache key (`demo-0.1.0-0.editable-py3-none-any.whl.cache`) and instead of being self installed, it will be linked to the first one (`import demo` import project 1 instead of 2).\n\n### Same project, multiple clones\n\nClone twice the same installable project (general case will be `HEAD=main`) and `pdm install` them.\nSame result as the previous case, the 2nd one is linked to the first one. If you change branch on the first project, editable install version won't change and 2nd project will silently have the 1st project version.\n\n### Self or dependency\n\nThe same cases occur for both self-install or for editable dependencies.\n\n## Actual behavior\n\n<!--A clear and concise description the result of the above steps-->\n\nEditable installs packages are cached leading self-installs or multiple installs in different envs collide and then to be mixed\n\n## Expected behavior\n\n<!--A clear and concise description of what you expected to happen.-->\nEditable installs are not cached and can be used across multiple projects without collisions and mixups\n\n## Environment Information\n\n```bash\nPDM version:\n 2.14.0\nPython Interpreter:\n /home/noirbizarre/Workspaces/python.copier/.venv/bin/python (3.11)\nProject Root:\n /home/noirbizarre/Workspaces/python.copier\nLocal Packages:\n\n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.11.8\",\n \"os_name\": \"posix\",\n \"platform_machine\": \"x86_64\",\n \"platform_release\": \"6.8.5-arch1-1\",\n \"platform_system\": \"Linux\",\n \"platform_version\": \"#1 SMP PREEMPT_DYNAMIC Thu, 11 Apr 2024 01:47:33 +0000\",\n \"python_full_version\": \"3.11.8\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.11\",\n \"sys_platform\": \"linux\"\n}\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2817",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2817",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "a1b0cb24d51cfd4ab3760c86e432416f5bb6f7b3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2817",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

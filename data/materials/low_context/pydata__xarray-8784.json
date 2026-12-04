@@ -1,0 +1,53 @@
+{
+  "task_id": "pydata__xarray-8784",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "c919739fe6b2cdd46887dda90dcc50cb22996fe5",
+  "created_at": "2024-02-25T14:00:57",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "New alignment option: \"exact\" without broadcasting OR Turn off automatic broadcasting\n### Is your feature request related to a problem?\n\nIf we have two objects with dims `x` and `x1`, then `xr.align(..., join=\"exact\")` will pass because these dimensions are broadcastable.\n\nI'd like a stricter option (`join=\"strict\"`?) that disallows broadcasting.\n\n\n### Describe the solution you'd like\n\n```python\nxr.align(\n xr.DataArray([1], dims=\"x\"),\n xr.DataArray([1], dims=\"x1\"),\n join=\"strict\",\n)\n```\nwould raise an error.\n\nIt'd be nice to have this as a built-in option so we can use\n``` python\nwith xr.set_options(arithmetic_join=\"strict\"):\n ...\n```\n\n\n### Describe alternatives you've considered\n\nAn alternative would be to allow control over automatic broadcasting through the `set_options` context manager., but that seems like it would be more complicated to implement.\n\n### Additional context\n\nThis turns up in staggered grid calculations with xgcm where it is easy to mistakenly construct very high-dimensional arrays because of automatic broadcasting.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8784",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout=180 -rA xarray",
+      "pytest -n 4 --timeout=180 -rA -v xarray"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-8784",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "c919739fe6b2cdd46887dda90dcc50cb22996fe5",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8784",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

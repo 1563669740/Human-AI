@@ -1,0 +1,52 @@
+{
+  "task_id": "falconry__falcon-2459",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "ed80f698e987d5709a1360bb1899a603a81bb59b",
+  "created_at": "2025-06-05T17:20:19",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "Response cookies have an inconsistent same_site parameter\n`Response.unset_cookie` has a `samesite` argument, and `Response.set_cookie` has a `same_site` argument, which does not match at all.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2459",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA tests"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2459",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "ed80f698e987d5709a1360bb1899a603a81bb59b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2459",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

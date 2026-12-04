@@ -1,0 +1,78 @@
+{
+  "generated_from": "hf-mirror.com (SWE-bench-Live/SWE-bench-Live, princeton-nlp/SWE-bench_Verified)",
+  "pool_rows": 817,
+  "pool_eligible": 817,
+  "by_dataset": {
+    "SWE-bench Verified": 357,
+    "SWE-bench-Live": 460
+  },
+  "by_repo": {
+    "SWE-bench Verified::django/django": 231,
+    "SWE-bench Verified::pytest-dev/pytest": 19,
+    "SWE-bench Verified::scikit-learn/scikit-learn": 32,
+    "SWE-bench Verified::sympy/sympy": 75,
+    "SWE-bench-Live::conan-io/conan": 164,
+    "SWE-bench-Live::falconry/falcon": 16,
+    "SWE-bench-Live::matplotlib/matplotlib": 103,
+    "SWE-bench-Live::pdm-project/pdm": 35,
+    "SWE-bench-Live::pydata/xarray": 29,
+    "SWE-bench-Live::pylint-dev/pylint": 62,
+    "SWE-bench-Live::python-babel/babel": 12,
+    "SWE-bench-Live::sphinx-doc/sphinx": 39
+  },
+  "eligible_by_repo": {
+    "SWE-bench Verified::django/django": 231,
+    "SWE-bench Verified::pytest-dev/pytest": 19,
+    "SWE-bench Verified::scikit-learn/scikit-learn": 32,
+    "SWE-bench Verified::sympy/sympy": 75,
+    "SWE-bench-Live::conan-io/conan": 164,
+    "SWE-bench-Live::falconry/falcon": 16,
+    "SWE-bench-Live::matplotlib/matplotlib": 103,
+    "SWE-bench-Live::pdm-project/pdm": 35,
+    "SWE-bench-Live::pydata/xarray": 29,
+    "SWE-bench-Live::pylint-dev/pylint": 62,
+    "SWE-bench-Live::python-babel/babel": 12,
+    "SWE-bench-Live::sphinx-doc/sphinx": 39
+  },
+  "requested_by_repo": {
+    "SWE-bench-Live::matplotlib/matplotlib": 60,
+    "SWE-bench-Live::pydata/xarray": 60,
+    "SWE-bench-Live::pylint-dev/pylint": 24,
+    "SWE-bench-Live::sphinx-doc/sphinx": 60,
+    "SWE-bench-Live::pdm-project/pdm": 60,
+    "SWE-bench-Live::conan-io/conan": 72,
+    "SWE-bench-Live::python-babel/babel": 72,
+    "SWE-bench-Live::falconry/falcon": 72,
+    "SWE-bench Verified::django/django": 24,
+    "SWE-bench Verified::scikit-learn/scikit-learn": 24,
+    "SWE-bench Verified::sympy/sympy": 12,
+    "SWE-bench Verified::pytest-dev/pytest": 12
+  },
+  "shortfall_by_repo": {
+    "SWE-bench-Live::pydata/xarray": {
+      "requested": 60,
+      "available": 29
+    },
+    "SWE-bench-Live::sphinx-doc/sphinx": {
+      "requested": 60,
+      "available": 39
+    },
+    "SWE-bench-Live::pdm-project/pdm": {
+      "requested": 60,
+      "available": 35
+    },
+    "SWE-bench-Live::python-babel/babel": {
+      "requested": 72,
+      "available": 12
+    },
+    "SWE-bench-Live::falconry/falcon": {
+      "requested": 72,
+      "available": 16
+    }
+  },
+  "p2p_missing": 6,
+  "created_at_range": [
+    "2016-09-15T20:01:58+00:00",
+    "2025-08-28T09:51:31"
+  ]
+}

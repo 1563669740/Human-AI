@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2743",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "f828064e3b7426f273ebf86ee28f05659284aa39",
+  "created_at": "2024-03-29T19:06:53",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "pdm always crashes on a poetry project with names including comma\n- [x] I have searched the issue tracker and believe that this is not a duplicate.\n\n**Make sure you run commands with `-v` flag before pasting the output.**\n\n## Steps to reproduce\n\nOn my test project with pyproject.toml of which name contains any comma(,), e.g.:\n\n```toml\n[tool.poetry]\nname = \"test\"\nversion = \"1.0.0\"\ndescrption = \"test project\"\nauthors = [\"Min-Gyu, Kim <alsrbbk@gmail.com>\"]\n\n[tool.poetry.dependencies]\npython = \"~3.11.6\"\n```\n\npdm command-line execution always crashes.\n\n## Actual behavior\n\nI got a main error when executing any CLI commands.\n\nIt seems to be due to a regex, unmatching commas.\n\nExample as follows:\n\n```sh\n$ pdm\nTraceback (most recent call last):\n File \"/home/alsrbbk/.local/bin/pdm\", line 8, in <module>\n sys.exit(main())\n ^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/core.py\", line 288, in main\n return Core().main(args or sys.argv[1:])\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/core.py\", line 181, in main\n args = self._get_cli_args(args, obj)\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/core.py\", line 163, in _get_cli_args\n config = project.pyproject.settings.get(\"options\", {})\n ^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.pyenv/versions/3.11.6/lib/python3.11/functools.py\", line 1001, in __get__\n val = self.func(instance)\n ^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/project/core.py\", line 112, in pyproject\n return PyProject(self.root / self.PYPROJECT_FILENAME, ui=self.core.ui)\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/project/toml_file.py\", line 18, in __init__\n self._data = self.read()\n ^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/project/project_file.py\", line 33, in read\n metadata, settings = converter.convert(None, self._path, None)\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/formats/poetry.py\", line 213, in convert\n return converter.convert()\n ^^^^^^^^^^^^^^^^^^^\n File \"/home/alsrbbk/.local/share/pdm/venv/lib/python3.11/site-packages/pdm/formats/base.py\", line 85, in convert\n raise MetaConvertError(errors, data=self._data, settings=self.settings)\npdm.formats.base.MetaConvertError: \nauthors: 'NoneType' object has no attribute 'groupdict'\n```\n\n## Expected behavior\n\n`$ pdm` execution succeeded and show a help page.\n\n## Environment Information\n\n(cannot launch CLI)",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2743",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2743",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "f828064e3b7426f273ebf86ee28f05659284aa39",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2743",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

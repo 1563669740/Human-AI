@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-8877",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "6af547cdd9beac3b18420ccb204f801603e11519",
+  "created_at": "2024-03-25T18:13:19",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Don't overwrite indexes for region writes, always\n### What happened?\n\nCurrently we don't overwrite indexes when `region=\"auto\"`\nhttps://github.com/pydata/xarray/blob/e6ccedb56ed4bc8d0b7c1f16ab325795330fb19a/xarray/backends/api.py#L1769-L1770\n\nI propose we do this for all region writes and completely disallow modifying indexes with a region write.\n\nThis would match the `map_blocks` model, where all indexes are specified in the `template` and no changes by the mapped function are allowed.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8877",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-8877",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "6af547cdd9beac3b18420ccb204f801603e11519",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8877",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

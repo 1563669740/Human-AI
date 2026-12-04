@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-28970",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+  "created_at": "2024-10-11T18:46:00",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "Add public API for setting an axis unit converter\n### Problem\n\nI would like to define and use a custom unit converter class. The existing `mpl.units.registry` system is type-based, which does not work for my usecase. I need my converter to generalize over types. But I also know exactly which (existing) axis objects should use the converter.\n\nThe closest I can get in associating a custom converter with an existing axis, following the code in `axis.update_units` is\n\n```python\nax = plt.figure().subplots()\nax.xaxis.converter = CustomConverter()\nax.xaxis._update_axisinfo()\nax.xaxis.stale = True\n```\n\n### Proposed Solution\n\nA public `axis.set_converter` API would solve this problem, e.g.\n\n```python\nax = plt.figure().subplots()\nax.set_converter(CustomConverter())\n```\n\nThe idea is that this would basically do what `Axis.update_units` does, but consuming a `ConversionInterface` rather than consuming data and then getting a converter from the registry.\n\n### Additional context and prior art\n\nThe other thing I would mention is that I could probably work-around this problem if the registry lookup were based on the container `dtype` rather than the type of the individual elements (as is currently the case). But that seems to complexify the existing API, whereas the this proposal would add an orthogonal API, and it is probably better for that reason.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28970",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28970",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28970",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

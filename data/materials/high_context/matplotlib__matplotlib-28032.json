@@ -1,0 +1,351 @@
+{
+  "task_id": "matplotlib__matplotlib-28032",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "2723052176c2e1e5cc192061121423ad6685c954",
+  "created_at": "2024-04-05T18:13:58",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "[Bug]: imsave fails on RGBA data when origin is set to lower\n### Bug summary\n\nUnder certain conditions pyplot's imsave() function will fail, with the underlying PIL library throwing an \"array is not C-contiguous\" error (while the array provided to imsave is C-contiguous).\n\n### Code for reproduction\n\n```Python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nresult = np.zeros((100, 100, 4), dtype='uint8')\n\nprint(result.flags) # the ndarray is actually C-contiguous\n\nplt.imsave(fname=\"test_upper.png\", arr=result, format=\"png\", origin=\"upper\")# no problem\nplt.imsave(fname=\"test_lower.png\", arr=result, format=\"png\", origin=\"lower\")# error\n```\n\n\n### Actual outcome\n\n```\nFile [/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/matplotlib/pyplot.py:2200](http://localhost:8888/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/matplotlib/pyplot.py#line=2199), in imsave(fname, arr, **kwargs)\n 2198 @_copy_docstring_and_deprecators(matplotlib.image.imsave)\n 2199 def imsave(fname, arr, **kwargs):\n-> 2200 return matplotlib.image.imsave(fname, arr, **kwargs)\n\nFile [/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/matplotlib/image.py:1659](http://localhost:8888/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/matplotlib/image.py#line=1658), in imsave(fname, arr, vmin, vmax, cmap, format, origin, dpi, metadata, pil_kwargs)\n 1657 pil_kwargs = pil_kwargs.copy()\n 1658 pil_shape = (rgba.shape[1], rgba.shape[0])\n-> 1659 image = PIL.Image.frombuffer(\n 1660 \"RGBA\", pil_shape, rgba, \"raw\", \"RGBA\", 0, 1)\n 1661 if format == \"png\":\n 1662 # Only use the metadata kwarg if pnginfo is not set, because the\n 1663 # semantics of duplicate keys in pnginfo is unclear.\n 1664 if \"pnginfo\" in pil_kwargs:\n\nFile [/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/PIL/Image.py:3020](http://localhost:8888/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/PIL/Image.py#line=3019), in frombuffer(mode, size, data, decoder_name, *args)\n 3018 if args[0] in _MAPMODES:\n 3019 im = new(mode, (1, 1))\n-> 3020 im = im._new(core.map_buffer(data, size, decoder_name, 0, args))\n 3021 if mode == \"P\":\n 3022 from . import ImagePalette\n\nValueError: ndarray is not C-contiguous\n```\n\n### Expected outcome\n\nsaved image\n\n### Additional information\n\n- The input must be an input of size MxNx4. RGBA fails but RGB works.\n- The dtype must be uint8.\n- origin must be set to \"lower\"\n- Image file type can be set to png, jpg, gif, or tiff, and all trigger the same issue. It's likely not a codec-specific problem.\n- The data in the image does not matter.\n\nSuggestion from stackoverflow user Nick ODell:\n[https://github.com/matplotlib/matplotlib/blob/v3.8.3/lib/matplotlib/image.py#L1605](link to code)\n\nIf origin == \"lower\", then the array is reversed in a zero-copy fashion. If this happens, then arr is no longer C contiguous. It then uses ScalarMappable to convert to rgba. However, if the input is already in rgba, it does not copy it. Because of this, using RGB masks the bug, because the copy would be C contiguous.\n\nIt then calls PIL.Image.frombuffer, which appears to assume that its input is C contiguous. (Pillow doesn't appear to document this assumption, so this may actually be a Pillow bug?)\n\n### Operating system\n\n_No response_\n\n### Matplotlib Version\n\n3.8.3\n\n### Matplotlib Backend\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\nNone",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28032",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-28032",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "2723052176c2e1e5cc192061121423ad6685c954",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-28032",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+    "files_total": 4630,
+    "python_files": 905,
+    "top_level": [
+      {
+        "name": "lib",
+        "files": 3112,
+        "dirs": 94
+      },
+      {
+        "name": "galleries",
+        "files": 643,
+        "dirs": 42
+      },
+      {
+        "name": "doc",
+        "files": 539,
+        "dirs": 36
+      },
+      {
+        "name": "extern",
+        "files": 191,
+        "dirs": 16
+      },
+      {
+        "name": "src",
+        "files": 31,
+        "dirs": 2
+      },
+      {
+        "name": ".github",
+        "files": 28,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 24,
+        "dirs": 13
+      },
+      {
+        "name": "tools",
+        "files": 16,
+        "dirs": 0
+      },
+      {
+        "name": "ci",
+        "files": 15,
+        "dirs": 1
+      },
+      {
+        "name": "LICENSE",
+        "files": 11,
+        "dirs": 0
+      },
+      {
+        "name": "requirements",
+        "files": 8,
+        "dirs": 3
+      },
+      {
+        "name": "subprojects",
+        "files": 7,
+        "dirs": 8
+      },
+      {
+        "name": ".circleci",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".devcontainer",
+        "files": 2,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "lib/matplotlib/tests",
+        "py_files": 94,
+        "bytes": 1844214
+      },
+      {
+        "path": "lib/matplotlib",
+        "py_files": 75,
+        "bytes": 3422532
+      },
+      {
+        "path": "galleries/examples/images_contours_and_fields",
+        "py_files": 47,
+        "bytes": 139388
+      },
+      {
+        "path": "galleries/examples/lines_bars_and_markers",
+        "py_files": 47,
+        "bytes": 104796
+      },
+      {
+        "path": "galleries/examples/text_labels_and_annotations",
+        "py_files": 47,
+        "bytes": 117083
+      },
+      {
+        "path": "galleries/examples/mplot3d",
+        "py_files": 46,
+        "bytes": 57384
+      },
+      {
+        "path": "lib/matplotlib/backends",
+        "py_files": 35,
+        "bytes": 580092
+      },
+      {
+        "path": "galleries/examples/subplots_axes_and_figures",
+        "py_files": 33,
+        "bytes": 64962
+      },
+      {
+        "path": "galleries/examples/misc",
+        "py_files": 31,
+        "bytes": 83848
+      },
+      {
+        "path": "galleries/examples/user_interfaces",
+        "py_files": 25,
+        "bytes": 76871
+      },
+      {
+        "path": "galleries/examples/axes_grid1",
+        "py_files": 23,
+        "bytes": 40628
+      },
+      {
+        "path": "galleries/examples/ticks",
+        "py_files": 23,
+        "bytes": 50259
+      },
+      {
+        "path": "galleries/examples/event_handling",
+        "py_files": 21,
+        "bytes": 66095
+      },
+      {
+        "path": "galleries/examples/statistics",
+        "py_files": 21,
+        "bytes": 69761
+      },
+      {
+        "path": "galleries/examples/axisartist",
+        "py_files": 17,
+        "bytes": 30426
+      },
+      {
+        "path": "galleries/examples/shapes_and_collections",
+        "py_files": 17,
+        "bytes": 40561
+      },
+      {
+        "path": "galleries/examples/widgets",
+        "py_files": 17,
+        "bytes": 44593
+      },
+      {
+        "path": "galleries/examples/animation",
+        "py_files": 15,
+        "bytes": 23830
+      },
+      {
+        "path": "tools",
+        "py_files": 14,
+        "bytes": 101545
+      },
+      {
+        "path": "galleries/examples/specialty_plots",
+        "py_files": 12,
+        "bytes": 50535
+      },
+      {
+        "path": "galleries/examples/scales",
+        "py_files": 10,
+        "bytes": 18200
+      },
+      {
+        "path": "galleries/examples/units",
+        "py_files": 10,
+        "bytes": 22575
+      },
+      {
+        "path": "galleries/plot_types/3D",
+        "py_files": 10,
+        "bytes": 5844
+      },
+      {
+        "path": "galleries/users_explain/axes",
+        "py_files": 10,
+        "bytes": 109120
+      },
+      {
+        "path": "lib/mpl_toolkits/axisartist",
+        "py_files": 10,
+        "bytes": 110449
+      }
+    ],
+    "test_roots": [
+      "galleries",
+      "lib"
+    ],
+    "test_files": 130,
+    "language_mix": [
+      {
+        "ext": ".png",
+        "files": 1374
+      },
+      {
+        "ext": ".py",
+        "files": 905
+      },
+      {
+        "ext": ".svg",
+        "files": 673
+      },
+      {
+        "ext": ".pdf",
+        "files": 600
+      },
+      {
+        "ext": ".rst",
+        "files": 414
+      },
+      {
+        "ext": ".h",
+        "files": 157
+      },
+      {
+        "ext": ".pyi",
+        "files": 86
+      },
+      {
+        "ext": ".afm",
+        "files": 60
+      }
+    ],
+    "full_snapshot": "repo_structure/matplotlib__matplotlib.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "galleries",
+      "lib"
+    ],
+    "visible_test_entry_points": [
+      "galleries/examples/text_labels_and_annotations/usetex_baseline_test.py",
+      "galleries/examples/units/evans_test.py",
+      "lib/matplotlib/tests/test_afm.py",
+      "lib/matplotlib/tests/test_agg.py",
+      "lib/matplotlib/tests/test_agg_filter.py",
+      "lib/matplotlib/tests/test_animation.py",
+      "lib/matplotlib/tests/test_api.py",
+      "lib/matplotlib/tests/test_arrow_patches.py",
+      "lib/matplotlib/tests/test_artist.py",
+      "lib/matplotlib/tests/test_axes.py",
+      "lib/matplotlib/tests/test_axis.py",
+      "lib/matplotlib/tests/test_backend_bases.py",
+      "lib/matplotlib/tests/test_backend_cairo.py",
+      "lib/matplotlib/tests/test_backend_gtk3.py",
+      "lib/matplotlib/tests/test_backend_inline.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/cibuildwheel.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

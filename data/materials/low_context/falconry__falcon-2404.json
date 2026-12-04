@@ -1,0 +1,52 @@
+{
+  "task_id": "falconry__falcon-2404",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "11076b8fc78bb61707c271953783198f4b6a04f1",
+  "created_at": "2024-11-10T13:56:15",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "Update request-id recipe to use `contextvars` instead of `threading.local()`\n[`contextvars`](https://docs.python.org/3/library/contextvars.html) is a newer module in the stdlib (3.7+) that is more advanced than `theading.local()` as it not only understand threads, but also `asyncio` coroutines, etc.\n\nUpdate the [Request ID Logging](https://falcon.readthedocs.io/en/stable/user/recipes/request-id.html#request-id-logging) recipe to use `contextvars`.\n\n**Edit**: also add tests for this recipe.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2404",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2404",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "11076b8fc78bb61707c271953783198f4b6a04f1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2404",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-27605",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "d3892d52902fc49103a8ee44c16f60b495a6b636",
+  "created_at": "2024-01-06T11:29:40",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Boxplotting Masked Arrays\n<!--To help us understand and resolve your issue, please fill out the form to the best of your ability.-->\n<!--You can feel free to delete the sections that do not apply.-->\n\n### Bug report\nWhen I try to boxplot several np.arrays of masked values, ax.boxplot includes the masked values. This throws off the analysis of the data and gives me an almost unusable boxplot. \n\n**Bug summary**\nI masked several -9999 values (equipment error values) in order to look at the variances in the rest of our good data (range between 0~500). I masked the -9999 values using a np.ma.masked_less to give an array of good data with several masked values in the array. Once I called these data into the boxplot, it included the masked -9999 values. I patched this bug by switching out the masked_less call with an inequality statement that replaced the -9999 values with erroneous values (i.e. swapped out -9999 with a random number instead of removing it from the data set).\n\n<!--A short 1-2 sentences that succinctly describes the bug-->\nBoxplot function including masked values in a np.array where it should be ignoring said masked values.\n\n**Code for reproduction**\n\n<!--A minimum code snippet required to reproduce the bug.\nPlease make sure to minimize the number of dependencies required, and provide\nany necessary plotted data.\nAvoid using threads, as Matplotlib is (explicitly) not thread-safe.-->\n\n```python\n# Paste your code here\n#\n#\nimport numpy as np\nimport matplotlib.pyplot as plt\n\na = np.ma.array([229.5,374.0,536.5,-9999,-9999,-9999,-9999,-9999,182.0,42.5,49.0])\nb = np.ma.array([363.0,118.5,159.0,-9999,311.0,516.0,380.0,338.5,223.0,211.5,128.5])\nc = np.ma.array([205.5,277.5,141.5,278.0,302.0,251.0,299.0,250.0,315.5,92.1,211.9])\n\na = np.ma.masked_less( a, -9000 )\nb = np.ma.masked_less( b, -9000 )\nc = np.ma.masked_less( c, -9000 )\n\ndata_to_plot = [ a , b, c ]\nlabels = [ 'a', 'c', 'c' ]\n\nfig = plt.figure( 3, figsize = ( 8, 10 ) )\nax = fig.add_subplot( 111, frameon = False )\nbp = ax.boxplot( data_to_plot, patch_artist = True, widths = .85, \n labels = labels, vert = True)\nplt.setp( bp[ 'boxes' ], color = 'black', alpha = .8, linewidth = 3 )\nplt.setp( bp[ 'whiskers' ], color = 'black', linewidth = 3 )\nplt.setp( bp[ 'fliers' ], markeredgecolor = 'black', alpha = 1, markersize = 30, marker = '.' )\nplt.setp( bp[ 'medians' ], color = 'orange', linewidth = 3 )\nplt.setp( bp[ 'means' ], color = 'black' )\nplt.setp( bp[ 'caps' ], color = 'black', linewidth = 4 )\n\ncolors = ['r', 'b', 'g', ]\nfor b in ( bp ):\n for patch, color in zip( bp[ 'boxes' ], colors ):\n patch.set_facecolor( color )\nplt.show()\n```\n\n**Actual outcome**\n\n![bp_masked_array](https://user-images.githubusercontent.com/48063090/53507494-0676fa00-3a86-11e9-87c2-5c9878243670.png)\n\n<!--The output produced by the above code, which may be a screenshot, console output, etc.-->\n\n```\n# If applicable, paste the console output here\n#\n#\n```\n\n**Expected outcome**\n\n<!--A description of the expected outcome from the code snippet-->\n<!--If this used to work in an earlier version of Matplotlib, please note the version it used to work on-->\n\nExpected a boxplot with masked values ignored so only shows unmasked values above -9000\n\n**Matplotlib version**\n<!--Please specify your platform and versions of the relevant libraries you are using:-->\n * Operating system: macOS High Sierra 10.13.6\n * Matplotlib version: 2.0.2\n * Matplotlib backend (`print(matplotlib.get_backend())`): module://ipykernel.pylab.backend_inline\n * Python version: 3.6\n * Jupyter version (if applicable):\n * Other libraries: Spyder 3.1.2\n\n<!--Please tell us how you installed matplotlib and python e.g., from source, pip, conda-->\n<!--If you installed from conda, please specify which channel you used if not the default-->\n\nUnsure how installed. Think it was through pip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27605",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -raA -v"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-27605",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "d3892d52902fc49103a8ee44c16f60b495a6b636",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27605",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

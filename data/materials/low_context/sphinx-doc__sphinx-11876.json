@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-11876",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "bcb1825679aa1aa8d637c4b948a172fa690bec58",
+  "created_at": "2024-01-12T14:18:17",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "linkcheck builder: add a distinct reporting status code for timeouts\n**Is your feature request related to a problem? Please describe.**\nCurrently when the `linkcheck` builder encounters a timeout while checking a link, the corresponding link will be reported as `broken`.\n\nThis makes it difficult to distinguish between webservers that are slow to respond, as compared to received responses that indicate that a given hyperlink no longer returns useful information. That distinction could be valuable, for example to help determine whether hyperlink unavailability is due to transient or network-related conditions.\n\n**Describe the solution you'd like**\nAn additional reporting status for the `linkcheck` builder. The simplest name for this status would be `timeout`.\n\n**Describe alternatives you've considered**\nTODO: are there alternatives approaches that would be an improvement on this?\n\n**Additional context**\nTechnically the linkcheck builder has (at least) two kinds of timeouts - there's a low-level network socket timeout, which we set to 5 seconds, and there's the per-hyperlink request timeout, relating to the time that the (connected) client will wait for a response from the webserver.\n\n- Opened following discussion in #11853.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-11876",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv -rA --durations 25"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-11876",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "bcb1825679aa1aa8d637c4b948a172fa690bec58",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-11876",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

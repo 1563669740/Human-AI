@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15616",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "3e18251f2d5d542a5f9ef538b894764c95caad16",
+  "created_at": "2024-02-07T08:50:32",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] meson toolchain incorrectly handles cross-compilation on same os/arch tuple.\n### Environment details\n\n* Conan version: 2.0.14\n* Python version: 3.10.12\n\n\n### Steps to reproduce\n\n1. install a Yocto SDK or similar that produces ABI incompatible binaries on the same arch.\n2. Set up a host profile that has the same os+arch as the build machine, but has an explicit `tools.build.cross_building:can_run=no` set in `[conf]`.\n3. Attempt to build any meson package and watch it fail when it attempts to test the compilers.\n\n(Note: Support for this to work is necessary as it's entirely possible to have incompatible ABIs between Linux distributions and this is already a problem that plagues binaries hosted by conan-center - In our case, my development distro can't produce binaries that run on our embedded x86_64 distro and vice versa due to ld.so and libc differences so we need to use a cross compilation flow *despite* the architectures being compatible/identical.)\n\nA quick check of the code shows that MesonToolchain only checks cross_compiling, and not can_run. Even if it's not a full cross_compile, if it can't run the binaries, Meson needs to use the cross_compilation flow.\n\n\n### Logs\n\n```\n... snipped ...\n-------- Installing package wayland/1.22.0 (43 of 47) --------\nwayland/1.22.0: Building from source\nwayland/1.22.0: Package wayland/1.22.0:db57ab7809fab3515e28598fd861124ccd5fedb2\nwayland/1.22.0: Copying sources to build folder\nwayland/1.22.0: Building your package in /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b\nwayland/1.22.0: Calling generate()\nwayland/1.22.0: Generators folder: /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo/conan\nWARN: deprecated: Please, do not use a Conan option value directly. Convert 'options.enable_libraries' into a valid Pythondata type, e.g, bool(self.options.shared)\nWARN: deprecated: Please, do not use a Conan option value directly. Convert 'options.enable_dtd_validation' into a valid Pythondata type, e.g, bool(self.options.shared)\nwayland/1.22.0: Generating aggregated env files\nwayland/1.22.0: Generated aggregated env files: ['conanbuild.sh']\nwayland/1.22.0: Calling build()\nwayland/1.22.0: Meson configure cmd: meson setup --native-file \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo/conan/conan_meson_native.ini\" \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo\" \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/src\" -Dprefix=\"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/p\"\nwayland/1.22.0: RUN: meson setup --native-file \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo/conan/conan_meson_native.ini\" \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo\" \"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/src\" -Dprefix=\"/home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/p\"\nDEPRECATION: \"pkgconfig\" entry is deprecated and should be replaced by \"pkg-config\"\nThe Meson build system\nVersion: 1.3.0\nSource dir: /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/src\nBuild dir: /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo\nBuild type: native build\nProject name: wayland\nProject version: 1.22.0\n\n../src/meson.build:1:0: ERROR: Compiler /usr/local/oecore-x86_64/sysroots/x86_64-oesdk-linux/usr/bin/x86_64-oe-linux/x86_64-oe-linux-gcc cannot compile programs.\n\nA full log can be found at /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo/meson-logs/meson-log.txt\n\nwayland/1.22.0: ERROR: \nPackage 'db57ab7809fab3515e28598fd861124ccd5fedb2' build failed\nwayland/1.22.0: WARN: Build folder /home/kuroneko/.conan2/p/b/wayla32f3fb2af00f2/b/build-relwithdebinfo\n*********************************************************\nRecipe 'wayland/1.22.0' cannot build its binary\nIt is possible that this recipe is not Conan 2.0 ready\nIf the recipe comes from ConanCenter, report it at https://github.com/conan-io/conan-center-index/issues\nIf it is your recipe, check if it is updated to 2.0\n*********************************************************\n\nERROR: wayland/1.22.0: Error in build() method, line 103\n meson.configure()\n ConanException: Error 1 while executing\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15616",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA conans/test"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15616",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "3e18251f2d5d542a5f9ef538b894764c95caad16",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15616",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

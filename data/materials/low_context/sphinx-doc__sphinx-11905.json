@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-11905",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "2418e007cea84452fc256a8d56d6125660b5aff2",
+  "created_at": "2024-01-21T18:39:10",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Add versionremoved directive to complement versionadded and deprecated\n## Background\n\nIn [PEP4](https://peps.python.org/pep-0004/), deprecated is a word used to indicate something may be removed in the future.\n\n> Usage of a module may be ‘deprecated’, which means that it may be removed from a future Python release.\n\nThe existing sphinx directives `versionadded`, `versionchanged`, and `deprecated` are excellent in reference documentation, but when something deprecated is removed, its not clear what to do without a `versionremoved` directive. Authoring reference documentation, I'd like to document that something has been around even after it is removed and can't be used any more.\n\n## Proposal\n\nI suggest a `versionremoved` directive is added alongside the other related directives below, together with new documentation alongside `versionadded` [as seen here](https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-versionadded).\n\nhttps://github.com/sphinx-doc/sphinx/blob/d3c91f951255c6729a53e38c895ddc0af036b5b9/sphinx/domains/changeset.py#L21-L31\n\nLooking into the details, it seems like this is relevant to update:\n\n- [ ] Update `versionlabels` and `versionlabel_classes` [in domains/changeset.py](https://github.com/sphinx-doc/sphinx/blob/d3c91f951255c6729a53e38c895ddc0af036b5b9/sphinx/domains/changeset.py#L21-L31)\n- [ ] Update docstring [in addnotes.py](https://github.com/sphinx-doc/sphinx/blob/d3c91f951255c6729a53e38c895ddc0af036b5b9/sphinx/addnodes.py#L357-L362)\n- [ ] Update logic in [builders/changes.py](https://github.com/sphinx-doc/sphinx/blob/d3c91f951255c6729a53e38c895ddc0af036b5b9/sphinx/builders/changes.py#L23-L43)\n- [ ] Update tests in by searching for `paragraph of versionchanged` without case sensitivity in the code base\n\n## Options\n\nSphinx users can patch sphinx via the sphinx extension [`sphinx-removed-in` does](https://github.com/MrSenko/sphinx-removed-in/blob/d92df304b94ccd26a0f412dc2c92273ed2d43194/sphinx_removed_in/__init__.py#L17-L20), from where the proposal stems from - thank you @atodorov, @hroncok, @nicoddemus who have made commits to that project.\n\nFor `sphinx>=2`, this extension is like adding this to a conf.py file:\n\n```python\n# -- Add versionremoved directive ---------------------------------------------------\n# ref: https://github.com/sphinx-doc/sphinx/issues/11480\n#\nfrom sphinx.domains.changeset import VersionChange, versionlabel_classes, versionlabels\n\n\ndef setup(app):\n if \"versionremoved\" not in versionlabels:\n versionlabels[\"versionremoved\"] = \"Removed in version %s\"\n versionlabel_classes[\"versionremoved\"] = \"removed\"\n app.add_directive(\"versionremoved\", VersionChange)\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-11905",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv -rA --durations 25"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-11905",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "2418e007cea84452fc256a8d56d6125660b5aff2",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-11905",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

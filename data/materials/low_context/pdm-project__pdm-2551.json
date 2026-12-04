@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-2551",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "7a29fcbc65c7625bae96f9ec5e45315144e86043",
+  "created_at": "2024-01-11T05:19:39",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Allow exclusion of dependencies\n## Is your feature request related to a problem? Please describe.\n\nWe have the problem that some python libraries have a lot of dependencies that are actually optional but not marked as such and come with the regular installation.\n\nFor example RASA which is a cool library for intent detection but they simply added all dependencies as main dependencies\nhttps://github.com/RasaHQ/rasa/blob/main/pyproject.toml#L65\n\nThis means when I install this I get besides the actual core libraries dependencies to e.g. a telegram client lib or a mongodb library\nThis does not only increase the size of your final application but also introduces potential security or licenses alerts\n\n## Describe the solution you'd like\n\nIt would be great if there would be similar to the `[tool.pdm.overrides]` feature a `[tool.pdm.excludes]` section where I can exclude certain dependencies\nWould be great if this would not only allowing blacklisting that dependency but also then prevents the resolution of the dependency of this depenency if they are not required by other dependencies\n\ne.g.:\n\n```toml\n[tool.pdm.excludes]\npyTelegramBotAPI=<not sure if a version makes sense here>\n\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2551",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2551",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "7a29fcbc65c7625bae96f9ec5e45315144e86043",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2551",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

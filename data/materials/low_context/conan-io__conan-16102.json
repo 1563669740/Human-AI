@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16102",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "524c4400a59626e1b8f699a9742b0445dfadbdff",
+  "created_at": "2024-04-18T09:09:24",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[feature] conan command to report current python and system for troubleshooting\n### What is your suggestion?\n\nSome runtime issues can be caused by the Python interpreter that is invoking Conan, or the environment it is on (see https://github.com/conan-io/conan/issues/15892)\n\nOftentimes in issues I find myself asking users to report the shebang of the Conan command script - for further troubleshooting.\n\nI could be useful if conan had a command, e.g `conan system report` that could give us some basics that help us troubleshooting, for example:\n* The version of Conan\n* The location of the Conan script that is currently running\n* The python interpreter that is running command, if one is being used\n* Alternatively, whether the executable is self-contained (\"frozen\")\n* The CPU architecture that python is reporting (useful on systems that can run multiple architectures like arm64 macOS and Windows)\n* The OS and version\n* The actual/physical CPU type - to highlight cases where the process is running emulating the CPU architecture (Rosetta on macOS Apple Silicon, emulation on Windows ARM64, etc).\n\nOver time we may consider expanding and perhaps reporting the default compiler or build environment, etc (e.g. is the SDKROOT variable defined on macOS, etc)\n\n\n\n### Have you read the CONTRIBUTING guide?\n\n- [ ] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16102",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16102",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "524c4400a59626e1b8f699a9742b0445dfadbdff",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16102",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

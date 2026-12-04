@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16196",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "f0425378dde7d897df39f90e6757688f21a1085e",
+  "created_at": "2024-05-03T05:31:20",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[question] Compatibility with bazel 7.0\nHi! I have a question regarding the compatibility of `conan` with `bazel`. I tried to make my first steps following [this guide](https://docs.conan.io/2/examples/tools/google/bazeltoolchain/build_simple_bazel_project.html#examples-tools-bazel-toolchain-build-simple-bazel-project), which works fine for `bazel 6.2.0`, but fails for me using `bazel 7.0.0` at the build step with the following error message:\n```\n❯ bazel --bazelrc=./conan/conan_bzl.rc build --config=conan-config //main:demo\nExtracting Bazel installation...\nStarting local Bazel server and connecting to it...\nWARNING: --enable_bzlmod is set, but no MODULE.bazel file was found at the workspace root. Bazel will create an empty MODULE.bazel file. Please consider migrating your external dependencies from WORKSPACE to MODULE.bazel. For more details, please refer to https://github.com/bazelbuild/bazel/issues/18958.\nERROR: /tmp/examples2/examples/tools/google/bazeltoolchain/string_formatter/WORKSPACE:2:24: //external:fmt: invalid label '/tmp/examples2/examples/tools/google/bazeltoolchain/string_formatter/conan/fmt/BUILD.bazel' in attribute 'build_file' in 'new_local_repository' rule: invalid target name '/tmp/examples2/examples/tools/google/bazeltoolchain/string_formatter/conan/fmt/BUILD.bazel': target names may not start with '/'\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//main:demo': error loading package 'main': Encountered error while reading extension file 'cc/defs.bzl': no such package '@@rules_cc//cc': error loading package 'external': Could not load //external package\nERROR: error loading package 'main': Encountered error while reading extension file 'cc/defs.bzl': no such package '@@rules_cc//cc': error loading package 'external': Could not load //external package\nINFO: Elapsed time: 4.572s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n```\n\nGetting rid of the warning by passing `--noenable_bzlmod` does not solve the errors and I have now two questions:\n\n* Is is possible (or planned) to support the `bzlmod` mode of `bazel` within the generated files? As it is the new default it looks worthwhile to me.\n* How to get rid of the error? Are some adaptions within the generated files necessary? Or do you think it is also in the long-term favorable to have some special configuration for `bazel` (which I don't know, yet...)?\n\nFor both it would be great, depending on your preferred solution, to update the linked guide above.\n\nThanks in advance!\n\n### Have you read the CONTRIBUTING guide?\n\n- [X] I've read the CONTRIBUTING guide\n[feature] Add Bazel 7.x support\n### What is your suggestion?\n\nConan is not working with Bazel 7.x for now. Figure out the needed changes to make it work with Bazel 6.x, and 7.x.\n\n### Have you read the CONTRIBUTING guide?\n\n- [ ] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16196",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16196",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "f0425378dde7d897df39f90e6757688f21a1085e",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16196",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

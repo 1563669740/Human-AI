@@ -1,0 +1,52 @@
+{
+  "task_id": "falconry__falcon-2254",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "cbca63dc7739720eab856f48b32f9e782438be7a",
+  "created_at": "2024-07-21T21:21:34",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "Deprecate asyncio aliases in `falcon.util`\nI have soft-deprecated them in the docs in https://github.com/falconry/falcon/pull/2252.\nEmit a deprecation warning in a 4.x release, remove in 5.0. Unless we need them again for, e.g., Trio support (?)",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2254",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2254",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "cbca63dc7739720eab856f48b32f9e782438be7a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2254",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

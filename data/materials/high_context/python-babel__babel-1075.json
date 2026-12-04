@@ -1,0 +1,240 @@
+{
+  "task_id": "python-babel__babel-1075",
+  "dataset": "SWE-bench-Live",
+  "repo": "python-babel/babel",
+  "base_commit": "1a03526e2dda9818424c400530163464a2e74b9b",
+  "created_at": "2024-04-24T12:51:46",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "format_timedelta() for minutes=1 and hours=1 with narrow format and pt_BR locale returns an empty string\n## Overview Description\n\nformat_timedelta() for minutes=1 and hours=1 with narrow format and pt_BR locale returns an empty string.\n\n## Steps to Reproduce\n\n```pycon\n>>> import babel\n>>> babel.__version__\n'2.10.3'\n>>> from datetime import timedelta\n>>> from babel import dates\n>>> dates.format_timedelta(timedelta(seconds=1), format='narrow', locale='pt_BR')\n'1 s'\n>>> dates.format_timedelta(timedelta(minutes=1), format='narrow', locale='pt_BR')\n''\n>>> dates.format_timedelta(timedelta(hours=1), format='narrow', locale='pt_BR')\n''\n>>> dates.format_timedelta(timedelta(days=1), format='narrow', locale='pt_BR')\n'1 dia'\n>>> dates.format_timedelta(timedelta(days=30), format='narrow', locale='pt_BR')\n'1 mês'\n>>> dates.format_timedelta(timedelta(days=365), format='narrow', locale='pt_BR')\n'1 ano'\n```\n\n## Actual Results\n\nSee \"Steps to Reproduce\"\n\n## Expected Results\n\nProbably, `1 hora` and `1 min`.\n\n## Reproducibility\n\nAlways.\n\n## Additional Information\n\nIn common/main/pt.xml file:\n\n* `duration-hour` has only `displayName` element\n* `duration-minute` is missing\n\n```xml\n <unitLength type=\"narrow\">\n ...\n <unit type=\"duration-day\">\n <displayName>dia</displayName>\n <unitPattern count=\"one\">{0} dia</unitPattern>\n <unitPattern count=\"other\">{0} dias</unitPattern>\n <perUnitPattern>{0}/dia</perUnitPattern>\n </unit>\n <unit type=\"duration-hour\">\n <displayName>hora</displayName>\n </unit>\n <unit type=\"duration-second\">\n <displayName>seg</displayName>\n <unitPattern count=\"one\">{0} s</unitPattern>\n <unitPattern count=\"other\">{0} s</unitPattern>\n <perUnitPattern>{0}/seg</perUnitPattern>\n </unit>\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1075",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "python-babel__babel-1075",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "python-babel/babel",
+      "version": "1a03526e2dda9818424c400530163464a2e74b9b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1075",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+    "files_total": 163,
+    "python_files": 72,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 64,
+        "dirs": 17
+      },
+      {
+        "name": "docs",
+        "files": 44,
+        "dirs": 7
+      },
+      {
+        "name": "babel",
+        "files": 30,
+        "dirs": 3
+      },
+      {
+        "name": ".",
+        "files": 16,
+        "dirs": 7
+      },
+      {
+        "name": "scripts",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": ".github",
+        "files": 2,
+        "dirs": 1
+      },
+      {
+        "name": "cldr",
+        "files": 1,
+        "dirs": 0
+      },
+      {
+        "name": "contrib",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests",
+        "py_files": 15,
+        "bytes": 134911
+      },
+      {
+        "path": "tests/messages",
+        "py_files": 14,
+        "bytes": 163142
+      },
+      {
+        "path": "babel",
+        "py_files": 11,
+        "bytes": 268901
+      },
+      {
+        "path": "babel/messages",
+        "py_files": 11,
+        "bytes": 175252
+      },
+      {
+        "path": "babel/localtime",
+        "py_files": 5,
+        "bytes": 10620
+      },
+      {
+        "path": "scripts",
+        "py_files": 5,
+        "bytes": 50557
+      },
+      {
+        "path": "tests/messages/data/project",
+        "py_files": 3,
+        "bytes": 433
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 4278
+      },
+      {
+        "path": "tests/interop",
+        "py_files": 2,
+        "bytes": 572
+      }
+    ],
+    "test_roots": [
+      "tests"
+    ],
+    "test_files": 37,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 72
+      },
+      {
+        "ext": ".rst",
+        "files": 29
+      },
+      {
+        "ext": ".toml",
+        "files": 13
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      },
+      {
+        "ext": ".po",
+        "files": 6
+      },
+      {
+        "ext": ".cfg",
+        "files": 4
+      },
+      {
+        "ext": ".txt",
+        "files": 3
+      }
+    ],
+    "full_snapshot": "repo_structure/python-babel__babel.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/interop/test_jinja2_interop.py",
+      "tests/messages/test_catalog.py",
+      "tests/messages/test_checkers.py",
+      "tests/messages/test_extract.py",
+      "tests/messages/test_frontend.py",
+      "tests/messages/test_js_extract.py",
+      "tests/messages/test_jslexer.py",
+      "tests/messages/test_mofile.py",
+      "tests/messages/test_normalized_string.py",
+      "tests/messages/test_plurals.py",
+      "tests/messages/test_pofile.py",
+      "tests/messages/test_setuptools_frontend.py",
+      "tests/messages/test_toml_config.py",
+      "tests/test_core.py",
+      "tests/test_date_intervals.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

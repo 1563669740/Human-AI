@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-8840",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "c2aebd81f144d9c28dec06b447371f540935c1a5",
+  "created_at": "2024-03-15T05:16:05",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Update GroupBy constructor for grouping by multiple variables, dask arrays\n### What is your issue?\n\n`flox` supports grouping by multiple variables (would fix #324, #1056) and grouping by dask variables (would fix #2852).\n\nTo enable this in GroupBy we need to update the constructor's signature to\n1. Accept multiple \"by\" variables.\n2. Accept \"expected group labels\" for grouping by dask variables (like `bins` for `groupby_bins` which already supports grouping by dask variables). This lets us construct the output coordinate without evaluating the dask variable.\n3. We may also want to simultaneously group by a categorical variable (season) and bin by a continuous variable (air temperature). So we also need a way to indicate whether the \"expected group labels\" are \"bin edges\" or categories.\n\n-----\nThe signature in flox is (may be errors!)\n``` python\nxarray_reduce(\n obj: Dataset | DataArray,\n *by: DataArray | str,\n func: str | Aggregation,\n expected_groups: Sequence | np.ndarray | None = None,\n isbin: bool | Sequence[bool] = False,\n ...\n)\n```\n\nYou would calculate that last example using flox as\n``` python\nxarray_reduce(\n ds,\n \"season\", \"air_temperature\", \n expected_groups=[None, np.arange(21, 30, 1)],\n isbin=[False, True],\n ...\n)\n```\n\nThe use of `expected_groups` and `isbin` seems ugly to me (the names could also be better!)\n\n-------\n\nI propose we update [groupby's signature](https://docs.xarray.dev/en/stable/generated/xarray.DataArray.groupby.html) to \n1. change `group: DataArray | str` to `group: DataArray | str | Iterable[str] | Iterable[DataArray]`\n2. We could add a top-level `xr.Bins` object that wraps bin edges + any kwargs to be passed to `pandas.cut`. Note our current [groupby_bins](https://docs.xarray.dev/en/stable/generated/xarray.DataArray.groupby_bins.html) signature has a bunch of kwargs passed directly to pandas.cut.\n3. Finally add `groups: None | ArrayLike | xarray.Bins | Iterable[None | ArrayLike | xarray.Bins]` to pass the \"expected group labels\". \n 1. If `None`, then groups will be auto-detected from non-dask `group` arrays (if `None` for a dask `group`, then raise error).\n 1. If `xarray.Bins` indicates binning by the appropriate variables\n 1. If `ArrayLike` treat as categorical.\n 1. `groups` is a little too similar to `group` so we should choose a better name.\n 1. The ordering of `ArrayLike` would let us fix #757 (pass the seasons in the order you want them in the output)\n\n\nSo then that example becomes\n``` python\nds.groupby(\n [\"season\", \"air_temperature\"], # season is numpy, air_temperature is dask\n groups=[None, xr.Bins(np.arange(21, 30, 1), closed=\"right\")],\n)\n```\n\nThoughts?",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8840",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 --cov=xarray --cov-report=xml --junitxml=pytest.xml -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-8840",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "c2aebd81f144d9c28dec06b447371f540935c1a5",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8840",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

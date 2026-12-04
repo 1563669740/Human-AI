@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15499",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "2c22ae5a2e9ae968148948dd416faa051c3964e3",
+  "created_at": "2024-01-22T22:44:14",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "conan install failing with stacktrace\n### What is your question?\n\nconan 2.0.16\n\nI have a lockfile created with `--lockfile-packages`. Inhere I have a dependency on libcurl: \n```\n [\n \"libcurl/8.4.0#c0e7f02841de4c02cf4f52a54328ebaf%1705889426.739\",\n {\n \"e2b8ce0092c007a3b9528a956da3a687ad4bfb5a\": \"e87a5c3e1453c022b01e87f5bb01b540\"\n }\n ],\n```\nThe package has been build and is in my remote, but not in my local cache.\nThen I call install to get the dependencies installed. \n```\nconan install --lockfile-packages --lockfile=Build/Locks/x86_64-pc-linux-gnu.lock --profile:build Build/Profiles/x86_64-pc-linux-gnu --profile:host Build/Profiles/x86_64-pc-linux-gnu -s:h build_type=Release -s:h &:build_type=Release --update conanfile.py\n```\nWhen calculating what to download from my remote I see this in my graph root:\n```\nboost/1.72.0#31df8f6cf801bd2ad49f3f37b161d770 - Cache (conan-virtual)\nlibcurl/8.4.0#c0e7f02841de4c02cf4f52a54328ebaf - Cache (conan-virtual)\nopenssl/1.1.1q#cec037cbac52f0c1be52ae8577bd84d0 - Cache (conan-virtual)\n``` \nwhich looks fine. The rrev matches!\nLater in the output I see:\n```\nboost/1.72.0#31df8f6cf801bd2ad49f3f37b161d770:2d0b05800c60a849f908be56adf0271307ce8180#e97361f05636c84310f39576d0ed1a82 - Cache\nlibcurl/8.4.0#c0e7f02841de4c02cf4f52a54328ebaf:e2b8ce0092c007a3b9528a956da3a687ad4bfb5a#e87a5c3e1453c022b01e87f5bb01b540 - None\nopenssl/1.1.1q#cec037cbac52f0c1be52ae8577bd84d0:c6d8d2e89cc76cb0a85f21a53647da7b117beff6#514468b2b707d4e7dd632a4037323bed - Cache\n```\nThe rrev, package id and prev matches what I have built and uploaded. But it has \"None\" at the end of the line?\nIt then finishes with a trace:\n```\nERROR: Traceback (most recent call last):\nFile \"/lib/python3.10/site-packages/conan/cli/cli.py\", line 270, in main\ncli.run(args)\nFile \"/lib/python3.10/site-packages/conan/cli/cli.py\", line 180, in run\ncommand.run(self._conan_api, args[0][1:])\nFile \"/lib/python3.10/site-packages/conan/cli/command.py\", line 126, in run\ninfo = self._method(conan_api, parser, *args)\nFile \"/lib/python3.10/site-packages/conan/cli/commands/install.py\", line 73, in install\nconan_api.install.install_binaries(deps_graph=deps_graph, remotes=remotes)\nFile \"/lib/python3.10/site-packages/conan/api/subapi/install.py\", line 21, in install_binaries\ninstaller.install(deps_graph, remotes)\nFile \"/lib/python3.10/site-packages/conans/client/installer.py\", line 258, in install\nself._handle_package(package, install_reference, handled_count, package_count)\nFile \"/lib/python3.10/site-packages/conans/client/installer.py\", line 304, in _handle_package\nassert package.binary in (BINARY_CACHE, BINARY_BUILD, BINARY_DOWNLOAD, BINARY_UPDATE)\nAssertionError\n```\n\nAny clue about what's going on?\n\nRegards\n\n\n### Have you read the CONTRIBUTING guide?\n\n- [X] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15499",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA conans/test"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15499",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "2c22ae5a2e9ae968148948dd416faa051c3964e3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15499",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

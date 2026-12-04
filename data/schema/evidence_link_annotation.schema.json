@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_link_annotation.schema.json",
+  "title": "Annotator listing of the judgments one evidence record can support (RQ2)",
+  "type": "object",
+  "required": [
+    "annotation_id",
+    "session_id",
+    "record_id",
+    "annotator_id",
+    "supported_judgments"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "annotation_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "annotator_id": {
+      "type": "string"
+    },
+    "supported_judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement_text",
+          "category"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requirement_text": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "behavioral_requirement",
+              "interface_contract",
+              "approved_scope",
+              "key_observation",
+              "diagnosis"
+            ]
+          }
+        }
+      }
+    },
+    "system_missed": {
+      "type": "boolean"
+    },
+    "adjudicated": {
+      "type": "boolean"
+    },
+    "adjudicated_supported_judgments": {
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

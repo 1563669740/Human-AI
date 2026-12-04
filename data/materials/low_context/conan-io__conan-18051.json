@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-18051",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "c15ccfcd0aaf343e2feae6fd065dda12225e4824",
+  "created_at": "2025-04-01T08:06:54",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[bug] XCode 16.3 apple-clang 17 support is missing\n### Describe the bug\n\nMacOSX 15.3.2, XCode 16.3, Conan 2.15.0\n\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=apple-clang\ncompiler.cppstd=gnu17\ncompiler.libcxx=libc++\ncompiler.version=17\nos=Macos\n\n### How to reproduce it\n\n1. Update XCode to the newest 16.3\n2. Start conan install . --build\n3. An error received:\n\nERROR: Invalid setting '17' is not a valid 'settings.compiler.version' value.\nPossible values are ['5.0', '5.1', '6.0', '6.1', '7.0', '7.3', '8.0', '8.1', '9.0', '9.1', '10.0', '11.0', '12.0', '13', '13.0', '13.1', '14', '14.0', '15', '15.0', '16', '16.0']",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18051",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18051",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "c15ccfcd0aaf343e2feae6fd065dda12225e4824",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18051",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

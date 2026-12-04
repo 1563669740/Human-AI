@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-9079",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "b83aef65e711e490403a1e37c4e818d7b6c098bc",
+  "created_at": "2024-06-08T12:13:39",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "DataArrayResample.interpolate and passing kwargs\n### What is your issue?\n\nThe docs [here](https://docs.xarray.dev/en/stable/generated/xarray.core.resample.DataArrayResample.interpolate.html) state that it is possible to use `polynomial` interpolation when resampling. \n\nIf you try this though:\n\n```python\ndata_per_minute = ds.resample(\n valid_time=\"1min\"\n).interpolate(\"polynomial\")\n```\n\nYou get the following:\n\n```\nValueError: order is required when method=polynomial\n```\n\nThe docs [here](https://docs.xarray.dev/en/stable/generated/xarray.core.resample.DataArrayResample.interpolate.html) state that you need to pass in order, how is this possible?\n\nIf you then try:\n\n```python\ndata_per_minute = ds.resample(\n valid_time=\"1min\"\n).interpolate(kind=\"polynomial\", order=3)\n```\n\nYou get:\n\n```\nTypeError: Resample.interpolate() got an unexpected keyword argument 'order'\n```\n\nHow can the order be specified? Thank you in advance.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9079",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-9079",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "b83aef65e711e490403a1e37c4e818d7b6c098bc",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9079",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

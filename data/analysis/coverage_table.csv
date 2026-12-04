@@ -1,0 +1,13 @@
+﻿stage,stage_label,dataset,repo,requested,available_in_pool,collected,low_context,high_context,shortfall
+formative,Formative study,SWE-bench-Live,matplotlib/matplotlib,60,103,60,30,30,0
+formative,Formative study,SWE-bench-Live,pydata/xarray,60,29,29,15,14,31
+tuning,Internal tuning,SWE-bench-Live,pylint-dev/pylint,24,62,24,12,12,0
+mechanism,Internal mechanism study,SWE-bench-Live,sphinx-doc/sphinx,60,39,39,20,19,21
+mechanism,Internal mechanism study,SWE-bench-Live,pdm-project/pdm,60,35,35,18,17,25
+heldout_live,Independent evaluation,SWE-bench-Live,conan-io/conan,72,164,72,36,36,0
+heldout_live,Independent evaluation,SWE-bench-Live,python-babel/babel,72,12,12,6,6,60
+heldout_live,Independent evaluation,SWE-bench-Live,falconry/falcon,72,16,16,8,8,56
+heldout_verified,Independent evaluation,SWE-bench Verified,django/django,24,231,24,12,12,0
+heldout_verified,Independent evaluation,SWE-bench Verified,scikit-learn/scikit-learn,24,32,24,12,12,0
+heldout_verified,Independent evaluation,SWE-bench Verified,sympy/sympy,12,75,12,6,6,0
+heldout_verified,Independent evaluation,SWE-bench Verified,pytest-dev/pytest,12,19,12,6,6,0

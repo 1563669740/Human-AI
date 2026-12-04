@@ -1,0 +1,276 @@
+{
+  "task_id": "pydata__xarray-8886",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "cf3655968b8b12cc0ecd28fb324e63fb94d5e7e2",
+  "created_at": "2024-03-28T14:37:27",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Coordinates object permits invalid state\n### What happened?\n\nIt is currently possible to create a `Coordinates` object where a variable shares a name with a dimension, but the variable is not 1D. This is explicitly forbidden by the xarray data model.\n\n\n\n### What did you expect to happen?\n\nIf you try to pass the resulting object into the `Dataset` constructor you get the expected error telling you that this is forbidden, but that error should have been raised by `Coordinates.__init__`.\n\n### Minimal Complete Verifiable Example\n\n```Python\nIn [1]: from xarray.core.coordinates import Coordinates\n\nIn [2]: from xarray.core.variable import Variable\n\nIn [4]: import numpy as np\n\nIn [5]: var = Variable(data=np.arange(6).reshape(2, 3), dims=['x', 'y'])\n\nIn [6]: var\nOut[6]: \n<xarray.Variable (x: 2, y: 3)> Size: 48B\narray([[0, 1, 2],\n [3, 4, 5]])\n\nIn [7]: coords = Coordinates(coords={'x': var}, indexes={})\n\nIn [8]: coords\nOut[8]: \nCoordinates:\n x (x, y) int64 48B 0 1 2 3 4 5\n\nIn [10]: import xarray as xr\n\nIn [11]: ds = xr.Dataset(coords=coords)\n---------------------------------------------------------------------------\nMergeError Traceback (most recent call last)\nCell In[11], line 1\n----> 1 ds = xr.Dataset(coords=coords)\n\nFile ~/Documents/Work/Code/xarray/xarray/core/dataset.py:693, in Dataset.__init__(self, data_vars, coords, attrs)\n 690 if isinstance(coords, Dataset):\n 691 coords = coords._variables\n--> 693 variables, coord_names, dims, indexes, _ = merge_data_and_coords(\n 694 data_vars, coords\n 695 )\n 697 self._attrs = dict(attrs) if attrs else None\n 698 self._close = None\n\nFile ~/Documents/Work/Code/xarray/xarray/core/dataset.py:422, in merge_data_and_coords(data_vars, coords)\n 418 coords = create_coords_with_default_indexes(coords, data_vars)\n 420 # exclude coords from alignment (all variables in a Coordinates object should\n 421 # already be aligned together) and use coordinates' indexes to align data_vars\n--> 422 return merge_core(\n 423 [data_vars, coords],\n 424 compat=\"broadcast_equals\",\n 425 join=\"outer\",\n 426 explicit_coords=tuple(coords),\n 427 indexes=coords.xindexes,\n 428 priority_arg=1,\n 429 skip_align_args=[1],\n 430 )\n\nFile ~/Documents/Work/Code/xarray/xarray/core/merge.py:731, in merge_core(objects, compat, join, combine_attrs, priority_arg, explicit_coords, indexes, fill_value, skip_align_args)\n 729 coord_names.intersection_update(variables)\n 730 if explicit_coords is not None:\n--> 731 assert_valid_explicit_coords(variables, dims, explicit_coords)\n 732 coord_names.update(explicit_coords)\n 733 for dim, size in dims.items():\n\nFile ~/Documents/Work/Code/xarray/xarray/core/merge.py:577, in assert_valid_explicit_coords(variables, dims, explicit_coords)\n 575 for coord_name in explicit_coords:\n 576 if coord_name in dims and variables[coord_name].dims != (coord_name,):\n--> 577 raise MergeError(\n 578 f\"coordinate {coord_name} shares a name with a dataset dimension, but is \"\n 579 \"not a 1D variable along that dimension. This is disallowed \"\n 580 \"by the xarray data model.\"\n 581 )\n\nMergeError: coordinate x shares a name with a dataset dimension, but is not a 1D variable along that dimension. This is disallowed by the xarray data model.\n```\n\n\n### MVCE confirmation\n\n- [X] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [X] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [X] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [x] New issue — a search of GitHub Issues suggests this is not a duplicate.\n- [X] Recent environment — the issue occurs with the latest version of xarray and its dependencies.\n\n### Relevant log output\n\n_No response_\n\n### Anything else we need to know?\n\nI noticed this whilst working on #8872\n\n### Environment\n\n`main`",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8886",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 --cov=xarray --cov-report=xml --junitxml=pytest.xml -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-8886",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "cf3655968b8b12cc0ecd28fb324e63fb94d5e7e2",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-8886",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+    "files_total": 368,
+    "python_files": 207,
+    "top_level": [
+      {
+        "name": "xarray",
+        "files": 178,
+        "dirs": 13
+      },
+      {
+        "name": "doc",
+        "files": 97,
+        "dirs": 11
+      },
+      {
+        "name": "asv_bench",
+        "files": 23,
+        "dirs": 1
+      },
+      {
+        "name": ".github",
+        "files": 20,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 19,
+        "dirs": 9
+      },
+      {
+        "name": "ci",
+        "files": 12,
+        "dirs": 1
+      },
+      {
+        "name": "licenses",
+        "files": 8,
+        "dirs": 0
+      },
+      {
+        "name": "properties",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "design_notes",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".binder",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "xarray/tests",
+        "py_files": 66,
+        "bytes": 2541777
+      },
+      {
+        "path": "xarray/core",
+        "py_files": 47,
+        "bytes": 2336147
+      },
+      {
+        "path": "asv_bench/benchmarks",
+        "py_files": 21,
+        "bytes": 64766
+      },
+      {
+        "path": "xarray/backends",
+        "py_files": 15,
+        "bytes": 248429
+      },
+      {
+        "path": "xarray/namedarray",
+        "py_files": 10,
+        "bytes": 134430
+      },
+      {
+        "path": "xarray/coding",
+        "py_files": 8,
+        "bytes": 186305
+      },
+      {
+        "path": "properties",
+        "py_files": 6,
+        "bytes": 16495
+      },
+      {
+        "path": "xarray/plot",
+        "py_files": 6,
+        "bytes": 260616
+      },
+      {
+        "path": "xarray",
+        "py_files": 5,
+        "bytes": 65027
+      },
+      {
+        "path": "xarray/util",
+        "py_files": 5,
+        "bytes": 43126
+      },
+      {
+        "path": "doc/gallery",
+        "py_files": 4,
+        "bytes": 4078
+      },
+      {
+        "path": "xarray/testing",
+        "py_files": 3,
+        "bytes": 34181
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 1553
+      },
+      {
+        "path": "ci",
+        "py_files": 2,
+        "bytes": 7961
+      }
+    ],
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "test_files": 73,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 207
+      },
+      {
+        "ext": ".rst",
+        "files": 50
+      },
+      {
+        "ext": ".yml",
+        "files": 26
+      },
+      {
+        "ext": ".png",
+        "files": 17
+      },
+      {
+        "ext": "<none>",
+        "files": 14
+      },
+      {
+        "ext": ".md",
+        "files": 12
+      },
+      {
+        "ext": ".ipynb",
+        "files": 9
+      },
+      {
+        "ext": ".yaml",
+        "files": 8
+      }
+    ],
+    "full_snapshot": "repo_structure/pydata__xarray.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -n 4 --timeout 180 --cov=xarray --cov-report=xml --junitxml=pytest.xml -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "visible_test_entry_points": [
+      "properties/test_encode_decode.py",
+      "properties/test_index_manipulation.py",
+      "properties/test_pandas_roundtrip.py",
+      "properties/test_properties.py",
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_assertions.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_backends_common.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_backends_locks.py",
+      "xarray/tests/test_backends_lru_cache.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/benchmarks-last-release.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

@@ -1,0 +1,327 @@
+{
+  "task_id": "pdm-project__pdm-3191",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "16933a1aa41c9d1854dfd4309940b73b3ee008cf",
+  "created_at": "2024-09-29T02:27:15",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "`packages` parameter for the `pre_install` and `post_install` hooks is given as an exhausted generator\n- [x] I have searched the issue tracker and believe that this is not a duplicate.\n\nRan into a regression while migrating a plugin to 2.19 where the `pre_install` and `post_install` hooks' `packages` parameter is always an exhausted generator. Looks like it's due to the recent changes to the sync internals in cdb025c6b7efc118eef8f7ec12309c041198fcc9. Full details in the \"Root Cause\" section.\n\n## Steps to reproduce\n### Plugin\n```python\n# repro-plugin/src/repro_plugin/__init__.py\n\nfrom __future__ import annotations\n\nfrom typing import TYPE_CHECKING, reveal_type\n\nfrom pdm.models.repositories import Package\nfrom pdm.signals import post_install, pre_install\n\nif TYPE_CHECKING:\n from pdm.core import Core\n from pdm.project import Project\n\n\ndef _preinstall_hook(project: Project, packages: list[Package], dry_run: bool, **_):\n if dry_run:\n return\n \n print(\"pre_install:\")\n reveal_type(packages)\n print(\"Package count:\", len(list(packages)))\n\n\ndef _postinstall_hook(project: Project, packages: list[Package], dry_run: bool, **_):\n if dry_run:\n return\n\n print(\"post_install:\")\n reveal_type(packages)\n print(\"Package count:\", len(list(packages)))\n\n\ndef main(_: Core):\n pre_install.connect(_preinstall_hook)\n post_install.connect(_postinstall_hook)\n```\n\n```toml\n# ./repro-plugin/pyproject.toml\n[project]\nname = \"repro-plugin\"\nversion = \"0.0.0\"\ndescription = \"pre_install and post_install hook reproduction\"\ndependencies = [\n \"pdm==2.19.1\",\n]\nrequires-python = \"==3.12.*\"\nreadme = \"README.md\"\nlicense = {text = \"MIT\"}\n\n[project.entry-points.pdm]\nrepro = \"repro_plugin:main\"\n```\n\n### Example project\n```toml\n# ./pyproject.toml\n[project]\nname = \"example-project\"\nversion = \"0.0.0\"\ndescription = \"Example project using the `pdm-repro` plugin\"\ndependencies = [\n \"requests>=2.32.3\",\n]\nrequires-python = \"==3.12.*\"\nreadme = \"README.md\"\nlicense = {text = \"MIT\"}\n\n[tool.pdm]\nplugins = [\n \"-e file:///${PROJECT_ROOT}/repro-plugin\"\n]\n\n[tool.pdm.dev-dependencies]\ndev = [\n \"-e repro-plugin @ file:///${PROJECT_ROOT}/repro-plugin\",\n]\n```\n\n```\n$ pdm install\npre_install:\nRuntime type is 'generator'\nPackage count: 0\nSynchronizing working set with resolved packages: 0 to add, 1 to update, 0 to remove\n\n ✔ Update repro-plugin 0.0.0 -> 0.0.0 successful\n ✔ Update example-project 0.0.0 -> 0.0.0 successful\n\n 0:00:01 🎉 All complete! 1/1\npost_install:\nRuntime type is 'generator'\nPackage count: 0\n```\n\n## Actual behavior\nThe `packages` parameter is exhausted and will produce no elements when iterated over.\n### Root Cause\nThe `packages` variable, which replaced the previous `candidates` `dict`, is now a generator:\nhttps://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/cli/actions.py#L284\n\n... which is passed to the `BaseSynchronizer` constructor then iterated over and exhausted.\nhttps://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/cli/actions.py#L296\nhttps://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/installers/base.py#L63\n\nThe now exhausted generator object is then passed to the hooks:\nhttps://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/cli/actions.py#L300-L302\n\n... where trying to iterator over it (`packages`) in the hooks will yield zero elements.\n\nAlso worth pointing out that `self.packages` is assigned to this same exhausted generator object. Maybe this is intentional in this case? I'm not too familiar with pdm's internals.\nhttps://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/installers/base.py#L81\n\n## Expected behavior\nThe `pre_install` and `post_install` hooks should be passed a `list[Package]` [as documented](https://github.com/pdm-project/pdm/blob/16933a1aa41c9d1854dfd4309940b73b3ee008cf/src/pdm/signals.py#L48) or some other form of non-empty `MutableSequence`, such that the previous behaviour of being able to mutate the `candidates` dict inflight is preserved.\n\nA straight forward fix would be to consume the generator into a `list` before passing it to the `BaseSynchronizer` constructor and hooks.\n```diff\n-packages = resolve_from_lockfile(project, requirements, groups=list(selection))\n+packages = list(resolve_from_lockfile(project, requirements, groups=list(selection)))\n```\n\n## Environment Information\n```bash\n# Paste the output of `pdm info && pdm info --env` below:\nPDM version:\n 2.19.1\nPython Interpreter:\n /home/pmk/projects/pdm-repro/.venv/bin/python (3.12)\nProject Root:\n /home/pmk/projects/pdm-repro\nLocal Packages:\n \n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.12.6\",\n \"os_name\": \"posix\",\n \"platform_machine\": \"x86_64\",\n \"platform_release\": \"5.4.0-190-generic\",\n \"platform_system\": \"Linux\",\n \"platform_version\": \"#210-Ubuntu SMP Fri Jul 5 17:03:38 UTC 2024\",\n \"python_full_version\": \"3.12.6\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.12\",\n \"sys_platform\": \"linux\"\n}\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3191",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-3191",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "16933a1aa41c9d1854dfd4309940b73b3ee008cf",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3191",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3275dfd082df245956f8999caa595999b5beb7f7",
+    "files_total": 353,
+    "python_files": 208,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 162,
+        "dirs": 46
+      },
+      {
+        "name": "src",
+        "files": 130,
+        "dirs": 22
+      },
+      {
+        "name": "docs",
+        "files": 27,
+        "dirs": 5
+      },
+      {
+        "name": ".",
+        "files": 17,
+        "dirs": 8
+      },
+      {
+        "name": ".github",
+        "files": 5,
+        "dirs": 2
+      },
+      {
+        "name": "chatbot",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "news",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "tasks",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "typings",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "src/pdm/cli/commands",
+        "py_files": 24,
+        "bytes": 141553
+      },
+      {
+        "path": "tests/cli",
+        "py_files": 24,
+        "bytes": 211703
+      },
+      {
+        "path": "src/pdm/models",
+        "py_files": 20,
+        "bytes": 155151
+      },
+      {
+        "path": "src/pdm",
+        "py_files": 10,
+        "bytes": 71100
+      },
+      {
+        "path": "tests",
+        "py_files": 9,
+        "bytes": 68644
+      },
+      {
+        "path": "src/pdm/cli/commands/venv",
+        "py_files": 8,
+        "bytes": 20573
+      },
+      {
+        "path": "tests/models",
+        "py_files": 8,
+        "bytes": 29682
+      },
+      {
+        "path": "src/pdm/formats",
+        "py_files": 7,
+        "bytes": 33334
+      },
+      {
+        "path": "src/pdm/cli",
+        "py_files": 6,
+        "bytes": 65953
+      },
+      {
+        "path": "src/pdm/installers",
+        "py_files": 6,
+        "bytes": 44154
+      },
+      {
+        "path": "src/pdm/project",
+        "py_files": 6,
+        "bytes": 58873
+      },
+      {
+        "path": "src/pdm/resolver",
+        "py_files": 6,
+        "bytes": 32091
+      },
+      {
+        "path": "src/pdm/builders",
+        "py_files": 5,
+        "bytes": 15259
+      },
+      {
+        "path": "src/pdm/models/in_process",
+        "py_files": 5,
+        "bytes": 15688
+      },
+      {
+        "path": "src/pdm/environments",
+        "py_files": 4,
+        "bytes": 19069
+      },
+      {
+        "path": "src/pdm/cli/commands/publish",
+        "py_files": 3,
+        "bytes": 23327
+      },
+      {
+        "path": "tasks",
+        "py_files": 3,
+        "bytes": 5732
+      },
+      {
+        "path": "tests/fixtures/projects/test-removal",
+        "py_files": 3,
+        "bytes": 0
+      },
+      {
+        "path": "src/pdm/cli/commands/fix",
+        "py_files": 2,
+        "bytes": 6592
+      },
+      {
+        "path": "src/pdm/pep582",
+        "py_files": 2,
+        "bytes": 4358
+      },
+      {
+        "path": "tests/fixtures/projects/demo-#-with-hash",
+        "py_files": 2,
+        "bytes": 374
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure",
+        "py_files": 2,
+        "bytes": 387
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure-no-dep",
+        "py_files": 2,
+        "bytes": 288
+      },
+      {
+        "path": "tests/fixtures/projects/demo-module",
+        "py_files": 2,
+        "bytes": 50
+      },
+      {
+        "path": "tests/fixtures/projects/demo-parent-package/package-a",
+        "py_files": 2,
+        "bytes": 142
+      }
+    ],
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "test_files": 84,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 208
+      },
+      {
+        "ext": ".md",
+        "files": 40
+      },
+      {
+        "ext": ".toml",
+        "files": 25
+      },
+      {
+        "ext": ".whl",
+        "files": 20
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".txt",
+        "files": 7
+      },
+      {
+        "ext": ".json",
+        "files": 7
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      }
+    ],
+    "full_snapshot": "repo_structure/pdm-project__pdm.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pdm run pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/cli/test_add.py",
+      "tests/cli/test_build.py",
+      "tests/cli/test_cache.py",
+      "tests/cli/test_config.py",
+      "tests/cli/test_fix.py",
+      "tests/cli/test_hooks.py",
+      "tests/cli/test_init.py",
+      "tests/cli/test_install.py",
+      "tests/cli/test_list.py",
+      "tests/cli/test_lock.py",
+      "tests/cli/test_others.py",
+      "tests/cli/test_outdated.py",
+      "tests/cli/test_publish.py",
+      "tests/cli/test_python.py",
+      "tests/cli/test_remove.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

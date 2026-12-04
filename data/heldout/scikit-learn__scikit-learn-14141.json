@@ -1,0 +1,27 @@
+{
+  "task_id": "scikit-learn__scikit-learn-14141",
+  "dataset": "SWE-bench Verified",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+  "evaluation_only": true,
+  "warning": "Do not show these fields to repair participants before they submit.",
+  "reference_patch": "diff --git a/sklearn/utils/_show_versions.py b/sklearn/utils/_show_versions.py\n--- a/sklearn/utils/_show_versions.py\n+++ b/sklearn/utils/_show_versions.py\n@@ -48,6 +48,7 @@ def _get_deps_info():\n         \"Cython\",\n         \"pandas\",\n         \"matplotlib\",\n+        \"joblib\",\n     ]\n \n     def get_version(module):\n",
+  "test_patch": "diff --git a/sklearn/utils/tests/test_show_versions.py b/sklearn/utils/tests/test_show_versions.py\n--- a/sklearn/utils/tests/test_show_versions.py\n+++ b/sklearn/utils/tests/test_show_versions.py\n@@ -23,6 +23,7 @@ def test_get_deps_info():\n     assert 'Cython' in deps_info\n     assert 'pandas' in deps_info\n     assert 'matplotlib' in deps_info\n+    assert 'joblib' in deps_info\n \n \n def test_show_versions_with_blas(capsys):\n",
+  "FAIL_TO_PASS": [
+    "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+  ],
+  "PASS_TO_PASS": [
+    "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+    "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+  ],
+  "issue_numbers": [],
+  "pull_number": null,
+  "commit_url": null,
+  "hints_text": "",
+  "all_hints_text": null,
+  "hidden_test_plan": {
+    "targeted_checks": "write independent tests for every behavior the issue names, not only the checks listed in FAIL_TO_PASS",
+    "regression_checks": "2 benchmark regression tests are recorded; add checks for the interfaces touched by the reference patch",
+    "frozen_before_sessions": true
+  }
+}

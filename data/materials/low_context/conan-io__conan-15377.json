@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15377",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "c361744fa45be644670a8bf476d2bafccafe7f16",
+  "created_at": "2024-01-03T09:26:31",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[feature] scm to conandata helper\n### What is your suggestion?\n\nIn Conan 1.X there was the possibility via the ``scm`` feature to add something to conandata like \n```python\nconandata_yml['.conan'] = {'scm': scm_data_copied}\n```\nNow it is possible with just 3 lines:\n```python\ndef export(self):\n git = Git(self, self.recipe_folder)\n scm_url, scm_commit = git.get_url_and_commit()\n update_conandata(self, {\"scm\": {\"commit\": scm_commit, \"url\": scm_url}})\n```\nbut it would be nice to have some one liner with one standard convention for this.\n\n### Have you read the CONTRIBUTING guide?\n\n- [ ] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15377",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15377",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "c361744fa45be644670a8bf476d2bafccafe7f16",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15377",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,143 @@
+{
+  "name": "Adaptive delegation repair-task dataset (collected from SWE-bench-Live / SWE-bench Verified)",
+  "collected_at": "2026-12-04T08:31:04.258961+00:00",
+  "sources": {
+    "SWE-bench-Live": "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live (via hf-mirror.com)",
+    "SWE-bench Verified": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified (via hf-mirror.com)",
+    "repository_snapshots": "https://codeload.github.com/{repo}/tar.gz/{sha}"
+  },
+  "counts": {
+    "tasks_requested": 552,
+    "tasks_collected": 359,
+    "coverage": 0.6504,
+    "by_stage": {
+      "formative": 89,
+      "heldout_live": 100,
+      "heldout_verified": 72,
+      "mechanism": 74,
+      "tuning": 24
+    },
+    "by_repo": {
+      "conan-io/conan": 72,
+      "django/django": 24,
+      "falconry/falcon": 16,
+      "matplotlib/matplotlib": 60,
+      "pdm-project/pdm": 35,
+      "pydata/xarray": 29,
+      "pylint-dev/pylint": 24,
+      "pytest-dev/pytest": 12,
+      "python-babel/babel": 12,
+      "scikit-learn/scikit-learn": 24,
+      "sphinx-doc/sphinx": 39,
+      "sympy/sympy": 12
+    },
+    "by_dataset": {
+      "SWE-bench Verified": 72,
+      "SWE-bench-Live": 287
+    },
+    "by_condition": {
+      "high_context": 178,
+      "low_context": 181
+    },
+    "planned_sessions": 3711,
+    "planned_record_checks": 344,
+    "planned_handback_annotations": 104
+  },
+  "files": {
+    "tasks/tasks.jsonl": {
+      "bytes": 138265734,
+      "sha256": "ec2c86523f85fdd55271c6ab4bbe6e8845598a80d542fd3ca1220e33eeb6ee39"
+    },
+    "tasks/tasks.csv": {
+      "bytes": 403852,
+      "sha256": "88712f85850b029364eff6e65fc1ca8280b1d78caf69cdb50f99988dddd18fa1"
+    },
+    "tasks/tasks_for_code.jsonl": {
+      "bytes": 133155684,
+      "sha256": "3f26bc1de16fccb9f24f093b7f674d54fa95cbf50927d4167daeb2af87532702"
+    },
+    "tasks/selection_report.json": {
+      "bytes": 10154,
+      "sha256": "ff103d53a94309f5297c250f36b03c2eb1a86a068903d7eb182c6d2fe789283c"
+    },
+    "repo_structure/repo_trees.json": {
+      "bytes": 416566,
+      "sha256": "e4fe3bd25dc3f4aa73997a59f45f0f047faad84d1b0655810f2a61cfef8aab4b"
+    },
+    "pool/task_pool.parquet": {
+      "bytes": 27213873,
+      "sha256": "4c32002f788d84a52ae0912ea53660eb1d4b66226e2ad69735eab1df64b61cb1"
+    },
+    "pool/pool_report.json": {
+      "bytes": 2637,
+      "sha256": "e42a3f294fcb6f3d22b18d9f6a01bd4a21b2ae3ba509b21d8f9655a2aadd30f1"
+    },
+    "splits/pairing.csv": {
+      "bytes": 39476,
+      "sha256": "21072f73227f41beec68bd74de4435a7d5e373a47c180c0024188d2841d65b36"
+    },
+    "materials/index.csv": {
+      "bytes": 80440,
+      "sha256": "d9045add98e01522a8934410dade6a4975866d01e33f3e7c805f70c502a6a16b"
+    },
+    "sessions/session_plan.csv": {
+      "bytes": 866649,
+      "sha256": "7adfdaea3a7e78686657aa7520afc2370425e7638e55a8c7e13379d95c041cf0"
+    },
+    "sessions/record_check_plan.csv": {
+      "bytes": 95410,
+      "sha256": "5b0b9195e1a3c3ba712be56b67942aeec34d84acbcacb74773b5e589ffd9d7aa"
+    },
+    "sessions/session_log_template.csv": {
+      "bytes": 357,
+      "sha256": "4bd965f3f8d571132a58e596cbbb2b714ea39150bbc79b081ee64854729bddcb"
+    },
+    "sessions/session_plan_summary.json": {
+      "bytes": 899,
+      "sha256": "307544a525761675cfa5b9ff7af049022c3114c10e989761036a22146d7657d5"
+    },
+    "annotation/codebook.md": {
+      "bytes": 2516,
+      "sha256": "22aa29bafa5640718d356348994525e9c833821dfdaad9ce17cc46a008431269"
+    },
+    "annotation/worked_example_scikit_learn_12033.md": {
+      "bytes": 2043,
+      "sha256": "922334acb7ef5ec988cfee3ff67cbffa1ff0b052ea0e25f21de8bc556c9346ac"
+    },
+    "repo_structure/index.json": {
+      "bytes": 2824,
+      "sha256": "cc2cd217ca93e310b73d570345da08fe63658284ac25bdda2ce1ee49c57fb9b8"
+    },
+    "analysis/coverage_table.csv": {
+      "bytes": 1141,
+      "sha256": "f60339446b060520a74a88e0d75d9a67a4977fe9271685ea98c1c587e379f839"
+    },
+    "analysis/descriptives.csv": {
+      "bytes": 543,
+      "sha256": "0a54a086cbfd6cdfd46ea6523deace80665f2c20df4922b5daaf68893589a087"
+    },
+    "materials/low_context": {
+      "files": 359,
+      "bytes": 1346733
+    },
+    "materials/high_context": {
+      "files": 359,
+      "bytes": 3589518
+    },
+    "heldout": {
+      "files": 359,
+      "bytes": 142370796
+    },
+    "repo_structure": {
+      "files": 14,
+      "bytes": 1969304
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [
+      "148 duplicated session ids (shared complete-framework rows)"
+    ],
+    "status": "pass"
+  }
+}

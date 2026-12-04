@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-16172",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "d818b6edab232dc45929388e757bd4ac90e11bbd",
+  "created_at": "2024-04-29T10:47:42",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[bug] MesonToolchain ignores tools.build:defines ... and tc.preprocess_definitions quote problems\n### Describe the bug\n\nWindows, MSVC, conan 2.2.3\n\nI'm building a project with MSVC and Debug mode.\nI want to set _ITERATOR_DEBUG_LEVEL=0 across ALL dependencies. This is required for linking.\n\nI added to the profile:\n```\n[conf]\ntools.build:defines=[\"_ITERATOR_DEBUG_LEVEL=0\"]\n```\n\nharfbuzz is a problem. It is a Meson recipe, and it appears Meson ignores tools.build:defines\nI am not sure why, it has `tc.preprocessor_definitions` just like the CMakeToolchain, why would conan not pass these onto Meson as well?\n\nAdditionally, I tried to test by adjusting harfbuzz's recipe, by adding to `def configure(self):`\n`tc.preprocessor_definitions[\"_ITERATOR_DEBUG_LEVEL\"] = 0`\n\nBut Meson then builds with this command line (which fails with a cl.exe fatal error):\n```\n\"cl\" \"-Isrc\\libharfbuzz.a.p\" \"-Isrc\" \"-I..\\src\\src\" \"-I.\" \"-I..\\src\" \"-IM:/cocache4/cache/b/freet0508e9d7e6575/p/include\" \"-IM:/cocache4/cache/b/freet0508e9d7e6575/p/include/freetype2\" \"-IM:/cocache4/cache/b/libpn2b1716cb8fc8a/p/include\" \"-IM:/cocache4/cache/b/brotla8ae8b1cc3ea9/p/include\" \"-IM:/cocache4/cache/b/brotla8ae8b1cc3ea9/p/include/brotli\" \"-IM:/cocache4/cache/b/zlibaa051031a3f1a/p/include\" \"-IM:/cocache4/cache/b/bzip21d1b3a8fb9846/p/include\" \"-IM:/cocache4/cache/b/glib797de4fd80358/p/include\" \"-IM:/cocache4/cache/b/glib797de4fd80358/p/include/glib-2.0\" \"-IM:/cocache4/cache/b/glib797de4fd80358/p/lib/glib-2.0/include\" \"-IM:/cocache4/cache/b/pcre2002bf79de5d67/p/include\" \"-IM:/cocache4/cache/b/libgee81b73e14585e/p/include\" \"-IM:/cocache4/cache/b/libic07bd529a5ac88/p/include\" \"/MDd\" \"/nologo\" \"/showIncludes\" \"/utf-8\" \"/Zc:__cplusplus\" \"/W2\" \"/EHs-c-\" \"/std:c++20\" \"/Od\" \"/Zi\" \"/wd4244\" \"/utf-8\" \"-DHAVE_CONFIG_H\" \"-D_ITERATOR_DEBUG_LEVEL=\\\"0\\\"\" \"-DPCRE2_STATIC\" \"/Fdsrc\\libharfbuzz.a.p\\hb-ot-map.cc.pdb\" /Fosrc/libharfbuzz.a.p/hb-ot-map.cc.obj \"/c\" ../src/src/hb-ot-map.cc\n```\n\nNote this command line parameter: `\"-D_ITERATOR_DEBUG_LEVEL=\\\"0\\\"\"`\nIt should simply read: `\"-D_ITERATOR_DEBUG_LEVEL=0\"`\n\nI can't even hack the recipe to get where I need to go ...",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16172",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-16172",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "d818b6edab232dc45929388e757bd4ac90e11bbd",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-16172",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

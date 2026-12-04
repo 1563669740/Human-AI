@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session.schema.json",
+  "title": "One complete repair attempt (one row of the session log)",
+  "type": "object",
+  "required": [
+    "session_id",
+    "task_id",
+    "stage",
+    "configuration",
+    "method",
+    "condition",
+    "control_level_initial",
+    "started_at",
+    "ended_at",
+    "termination_reason",
+    "outcome",
+    "timing"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "$ref": "#/$defs/task_id"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "rq": {
+      "type": "string"
+    },
+    "configuration": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "low_context",
+        "high_context"
+      ]
+    },
+    "participant_id": {
+      "type": "string"
+    },
+    "control_level_initial": {
+      "$ref": "#/$defs/control_level"
+    },
+    "control_level_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "from",
+          "to",
+          "trigger"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "from": {
+            "$ref": "#/$defs/control_level"
+          },
+          "to": {
+            "$ref": "#/$defs/control_level"
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "search_dispersion",
+              "repeated_hypothesis_rejection",
+              "scope_drift",
+              "behavioral_inconsistency",
+              "evidence_gap",
+              "stage_complete",
+              "developer_request"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stage_witnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage_index": {
+            "type": "integer"
+          },
+          "obligation_id": {
+            "type": "string"
+          },
+          "witness_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fresh": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "evidence_records": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence_record.schema.json"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "approval.schema.json"
+      }
+    },
+    "handbacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "handback_id",
+          "direction",
+          "at",
+          "grounds"
+        ],
+        "properties": {
+          "handback_id": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "human_led_to_shared",
+              "shared_to_ai_led"
+            ]
+          },
+          "at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "grounds": {
+            "type": "object",
+            "properties": {
+              "diagnosis": {
+                "type": "string"
+              },
+              "intended_behavior": {
+                "type": "string"
+              },
+              "permitted_next_edits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stage_work_complete": {
+                "type": "boolean"
+              },
+              "targeted_checks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "regression_checks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "annotation": {
+            "$ref": "handback_annotation.schema.json"
+          }
+        }
+      }
+    },
+    "started_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ended_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "termination_reason": {
+      "type": "string",
+      "enum": [
+        "patch_submitted",
+        "time_limit",
+        "token_limit",
+        "cost_limit",
+        "abandoned",
+        "error"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "patch_submitted",
+        "repair_success"
+      ],
+      "properties": {
+        "patch_submitted": {
+          "type": "boolean"
+        },
+        "passed_benchmark_tests": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "passed_hidden_tests": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "repair_success": {
+          "type": "boolean",
+          "description": "benchmark tests AND independent hidden tests both pass"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "active_developer_minutes"
+      ],
+      "properties": {
+        "active_developer_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "machine_runtime_minutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "end_to_end_minutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "waiting_minutes_excluded": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "budget_use": {
+      "type": "object",
+      "properties": {
+        "minutes_used": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tokens_used": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cost_usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

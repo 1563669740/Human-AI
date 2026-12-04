@@ -1,0 +1,310 @@
+{
+  "task_id": "sympy__sympy-13757",
+  "dataset": "SWE-bench Verified",
+  "repo": "sympy/sympy",
+  "base_commit": "a5e6a101869e027e7930e694f8b1cfb082603453",
+  "created_at": "2017-12-17T11:08:44+00:00",
+  "stage": "heldout_verified",
+  "condition": "low_context",
+  "issue_report": "Multiplying an expression by a Poly does not evaluate when the expression is on the left side of the multiplication\nTested in Python 3.4 64-bit and 3.6 64-bit\nVersion: 1.1.2.dev0\n```\n>>> Poly(x)*x\nPoly(x**2, x, domain='ZZ')\n\n>>> x*Poly(x)\nx*Poly(x, x, domain='ZZ')\n\n>>> -2*Poly(x)\nPoly(-2*x, x, domain='ZZ')\n\n>>> S(-2)*Poly(x)\n-2*Poly(x, x, domain='ZZ')\n\n>>> Poly(x)*S(-2)\nPoly(-2*x, x, domain='ZZ')\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "sympy__sympy-13757",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sympy/sympy",
+      "version": "a5e6a101869e027e7930e694f8b1cfb082603453",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+    "files_total": 1764,
+    "python_files": 1398,
+    "top_level": [
+      {
+        "name": "sympy",
+        "files": 1364,
+        "dirs": 153
+      },
+      {
+        "name": "doc",
+        "files": 284,
+        "dirs": 42
+      },
+      {
+        "name": "examples",
+        "files": 55,
+        "dirs": 4
+      },
+      {
+        "name": "bin",
+        "files": 24,
+        "dirs": 0
+      },
+      {
+        "name": ".",
+        "files": 22,
+        "dirs": 7
+      },
+      {
+        "name": "release",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": ".ci",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "data",
+        "files": 3,
+        "dirs": 3
+      }
+    ],
+    "packages": [
+      {
+        "path": "sympy/polys",
+        "py_files": 41,
+        "bytes": 1298169
+      },
+      {
+        "path": "sympy/core/tests",
+        "py_files": 38,
+        "bytes": 749552
+      },
+      {
+        "path": "sympy/polys/tests",
+        "py_files": 38,
+        "bytes": 621769
+      },
+      {
+        "path": "sympy/physics/quantum",
+        "py_files": 35,
+        "bytes": 491145
+      },
+      {
+        "path": "sympy/physics/quantum/tests",
+        "py_files": 35,
+        "bytes": 518827
+      },
+      {
+        "path": "sympy/printing",
+        "py_files": 32,
+        "bytes": 604529
+      },
+      {
+        "path": "sympy/core",
+        "py_files": 31,
+        "bytes": 950517
+      },
+      {
+        "path": "sympy/printing/tests",
+        "py_files": 31,
+        "bytes": 524814
+      },
+      {
+        "path": "sympy/polys/domains",
+        "py_files": 30,
+        "bytes": 115767
+      },
+      {
+        "path": "sympy/matrices/expressions/tests",
+        "py_files": 23,
+        "bytes": 109048
+      },
+      {
+        "path": "sympy/combinatorics",
+        "py_files": 22,
+        "bytes": 647016
+      },
+      {
+        "path": "sympy/combinatorics/tests",
+        "py_files": 21,
+        "bytes": 166973
+      },
+      {
+        "path": "sympy/matrices/expressions",
+        "py_files": 21,
+        "bytes": 157804
+      },
+      {
+        "path": "sympy/utilities",
+        "py_files": 21,
+        "bytes": 332015
+      },
+      {
+        "path": "sympy/matrices",
+        "py_files": 20,
+        "bytes": 431347
+      },
+      {
+        "path": "sympy/integrals/rubi/rules",
+        "py_files": 19,
+        "bytes": 4000400
+      },
+      {
+        "path": "sympy/matrices/tests",
+        "py_files": 18,
+        "bytes": 290674
+      },
+      {
+        "path": "sympy/integrals/tests",
+        "py_files": 17,
+        "bytes": 302167
+      },
+      {
+        "path": "sympy/plotting/pygletplot",
+        "py_files": 17,
+        "bytes": 107487
+      },
+      {
+        "path": "sympy/stats",
+        "py_files": 17,
+        "bytes": 376889
+      },
+      {
+        "path": "sympy/integrals",
+        "py_files": 16,
+        "bytes": 531807
+      },
+      {
+        "path": "sympy/series/tests",
+        "py_files": 16,
+        "bytes": 131164
+      },
+      {
+        "path": "sympy/simplify",
+        "py_files": 16,
+        "bytes": 427892
+      },
+      {
+        "path": "sympy/simplify/tests",
+        "py_files": 16,
+        "bytes": 183306
+      },
+      {
+        "path": "sympy/utilities/tests",
+        "py_files": 16,
+        "bytes": 317337
+      }
+    ],
+    "test_roots": [
+      "bin",
+      "sympy"
+    ],
+    "test_files": 603,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 1398
+      },
+      {
+        "ext": ".rst",
+        "files": 239
+      },
+      {
+        "ext": ".svg",
+        "files": 23
+      },
+      {
+        "ext": "<none>",
+        "files": 20
+      },
+      {
+        "ext": ".ipynb",
+        "files": 19
+      },
+      {
+        "ext": ".al",
+        "files": 16
+      },
+      {
+        "ext": ".png",
+        "files": 11
+      },
+      {
+        "ext": ".md",
+        "files": 5
+      }
+    ],
+    "full_snapshot": "repo_structure/sympy__sympy.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "bin/test -C --verbose"
+    ],
+    "single_test_template": "bin/test -C --verbose <TEST_ID>",
+    "test_roots": [
+      "bin",
+      "sympy"
+    ],
+    "visible_test_entry_points": [
+      "bin/test_executable.py",
+      "bin/test_external_imports.py",
+      "bin/test_import.py",
+      "bin/test_py2_import.py",
+      "bin/test_setup.py",
+      "sympy/algebras/tests/test_quaternion.py",
+      "sympy/assumptions/tests/test_assumptions_2.py",
+      "sympy/assumptions/tests/test_context.py",
+      "sympy/assumptions/tests/test_matrices.py",
+      "sympy/assumptions/tests/test_query.py",
+      "sympy/assumptions/tests/test_refine.py",
+      "sympy/assumptions/tests/test_satask.py",
+      "sympy/assumptions/tests/test_sathandlers.py",
+      "sympy/calculus/tests/test_euler.py",
+      "sympy/calculus/tests/test_finite_diff.py"
+    ],
+    "style_evidence": [
+      "bin/test",
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

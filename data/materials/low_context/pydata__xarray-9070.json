@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-9070",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "97a4a719623b5bf652c8fb5377c6fff3aa1a9cea",
+  "created_at": "2024-06-05T10:51:21",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Dataset combine_by_coords unexpected behavior\n### What happened?\n\nI am trying to combine two datasets with partially overlapping data variables and exactly identical coordinates, using the `compat=\"override\"` option.\nIn the resulting dataset, the data variable, which appears in both datasets contains the values, from the dataset, placed second in the list of datasets to combine.\nThe result is the same, if I switch the order of the two datasets in the call to `combine_by_coords`\n\n### What did you expect to happen?\n\nI would expect, that for the data variables, which appear in both datasets, the values from the first dataset in the list, passed to `combine_by_coords` are used.\n\n### Minimal Complete Verifiable Example\n\n```Python\nimport numpy as np\nimport pandas as pd\nimport xarray as xr\n\ntemperature = np.random.randint(1,255,size=(9,10,10))\nprecipitation = np.random.randint(1,255,size=(9,10,10))\nprecipitation_alt = np.random.randint(255,1000,size=(9,10,10))\nlon = np.linspace(10,100,10)\nlat = np.linspace(10,100,10)\ntime_0 = pd.date_range(\"2014-09-06\", periods=9, freq='2D')\n\nds_0 = xr.Dataset(\n data_vars=dict(\n temperature=(('time', 'y', 'x'), temperature),\n precipitation=(('time', 'y', 'x'), precipitation)),\n coords=dict(\n x=lon,\n y=lat,\n time=time_0)\n)\nds_1 = xr.Dataset(\n data_vars=dict(\n temperature=(('time', 'y', 'x'), temperature),\n precipitation=(('time', 'y', 'x'), precipitation_alt),\n precipitation2=(('time', 'y', 'x'), precipitation)),\n coords=dict(\n x=lon,\n y=lat,\n time=time_0)\n\n)\n\nres1 = xr.combine_by_coords([ds_0, ds_1], compat=\"override\")\nres2 = xr.combine_by_coords([ds_1, ds_0], compat=\"override\")\n\n# In the first case the resulting dataset should contain the same values in the variables precipitation and precipitation2, but it does not.\n```\n\n\n### MVCE confirmation\n\n- [X] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [X] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [X] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [X] New issue — a search of GitHub Issues suggests this is not a duplicate.\n- [X] Recent environment — the issue occurs with the latest version of xarray and its dependencies.\n\n### Relevant log output\n\n_No response_\n\n### Anything else we need to know?\n\n_No response_\n\n### Environment\n\n<details>\nNSTALLED VERSIONS\n------------------\ncommit: None\npython: 3.8.18 (default, Sep 11 2023, 13:40:15) \n[GCC 11.2.0]\npython-bits: 64\nOS: Linux\nOS-release: 5.15.0-91-generic\nmachine: x86_64\nprocessor: x86_64\nbyteorder: little\nLC_ALL: None\nLANG: en_US.UTF-8\nLOCALE: ('en_US', 'UTF-8')\nlibhdf5: 1.12.2\nlibnetcdf: 4.9.3-development\n\nxarray: 2023.1.0\npandas: 2.0.3\nnumpy: 1.24.4\nscipy: 1.10.1\nnetCDF4: 1.6.5\npydap: None\nh5netcdf: None\nh5py: None\nNio: None\nzarr: None\ncftime: 1.6.3\nnc_time_axis: None\nPseudoNetCDF: None\nrasterio: None\ncfgrib: None\niris: None\nbottleneck: 1.3.5\ndask: None\ndistributed: None\nmatplotlib: 3.7.2\ncartopy: None\nseaborn: None\nnumbagg: None\nfsspec: None\ncupy: None\npint: 0.21.1\nsparse: None\nflox: None\nnumpy_groupies: None\nsetuptools: 68.2.2\npip: 23.3.1\nconda: None\npytest: None\nmypy: None\nIPython: 8.12.3\nsphinx: None\n</details>",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9070",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 --cov=xarray --cov-report=xml --junitxml=pytest.xml -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-9070",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "97a4a719623b5bf652c8fb5377c6fff3aa1a9cea",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9070",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

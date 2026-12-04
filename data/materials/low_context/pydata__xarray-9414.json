@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-9414",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "a8c989673d0ea0cd099ede136efa117eaeb7ae1d",
+  "created_at": "2024-08-30T04:30:48",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "Support `.groupby(['foo', 'bar'])` as sugar for `.groupby(foo=UniqueGrouper(), bar=UniqueGrouper())`\nOnce #9372 goes in we will support grouping by multiple variables.\n\n\n@max-sixty makes a good point re: ergonomics:\n\n> I missed previous discussions / can decide this later — but do we want to have `da.groupby(['foo', 'bar'])` as sugar for `da.groupby(foo=UniqueGrouper(), bar=UniqueGrouper())`?\n\n_Originally posted by @max-sixty in https://github.com/pydata/xarray/issues/9372#issuecomment-2294938165_\n\nI think this would be great. `da.groupby(foo=UniqueGrouper(), bar=UniqueGrouper())` is a bit too much typing for a very simple expression.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9414",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-9414",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "a8c989673d0ea0cd099ede136efa117eaeb7ae1d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9414",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

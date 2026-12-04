@@ -1,0 +1,329 @@
+{
+  "task_id": "pdm-project__pdm-3039",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "c76e982e46c6e77a54a0fca4d4417eabb70cc85d",
+  "created_at": "2024-07-22T00:31:15",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "requires-python of installed library causes `pdm add` or `pdm sync` to fail\n- [V] I have searched the issue tracker and believe that this is not a duplicate.\n\n**Make sure you run commands with `-v` flag before pasting the output.**\n\n## Steps to reproduce\n`pdm add pylint==2.5.3`\n<!--Describe the minimized example of how to reproduce the bug-->\n\n## Actual behavior\n```Adding packages to default dependencies: pylint==2.5.3\n🔒 Lock failed.\nERROR: Unable to find a resolution for pylint\nPlease make sure the package name is correct.\nSee /Users/liran/Library/Logs/pdm/pdm-lock-wiaa1mk7.log for detailed debug log.\n[ResolutionImpossible]: Unable to find a resolution\nWARNING: Add '-v' to see the detailed traceback\n```\n<!--A clear and concise description the result of the above steps-->\n\n## Expected behavior\nInstall and sync the required package\nto my understanding, the `requires-python` that is presented in `pylint==2.5.3` Is deprecated but should still work, so I expected a warning but not an error\n\n<!--A clear and concise description of what you expected to happen.-->\n\n## Environment Information\n`pdm add` full error:\n```cat /Users/liran/Library/Logs/pdm/pdm-lock-wiaa1mk7.log \npdm.termui: ======== Start resolving requirements ========\npdm.termui: pylint==2.5.3\npdm.termui: Adding requirement pylint==2.5.3\nunearth.collector: Collecting links from https://pypi.org/simple/pylint/\nunearth.evaluator: Skipping link <Link https://pypi.org/simple/pylint/ (from None)>: Not a file: \nunearth.auth: Found index url https://pypi.org/simple/\nunearth.collector: Fetching HTML page https://pypi.org/simple/pylint/\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/36/3b/fa4025a424adafd85c6195001b1c130ecb8d8b30784a1c4cb68e7b5e5ae7/pylint-1.9.5-py2.py3-none-any.whl (from https://pypi.org/simple/pylint/)>: The package requires-python >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, <3.7 is not compatible with the target ==3.9.*.\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/3f/0b/4e7eeab1abf594b447385a340593c1a4244cdf8e54a78edcae1e2756d6fb/pylint-1.9.5.tar.gz (from https://pypi.org/simple/pylint/)>: The package requires-python >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, <3.7 is not compatible with the target ==3.9.*.\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/a9/c8/773f3fb10f436a1ac5bf55b1705280edc0185fe0d5d419b4c6ad09e54f48/pylint-2.0.0.dev0-py2.py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ac/80/9b257ea15042d950ba4a30c54eb1a5dd1357e7d4173c29f89ae71fa65db0/pylint-2.0.0.dev0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/dd/a2/b1b3346596a267941fd001c7f662b14549a85aed2110455ad5e3c62f593d/pylint-2.0.0.dev1-py2.py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/13/18/f85ea5012ad8c8581ea3cbc9d4ede59f7826fad8499637a7b69ba80b3e73/pylint-2.0.0.dev1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/66/25/c639b07b1e46670ab634cab5f9c6d676cdf812095da42dee279d1299f375/pylint-2.0.0.dev2-py2.py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ee/88/6eac32812f9c0539f98d7882554fc255e29de41e8928ddbb3f5daaf07849/pylint-2.0.0.dev2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/87/ef/7d20e99471e4779583812be3d768818c0fca89ffad6f19ffbc1f167ebe07/pylint-2.0.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/9b/22/becc5a976c2b25c01f5d054b970a1da5803e61aa342d3729b6cc8d762f71/pylint-2.0.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/e0/a5/98a6b753c9f8d6f6da53a1ae9814c9b1be3f37a2a32327f4fc81e687eb30/pylint-2.0.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/54/4c/21f25feb52914bafc863b1c3eeaec9ea049dfe03d3f0613cf6886b05ddb4/pylint-2.0.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/b2/b5/8861166c94bebc808093c5387c119155ec5209da97abbc066ae109f12be4/pylint-2.1.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/38/2a/c55cbca6d1f9b34d6bad25e68d7093493fd34fa2945a8a09322897fee530/pylint-2.1.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/6e/c2/1e97c238877b6a86562d32297eb33a6670b6220e8ec0ca85f67b66dc893f/pylint-2.1.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/04/1f/1d3929051b45c3e4015178c5fe5bbee735fb4e362e0fc4f0fbf3f68647ad/pylint-2.1.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/75/09/3afe8323b2223d2ae1d2c76ee80c570ba5055659f362bc9966d91a505623/pylint-2.2.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/a9/2d/be897f09bba66595c91824950e38ea3288b2db6fb1e847851177a650c681/pylint-2.2.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/8a/26/7bd08cba2226c088f427370b3cfcbce288be4944bea3b33a706f0c038542/pylint-2.2.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/8e/b8/2fb3a0aee86252f736d394eeba758138283887cd1eb9fccdaf167ad78a4e/pylint-2.2.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/a5/06/ecef826f319055e6b231716730d7f9047dd7524ffda224b521d989f085b6/pylint-2.2.2-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/92/8e/e86eb8dbc10ee845b1c04ed9eaeafb981331f6db5dc05ba21555fcbe7595/pylint-2.2.2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/67/61/8a9ddc5b03bd55a383b1080a7b47b58c2ca9a88ccb08c0039dbfd644e875/pylint-2.2.3-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/9d/6c/8344d3c7a50bdfef1c60866100ef67bcbd99c73b0539436847b66dec7700/pylint-2.2.3.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/1d/f5/255cd0d555812a335b45489be1aaca347fc7fa441ff22bf616c86c24bdfd/pylint-2.3.0.dev0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/46/e8/39a16020dd0cdcfae4f5b219edc4d30b070123ceb38919cd57b679e30c54/pylint-2.3.0.dev0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/4c/b4/d25b7b9a47433062234933bcd68cca6f92612bb334438a39f9ed80e76fad/pylint-2.3.0.dev1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/51/12/005432f0c70abd4a7c11d4efc4ade2a541a4fd28562f455603f91735ec98/pylint-2.3.0.dev1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/85/32/81d43e29db5e0eb5aecc7d5752fffd6d4277826c9b55084c45b0e799fcd5/pylint-2.3.0.dev2-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/1e/fa/fb3bb9658a6ad65e7818ff8b37213b289dd06659300b88eef5baa9c438c5/pylint-2.3.0.dev2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/53/cc/c85a8ed4d2f5e69dff4d9c2a1d69cc3f069e1321a2e2dc67f57e02fa2179/pylint-2.3.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/76/05/9cec99650c4da518e4214db5fd57e5a052e7019bc460d7af149d4da54bfc/pylint-2.3.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/60/c2/b3f73f4ac008bef6e75bca4992f3963b3f85942e0277237721ef1c151f0d/pylint-2.3.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/01/8b/538911c0ebc2529f15004f4cb07e3ca562bb9aacea5df89cc25b62e01891/pylint-2.3.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.4.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/a8/ec/ba5583663a7149a3e3da1aa0cf2e392bd5c6a8990470d484691928581601/pylint-2.4.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/a5/ce/f498277d85be9e499ded68b1f198ee98222cdb0482d94de68e314306dc08/pylint-2.4.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ff/6f/faf9c586af455175b72186b9831cbf63e2222b17dde74d5eebff829e8ea5/pylint-2.4.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/0c/e3/35abd516131c3dbf129cc9589e25877d1c73a835c659346a33a69b76818e/pylint-2.4.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ef/ed/1cb8e7b85a31807aa0bff8b3e60935370bed7e141df8b530aac6352bddff/pylint-2.4.2-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ca/dc/6b85a88376ec32fc72e598e6ff20cd6d7741e4cb9a3dda173739e5459d7d/pylint-2.4.2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ea/f1/758de486e46ea2b8717992704b0fdd968b7cbc2bc790b976fae4a35a212c/pylint-2.4.3-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/be/d8/334c1a5228bd300638147e62dce9c6966656fbee812b97cd0472b3eac09d/pylint-2.4.3.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/e9/59/43fc36c5ee316bb9aeb7cf5329cdbdca89e5749c34d5602753827c0aa2dc/pylint-2.4.4-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/93/eb/851ab1d1ca6b37babd326dfa517b432963c54eda26c730353306aa0cdf4d/pylint-2.4.4.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/64/9a/1c975d26b6148eb8dba4e50127382e37f9dfc2b18dafeb07e230901cbd38/pylint-2.5.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ff/ea/f4dada656f59cb60a223a5f4e83718f41ec82770f7f96b4b54140a4e5df9/pylint-2.5.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/ba/88/44e9f88034da83648d3349fc7e33816e836a425560789e7cd6be76562731/pylint-2.5.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/2b/df/fc675ee91de47416ca3e57404c2a7f8ae0ca411d0565ffb0238f63b2e0b6/pylint-2.5.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/37/6e/36419ec1bd2208e157dff7fc3e565b185394c0dc4901e9e2f983cb1d4b7f/pylint-2.5.2-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/b4/2d/c209a539c32e2d9c7396e69bab95ad4332b73cdc360bbc89495d7e49d332/pylint-2.5.2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/e8/fb/734960c55474c8f74e6ad4c8588fc44073fb9d69e223269d26a3c2435d16/pylint-2.5.3-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/3b/f0/ee19aeccaea881c38d129f015b2be7658724fcefa3a506d7c44747d764d9/pylint-2.5.3.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/fb/13/519c1264a134beab2be4bac8dd3e64948980a5ca7833b31cf0255b21f20a/pylint-2.6.0-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/24/4a/a07484119d23283de4d8db8176e85be3b20583eefc1cbfa8363b1414fbe2/pylint-2.6.0.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/8c/dd/f50b7a0f6dd3028e951f285c0b841cad72d47a157695b00fbcf95fe30fac/pylint-2.6.1-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/31/34/7359a85cdfba6d428801f9602685008892a0ccdec8c893492511933a18d9/pylint-2.6.1.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/63/64/f1ef360a24eccdd538454b86d6c55096929f008dd146404760e90c09fc49/pylint-2.6.2-py3-none-any.whl (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\nunearth.evaluator: Skipping link <Link https://files.pythonhosted.org/packages/f7/d4/c065f898e48e0d839525a2ede871f6f083ad322fb42c0ca0e7cf7ab7bb07/pylint-2.6.2.tar.gz (from https://pypi.org/simple/pylint/)>: Invalid requires-python: >=3.5.*\npdm.termui: Could not find any matching candidates.\npdm.termui: Could not find any matching candidates even when considering pre-releases.\npdm.termui: Error occurs\nTraceback (most recent call last):\n File \"/opt/homebrew/Cellar/pdm/2.17.1/libexec/lib/python3.12/site-packages/pdm/termui.py\", line 259, in logging\n yield logger\n File \"/opt/homebrew/Cellar/pdm/2.17.1/libexec/lib/python3.12/site-packages/pdm/cli/actions.py\", line 164, in do_lock\n raise ResolutionImpossible(\"Unable to find a resolution\") from None\nresolvelib.resolvers.ResolutionImpossible: Unable to find a resolution\n```\n\nPDM info:\n```PDM version:\n 2.17.1\nPython Interpreter:\n /Users/liran/hiredscore/git/random/pdm_pylint/.venv/bin/python (3.9)\nProject Root:\n /Users/liran/hiredscore/git/random/pdm_pylint\nLocal Packages:\n \n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.12.4\",\n \"os_name\": \"posix\",\n \"platform_machine\": \"arm64\",\n \"platform_release\": \"22.6.0\",\n \"platform_system\": \"Darwin\",\n \"platform_version\": \"Darwin Kernel Version 22.6.0: Wed Jul 5 22:22:05 PDT 2023; root:xnu-8796.141.3~6/RELEASE_ARM64_T6000\",\n \"python_full_version\": \"3.12.4\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.12\",\n \"sys_platform\": \"darwin\"\n}\n\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3039",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA",
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-3039",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "c76e982e46c6e77a54a0fca4d4417eabb70cc85d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3039",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3275dfd082df245956f8999caa595999b5beb7f7",
+    "files_total": 353,
+    "python_files": 208,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 162,
+        "dirs": 46
+      },
+      {
+        "name": "src",
+        "files": 130,
+        "dirs": 22
+      },
+      {
+        "name": "docs",
+        "files": 27,
+        "dirs": 5
+      },
+      {
+        "name": ".",
+        "files": 17,
+        "dirs": 8
+      },
+      {
+        "name": ".github",
+        "files": 5,
+        "dirs": 2
+      },
+      {
+        "name": "chatbot",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "news",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "tasks",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "typings",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "src/pdm/cli/commands",
+        "py_files": 24,
+        "bytes": 141553
+      },
+      {
+        "path": "tests/cli",
+        "py_files": 24,
+        "bytes": 211703
+      },
+      {
+        "path": "src/pdm/models",
+        "py_files": 20,
+        "bytes": 155151
+      },
+      {
+        "path": "src/pdm",
+        "py_files": 10,
+        "bytes": 71100
+      },
+      {
+        "path": "tests",
+        "py_files": 9,
+        "bytes": 68644
+      },
+      {
+        "path": "src/pdm/cli/commands/venv",
+        "py_files": 8,
+        "bytes": 20573
+      },
+      {
+        "path": "tests/models",
+        "py_files": 8,
+        "bytes": 29682
+      },
+      {
+        "path": "src/pdm/formats",
+        "py_files": 7,
+        "bytes": 33334
+      },
+      {
+        "path": "src/pdm/cli",
+        "py_files": 6,
+        "bytes": 65953
+      },
+      {
+        "path": "src/pdm/installers",
+        "py_files": 6,
+        "bytes": 44154
+      },
+      {
+        "path": "src/pdm/project",
+        "py_files": 6,
+        "bytes": 58873
+      },
+      {
+        "path": "src/pdm/resolver",
+        "py_files": 6,
+        "bytes": 32091
+      },
+      {
+        "path": "src/pdm/builders",
+        "py_files": 5,
+        "bytes": 15259
+      },
+      {
+        "path": "src/pdm/models/in_process",
+        "py_files": 5,
+        "bytes": 15688
+      },
+      {
+        "path": "src/pdm/environments",
+        "py_files": 4,
+        "bytes": 19069
+      },
+      {
+        "path": "src/pdm/cli/commands/publish",
+        "py_files": 3,
+        "bytes": 23327
+      },
+      {
+        "path": "tasks",
+        "py_files": 3,
+        "bytes": 5732
+      },
+      {
+        "path": "tests/fixtures/projects/test-removal",
+        "py_files": 3,
+        "bytes": 0
+      },
+      {
+        "path": "src/pdm/cli/commands/fix",
+        "py_files": 2,
+        "bytes": 6592
+      },
+      {
+        "path": "src/pdm/pep582",
+        "py_files": 2,
+        "bytes": 4358
+      },
+      {
+        "path": "tests/fixtures/projects/demo-#-with-hash",
+        "py_files": 2,
+        "bytes": 374
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure",
+        "py_files": 2,
+        "bytes": 387
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure-no-dep",
+        "py_files": 2,
+        "bytes": 288
+      },
+      {
+        "path": "tests/fixtures/projects/demo-module",
+        "py_files": 2,
+        "bytes": 50
+      },
+      {
+        "path": "tests/fixtures/projects/demo-parent-package/package-a",
+        "py_files": 2,
+        "bytes": 142
+      }
+    ],
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "test_files": 84,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 208
+      },
+      {
+        "ext": ".md",
+        "files": 40
+      },
+      {
+        "ext": ".toml",
+        "files": 25
+      },
+      {
+        "ext": ".whl",
+        "files": 20
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".txt",
+        "files": 7
+      },
+      {
+        "ext": ".json",
+        "files": 7
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      }
+    ],
+    "full_snapshot": "repo_structure/pdm-project__pdm.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA",
+      "pdm run pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/cli/test_add.py",
+      "tests/cli/test_build.py",
+      "tests/cli/test_cache.py",
+      "tests/cli/test_config.py",
+      "tests/cli/test_fix.py",
+      "tests/cli/test_hooks.py",
+      "tests/cli/test_init.py",
+      "tests/cli/test_install.py",
+      "tests/cli/test_list.py",
+      "tests/cli/test_lock.py",
+      "tests/cli/test_others.py",
+      "tests/cli/test_outdated.py",
+      "tests/cli/test_publish.py",
+      "tests/cli/test_python.py",
+      "tests/cli/test_remove.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

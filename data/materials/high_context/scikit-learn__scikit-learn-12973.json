@@ -1,0 +1,307 @@
+{
+  "task_id": "scikit-learn__scikit-learn-12973",
+  "dataset": "SWE-bench Verified",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+  "created_at": "2019-01-13T16:19:52+00:00",
+  "stage": "heldout_verified",
+  "condition": "low_context",
+  "issue_report": "LassoLarsIC: unintuitive copy_X behaviour\nHi, I would like to report what seems to be a bug in the treatment of the `copy_X` parameter of the `LassoLarsIC` class. Because it's a simple bug, it's much easier to see in the code directly than in the execution, so I am not posting steps to reproduce it.\n\nAs you can see here, LassoLarsIC accepts a copy_X parameter.\nhttps://github.com/scikit-learn/scikit-learn/blob/7389dbac82d362f296dc2746f10e43ffa1615660/sklearn/linear_model/least_angle.py#L1487\n\nHowever, it also takes a copy_X parameter a few lines below, in the definition of ```fit```.\n ```def fit(self, X, y, copy_X=True):```\n\nNow there are two values (potentially contradicting each other) for copy_X and each one is used once. Therefore ```fit``` can have a mixed behaviour. Even worse, this can be completely invisible to the user, since copy_X has a default value of True. Let's assume that I'd like it to be False, and have set it to False in the initialization, `my_lasso = LassoLarsIC(copy_X=False)`. I then call ```my_lasso.fit(X, y)``` and my choice will be silently overwritten. \n\nIdeally I think that copy_X should be removed as an argument in ```fit```. No other estimator seems to have a duplication in class parameters and fit arguments (I've checked more than ten in the linear models module). However, this would break existing code. Therefore I propose that ```fit``` takes a default value of `None` and only overwrites the existing value if the user has explicitly passed it as an argument to ```fit```. I will submit a PR to that effect.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "scikit-learn__scikit-learn-12973",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "scikit-learn/scikit-learn",
+      "version": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+    "files_total": 1193,
+    "python_files": 725,
+    "top_level": [
+      {
+        "name": "sklearn",
+        "files": 610,
+        "dirs": 79
+      },
+      {
+        "name": "examples",
+        "files": 270,
+        "dirs": 28
+      },
+      {
+        "name": "doc",
+        "files": 227,
+        "dirs": 30
+      },
+      {
+        "name": "benchmarks",
+        "files": 34,
+        "dirs": 0
+      },
+      {
+        "name": "build_tools",
+        "files": 28,
+        "dirs": 4
+      },
+      {
+        "name": ".",
+        "files": 21,
+        "dirs": 7
+      },
+      {
+        "name": "maint_tools",
+        "files": 2,
+        "dirs": 0
+      },
+      {
+        "name": ".circleci",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "examples/linear_model",
+        "py_files": 34,
+        "bytes": 86703
+      },
+      {
+        "path": "benchmarks",
+        "py_files": 33,
+        "bytes": 181491
+      },
+      {
+        "path": "examples/cluster",
+        "py_files": 27,
+        "bytes": 95475
+      },
+      {
+        "path": "sklearn/utils",
+        "py_files": 22,
+        "bytes": 331120
+      },
+      {
+        "path": "sklearn/utils/tests",
+        "py_files": 22,
+        "bytes": 214857
+      },
+      {
+        "path": "examples/ensemble",
+        "py_files": 21,
+        "bytes": 70194
+      },
+      {
+        "path": "sklearn/tests",
+        "py_files": 20,
+        "bytes": 255930
+      },
+      {
+        "path": "sklearn",
+        "py_files": 17,
+        "bytes": 304470
+      },
+      {
+        "path": "examples/model_selection",
+        "py_files": 16,
+        "bytes": 65753
+      },
+      {
+        "path": "sklearn/linear_model",
+        "py_files": 16,
+        "bytes": 541508
+      },
+      {
+        "path": "sklearn/linear_model/tests",
+        "py_files": 16,
+        "bytes": 362830
+      },
+      {
+        "path": "examples/svm",
+        "py_files": 14,
+        "bytes": 39429
+      },
+      {
+        "path": "sklearn/datasets",
+        "py_files": 14,
+        "bytes": 219120
+      },
+      {
+        "path": "sklearn/decomposition",
+        "py_files": 13,
+        "bytes": 240501
+      },
+      {
+        "path": "examples/decomposition",
+        "py_files": 12,
+        "bytes": 38359
+      },
+      {
+        "path": "sklearn/cluster",
+        "py_files": 12,
+        "bytes": 266001
+      },
+      {
+        "path": "sklearn/cluster/tests",
+        "py_files": 12,
+        "bytes": 137166
+      },
+      {
+        "path": "sklearn/datasets/tests",
+        "py_files": 12,
+        "bytes": 94336
+      },
+      {
+        "path": "examples/applications",
+        "py_files": 11,
+        "bytes": 87513
+      },
+      {
+        "path": "examples/neighbors",
+        "py_files": 11,
+        "bytes": 32919
+      },
+      {
+        "path": "sklearn/decomposition/tests",
+        "py_files": 11,
+        "bytes": 133747
+      },
+      {
+        "path": "sklearn/ensemble",
+        "py_files": 11,
+        "bytes": 354064
+      },
+      {
+        "path": "sklearn/neighbors",
+        "py_files": 11,
+        "bytes": 134890
+      },
+      {
+        "path": "sklearn/ensemble/_hist_gradient_boosting/tests",
+        "py_files": 10,
+        "bytes": 73995
+      },
+      {
+        "path": "sklearn/ensemble/tests",
+        "py_files": 10,
+        "bytes": 213114
+      }
+    ],
+    "test_roots": [
+      "sklearn"
+    ],
+    "test_files": 206,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 725
+      },
+      {
+        "ext": ".rst",
+        "files": 125
+      },
+      {
+        "ext": ".gz",
+        "files": 64
+      },
+      {
+        "ext": ".png",
+        "files": 61
+      },
+      {
+        "ext": ".pyx",
+        "files": 48
+      },
+      {
+        "ext": ".txt",
+        "files": 38
+      },
+      {
+        "ext": ".sh",
+        "files": 19
+      },
+      {
+        "ext": ".pxd",
+        "files": 17
+      }
+    ],
+    "full_snapshot": "repo_structure/scikit-learn__scikit-learn.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "sklearn"
+    ],
+    "visible_test_entry_points": [
+      "sklearn/cluster/tests/test_affinity_propagation.py",
+      "sklearn/cluster/tests/test_bicluster.py",
+      "sklearn/cluster/tests/test_birch.py",
+      "sklearn/cluster/tests/test_dbscan.py",
+      "sklearn/cluster/tests/test_feature_agglomeration.py",
+      "sklearn/cluster/tests/test_hierarchical.py",
+      "sklearn/cluster/tests/test_k_means.py",
+      "sklearn/cluster/tests/test_mean_shift.py",
+      "sklearn/cluster/tests/test_optics.py",
+      "sklearn/cluster/tests/test_spectral.py",
+      "sklearn/compose/tests/test_column_transformer.py",
+      "sklearn/compose/tests/test_target.py",
+      "sklearn/covariance/tests/test_covariance.py",
+      "sklearn/covariance/tests/test_elliptic_envelope.py",
+      "sklearn/covariance/tests/test_graphical_lasso.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-30089",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "200808c2eaa7f9524d4be6508807fb1db68671ad",
+  "created_at": "2025-05-20T17:13:56",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: Layout Managers are confused by complex arrangement of sub-figures and gridspec's\n### Bug summary\n\nWhen I run the code below\n\n1. `compressed.png` and `constrained.png` are (visually) identical, and the axes in the left of each sub-figure are getting smaller and smaller\n2. `tight.png` has all the axes in each sub-figure the same sizes, but those sizes are wrong\n3. `none.png` is correct (all the sizes remain unchanged, the sizes are OK) but the axes decorations overlap the plotting area\n\nFor your convenience I've uploaded the image files produced by my code.\n\nThank you in advance — gb\n\n---\n\nThis behaviour was brought to my attention by\nhttps://stackoverflow.com/questions/79614691/why-are-the-subplots-in-the-subfigures-getting-smaller\n\n\n### Code for reproduction\n\n```Python\nimport matplotlib.pyplot as plt\n\n\ndef test(layout):\n fig = plt.figure(figsize=(12, 16), layout=layout)\n figures = fig.subfigures(4, 2)\n\n for f in figures.flatten():\n gs = f.add_gridspec(3, 2)\n for i in range(3):\n f.add_subplot(gs[i, 0]).plot()\n f.add_subplot(gs[:, 1]).plot()\n fig.savefig(layout + \".png\")\n\n\ntest(\"compressed\")\ntest(\"constrained\")\ntest(\"none\")\ntest(\"tight\")\n```\n\n### Actual outcome\n\n![Image](https://github.com/user-attachments/assets/bd1f7f46-bc4a-4487-aa17-d0c32a398eaa)\n![Image](https://github.com/user-attachments/assets/22d6c6d4-768b-4fa4-b3b6-5af446591be4)\n![Image](https://github.com/user-attachments/assets/317ffcf6-e6dc-4626-b63b-dbf7ad5d2138)\n![Image](https://github.com/user-attachments/assets/e9dc70ea-d07e-444c-8a49-3752bcc3caac)\n\n### Expected outcome\n\nSomething like `none.png` w/o the axes decoration overlapping the plot areas\n\n### Additional information\n\n_No response_\n\n### Operating system\n\nOpen Suse Tumbleweed\n\n### Matplotlib Version\n\n3.10.1\n\n### Matplotlib Backend\n\nqtagg\n\n### Python version\n\nPython 3.13.3\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\nLinux package manager",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30089",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-30089",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "200808c2eaa7f9524d4be6508807fb1db68671ad",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30089",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

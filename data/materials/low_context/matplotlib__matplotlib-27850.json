@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-27850",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "365c950ea98a55ef34e55c653fcb6a62665ac4e8",
+  "created_at": "2024-03-03T18:14:08",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "plot_date() ignores timezone in matplotlib version 2.0.0\n### Bug report\n\n**Bug summary**\n\n- It is a reopen bug report, same to #5575. The bug still exists for version 2.0.0.\n\ncopy paste the code from #5575 \n\n```python\nimport pytz\nimport matplotlib.pyplot as plt\nfrom datetime import datetime\ntime_index = [pytz.timezone('Europe/Berlin').localize(datetime(year=2015, month=11, day=27, hour=x)) for x in range(4)]\nplt.plot_date(time_index, [4]*4, tz='Europe/Berlin')\nplt.plot_date(time_index, [3]*4, tz='UTC')\n```\n\n**Actual outcome**\n\n- The output gives no difference in xaxis, implying tz is not working.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27850",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-27850",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "365c950ea98a55ef34e55c653fcb6a62665ac4e8",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27850",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

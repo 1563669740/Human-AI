@@ -1,0 +1,327 @@
+{
+  "task_id": "pdm-project__pdm-2539",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "ca74c76dca41a456280df8d05903c36736bc762f",
+  "created_at": "2024-01-05T22:15:48",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "pdm list contains full license text\n- [X] I have searched the issue tracker and believe that this is not a duplicate.\n\n\nThe full license text sometimes appears in the output of `pdm list`\n\nThis is because the license file is somtimes in the package medata.\n\n```\nlicense = { file=\"LICENSE\" } in pyproject.toml\n```\n\n\n## Steps to reproduce\n\n```powershell\npdm list --fields name,version,licenses\n```\n\n\n## Actual behavior\n\n See how the full license text appears in the search export.\n\n```\n╭────────────────────────────┬────────────────────────────────┬───────────────────────────────────────────────────────────────────────────────╮\n│ name │ version │ licenses │\n├────────────────────────────┼────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┤\n│ Arpeggio │ 2.0.0 │ MIT │\n│ arrow │ 1.2.3 │ Apache 2.0 │\n│ attrs │ 23.1.0 │ MIT License │\n│ binaryornot │ 0.4.4 │ BSD │\n...\n│ platformdirs │ 3.10.0 │ MIT License │\n│ pluggy │ 1.2.0 │ MIT │\n│ plumbum │ 1.8.2 │ Copyright (c) 2013 Tomer Filiba (tomerfiliba@gmail.com) │\n│ │ │ │\n│ │ │ Permission is hereby granted, free of charge, to any person obtaining a copy │\n│ │ │ of this software and associated documentation files (the \"Software\"), to deal │\n│ │ │ in the Software without restriction, including without limitation the rights │\n│ │ │ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell │\n```\n\n\n## Expected behavior\n\nThe list should only include the short form name of the license.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2539",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-2539",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "ca74c76dca41a456280df8d05903c36736bc762f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-2539",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3275dfd082df245956f8999caa595999b5beb7f7",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3275dfd082df245956f8999caa595999b5beb7f7",
+    "files_total": 353,
+    "python_files": 208,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 162,
+        "dirs": 46
+      },
+      {
+        "name": "src",
+        "files": 130,
+        "dirs": 22
+      },
+      {
+        "name": "docs",
+        "files": 27,
+        "dirs": 5
+      },
+      {
+        "name": ".",
+        "files": 17,
+        "dirs": 8
+      },
+      {
+        "name": ".github",
+        "files": 5,
+        "dirs": 2
+      },
+      {
+        "name": "chatbot",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "news",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "tasks",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": "typings",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "src/pdm/cli/commands",
+        "py_files": 24,
+        "bytes": 141553
+      },
+      {
+        "path": "tests/cli",
+        "py_files": 24,
+        "bytes": 211703
+      },
+      {
+        "path": "src/pdm/models",
+        "py_files": 20,
+        "bytes": 155151
+      },
+      {
+        "path": "src/pdm",
+        "py_files": 10,
+        "bytes": 71100
+      },
+      {
+        "path": "tests",
+        "py_files": 9,
+        "bytes": 68644
+      },
+      {
+        "path": "src/pdm/cli/commands/venv",
+        "py_files": 8,
+        "bytes": 20573
+      },
+      {
+        "path": "tests/models",
+        "py_files": 8,
+        "bytes": 29682
+      },
+      {
+        "path": "src/pdm/formats",
+        "py_files": 7,
+        "bytes": 33334
+      },
+      {
+        "path": "src/pdm/cli",
+        "py_files": 6,
+        "bytes": 65953
+      },
+      {
+        "path": "src/pdm/installers",
+        "py_files": 6,
+        "bytes": 44154
+      },
+      {
+        "path": "src/pdm/project",
+        "py_files": 6,
+        "bytes": 58873
+      },
+      {
+        "path": "src/pdm/resolver",
+        "py_files": 6,
+        "bytes": 32091
+      },
+      {
+        "path": "src/pdm/builders",
+        "py_files": 5,
+        "bytes": 15259
+      },
+      {
+        "path": "src/pdm/models/in_process",
+        "py_files": 5,
+        "bytes": 15688
+      },
+      {
+        "path": "src/pdm/environments",
+        "py_files": 4,
+        "bytes": 19069
+      },
+      {
+        "path": "src/pdm/cli/commands/publish",
+        "py_files": 3,
+        "bytes": 23327
+      },
+      {
+        "path": "tasks",
+        "py_files": 3,
+        "bytes": 5732
+      },
+      {
+        "path": "tests/fixtures/projects/test-removal",
+        "py_files": 3,
+        "bytes": 0
+      },
+      {
+        "path": "src/pdm/cli/commands/fix",
+        "py_files": 2,
+        "bytes": 6592
+      },
+      {
+        "path": "src/pdm/pep582",
+        "py_files": 2,
+        "bytes": 4358
+      },
+      {
+        "path": "tests/fixtures/projects/demo-#-with-hash",
+        "py_files": 2,
+        "bytes": 374
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure",
+        "py_files": 2,
+        "bytes": 387
+      },
+      {
+        "path": "tests/fixtures/projects/demo-failure-no-dep",
+        "py_files": 2,
+        "bytes": 288
+      },
+      {
+        "path": "tests/fixtures/projects/demo-module",
+        "py_files": 2,
+        "bytes": 50
+      },
+      {
+        "path": "tests/fixtures/projects/demo-parent-package/package-a",
+        "py_files": 2,
+        "bytes": 142
+      }
+    ],
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "test_files": 84,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 208
+      },
+      {
+        "ext": ".md",
+        "files": 40
+      },
+      {
+        "ext": ".toml",
+        "files": 25
+      },
+      {
+        "ext": ".whl",
+        "files": 20
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".txt",
+        "files": 7
+      },
+      {
+        "ext": ".json",
+        "files": 7
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      }
+    ],
+    "full_snapshot": "repo_structure/pdm-project__pdm.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pdm run pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "src",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/cli/test_add.py",
+      "tests/cli/test_build.py",
+      "tests/cli/test_cache.py",
+      "tests/cli/test_config.py",
+      "tests/cli/test_fix.py",
+      "tests/cli/test_hooks.py",
+      "tests/cli/test_init.py",
+      "tests/cli/test_install.py",
+      "tests/cli/test_list.py",
+      "tests/cli/test_lock.py",
+      "tests/cli/test_others.py",
+      "tests/cli/test_outdated.py",
+      "tests/cli/test_publish.py",
+      "tests/cli/test_python.py",
+      "tests/cli/test_remove.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

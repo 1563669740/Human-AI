@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-18089",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "c516d3fe48e7ca469ca94a293f12df56f7964fe3",
+  "created_at": "2025-04-06T22:25:25",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[question] confusing log: conan tries to connect to remote anonymously\n### What is your question?\n\nHi,\n\nI'm slightly confused by output of conan during conan remote login call.\n\nI'm doing it like this:\n```\nconan remote remove \"*\"\nconan remote add my_remote_name https://my_remote_url\nconan remote login -p my_token my_remote_name my_username\n```\n\nThe output that I see from last command is:\n```\nConnecting to remote 'my_remote_name' anonymously\nAuthenticated in remote 'my_remote_name' with user 'my_username'\nChanged user of remote 'my_remote_name' from 'None' (anonymous) to 'my_username' (authenticated)\n```\n\nIf I do the same command again:\n```\nConnecting to remote 'my_remote_name' with user 'my_username'\nAuthenticated in remote 'my_remote_name' with user 'my_username'\nChanged user of remote 'my_remote_name' from 'my_username' (authenticated) to 'my_username' (authenticated)\n```\n\nFor me personally it's confusing to see first line \"Connecting to remote 'my_remote_name' anonymously\" when I'm providing token and username. Do I understand correctly that it just shows previous username here if it was present in local database? And actually there is no anonymous connection to server?\n\n### Have you read the CONTRIBUTING guide?\n\n- [x] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18089",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18089",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "c516d3fe48e7ca469ca94a293f12df56f7964fe3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18089",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

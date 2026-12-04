@@ -1,0 +1,52 @@
+{
+  "task_id": "pydata__xarray-10185",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "d008e331ba11f6cb648ff447756e14e3252b368d",
+  "created_at": "2025-03-29T13:58:42",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "FacetGrid plots drop units for\n### What happened?\n\nWhen plotting multiple subplots, using FacetGrid, the units information is dropped from the axis labelling. \n\nInstead of `x [x_unit]` it now only says `x`.\n\n<img width=\"728\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e865dd9e-27e0-42bf-8e98-da1c0c8a0509\" />\n\n### What did you expect to happen?\n\nInstead, the labels should correctly include the specified xarray units.\n\n<img width=\"728\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/3fa97d5e-6f55-47a0-9d5a-9247115108ec\" />\n\n### Minimal Complete Verifiable Example\n\n```Python\n\n```\n\n### MVCE confirmation\n\n- [x] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [x] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [x] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [x] New issue — a search of GitHub Issues suggests this is not a duplicate.\n- [x] Recent environment — the issue occurs with the latest version of xarray and its dependencies.\n\n### Relevant log output\n\n```Python\n\n```\n\n### Anything else we need to know?\n\n_No response_\n\n### Environment\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit: None\npython: 3.11.11 (main, Dec 3 2024, 17:20:40) [Clang 16.0.0 (clang-1600.0.26.4)]\npython-bits: 64\nOS: Darwin\nOS-release: 23.6.0\nmachine: arm64\nprocessor: arm\nbyteorder: little\nLC_ALL: None\nLANG: None\nLOCALE: (None, 'UTF-8')\nlibhdf5: 1.14.6\nlibnetcdf: None\n\nxarray: 2025.3.0\npandas: 2.2.3\nnumpy: 2.1.3\nscipy: 1.15.2\nnetCDF4: None\npydap: None\nh5netcdf: None\nh5py: 3.13.0\nzarr: None\ncftime: None\nnc_time_axis: None\niris: None\nbottleneck: None\ndask: None\ndistributed: None\nmatplotlib: 3.10.1\ncartopy: None\nseaborn: None\nnumbagg: None\nfsspec: None\ncupy: None\npint: None\nsparse: None\nflox: None\nnumpy_groupies: None\nsetuptools: 78.1.0\npip: None\nconda: None\npytest: 8.3.5\nmypy: None\nIPython: 9.0.2\nsphinx: None\n</details>",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-10185",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout=180 -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-10185",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "d008e331ba11f6cb648ff447756e14e3252b368d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-10185",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-9714",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "fc9bdeb657997081baf316d1703b120b3b0d683f",
+  "created_at": "2024-06-08T13:31:32",
+  "stage": "tuning",
+  "condition": "low_context",
+  "issue_report": "False positive: `possibly-used-before-assignment` and `pytest.skip` (and other `NoReturn` functions)\n### Bug description\n\n```python\nimport pytest\nimport sys\n\ndef test_something():\n if sys.platform == \"linux\":\n cmd = \"ls\"\n elif sys.platform == \"win32\":\n cmd = \"dir\"\n else:\n pytest.skip(\"only runs on Linux/Windows\")\n\n print(cmd)\n```\n\n\n### Configuration\n\n_No response_\n\n### Command used\n\n```shell\npylint -E test_x.py\n```\n\n\n### Pylint output\n\n```python\n************* Module test_x\ntest_x.py:12:10: E0606: Possibly using variable 'cmd' before assignment (possibly-used-before-assignment)\n```\n\n\n### Expected behavior\n\nNo error: The `pytest` module has a couple of functions that never return:\n\n- `pytest.exit(...)`\n- `pytest.skip(...)`\n- `pytest.fail(...)`\n- `pytest.xfail(...)`\n\nRelated:\n\n- #9627 \n- #9643 \n\n---\n\nInstead of maintaining a list of functions like this, could pylint maybe instead check whether they have a [`NoReturn` return type](https://docs.python.org/3/library/typing.html#typing.NoReturn), if type information is available? That would cover `assert_never()`, all the pytest functions, possibly `sys.exit()` and friends (if stdlib typing information is available via typeshed), and lots and lots of other third-party cases like this.\n\n### Pylint version\n\n```shell\npylint 3.2.1\nastroid 3.2.2\nPython 3.12.3 (main, Apr 23 2024, 09:16:07) [GCC 13.2.1 20240417]\n```\n\n\n### OS / Environment\n\nArchlinux\n\n### Additional dependencies\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9714",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9714",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "fc9bdeb657997081baf316d1703b120b3b0d683f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9714",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

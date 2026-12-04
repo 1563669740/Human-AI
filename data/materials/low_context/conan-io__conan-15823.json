@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15823",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "2af24d076d33d7ca026d3db40a513e0df00676e9",
+  "created_at": "2024-03-06T17:57:46",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[bug] conan graph explain when there are no binaries to compare to\n### Environment details\n\n* Operating System+version:\n* Compiler+version:\n* Conan version:\n* Python version:\n\n\n### Steps to reproduce\n\n1. start from an empty Conan cache\n2. make a change to any recipe and export it to the local cache\n3. try to do a `conan graph explain --require=xxx` against the exported recipe (or any other recipe that depends on the exported one)\n\n\n\n\n\n### Logs\n\nOutput I get:\n```\n======== Closest binaries ========\nfreetype/2.13.2\n freetype/2.13.2#dfa3d504cae4a08d5c72113bd6f28498%1709732954.153072 (2024-03-06 13:49:14 UTC)\n```\n\nThis revision (which was _just_ exported) does not exist in any remote, and has _no_ binaries (not even locally) - I think the output could be friendlier, perhaps: \"there are no existing binary packages to compare against\" or something along those lines",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15823",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15823",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "2af24d076d33d7ca026d3db40a513e0df00676e9",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15823",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

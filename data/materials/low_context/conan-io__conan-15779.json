@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15779",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "0d09f6bc9d97bea13e2ddfae32295261d49fb8f6",
+  "created_at": "2024-02-29T10:12:30",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[bug] Unable to use \"specific names\" as values for conf entries\n### Environment details\n\n* Operating System+version: Irrelevant\n* Compiler+version: Irrelevant\n* Conan version: 2.0.17 (packaged as exe with the pyinstaller script)\n* Python version: 3.12\n\n\n### Steps to reproduce\n\n1. In any recipe, setting a conf value to any of the following values results in an error: [copy, re, fnmatch, OrderedDict]. This is probably because there are modules / types with the same name imported in the file where `eval` is run. That results in the value being interpreted as something other than a string. \n\nDummy scenario:\nconanfile.py\n```python3\nfrom conan import ConanFile\n\n\nclass dummy(ConanFile):\n name = \"fixed_name\"\n version = \"1.2.3\"\n\n def build(self):\n x = self.conf.get(\"user.company.conf:conf\")\n self.output.warning(\"|\" * 100)\n self.output.warning(type(x))\n self.output.warning(x)\n self.output.warning(\"|\" * 100)\n```\n\ncommand:\n```bash\nconan build . -c \"user.company.conf:conf=fnmatch\"\n```\n\n### Logs\n\n```\nPS C:\\E\\ws\\temp\\New folder (3)> conan build . -c \"user.company.conf:conf=re\"\nERROR: It's not possible to compose module values and str ones.\nPS C:\\E\\ws\\temp\\New folder (3)> conan build . -c \"user.company.conf:conf=OrderedDict\"\nERROR: It's not possible to compose type values and str ones.\nPS C:\\E\\ws\\temp\\New folder (3)> conan build . -c \"user.company.conf:conf=fnmatch\"\nERROR: It's not possible to compose module values and str ones.\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15779",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15779",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "0d09f6bc9d97bea13e2ddfae32295261d49fb8f6",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15779",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

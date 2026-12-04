@@ -1,0 +1,28 @@
+{
+  "task_id": "pytest-dev__pytest-5809",
+  "dataset": "SWE-bench Verified",
+  "repo": "pytest-dev/pytest",
+  "base_commit": "8aba863a634f40560e25055d179220f0eefabe9a",
+  "evaluation_only": true,
+  "warning": "Do not show these fields to repair participants before they submit.",
+  "reference_patch": "diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py\n--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -77,11 +77,7 @@ def create_new_paste(contents):\n         from urllib.request import urlopen\n         from urllib.parse import urlencode\n \n-    params = {\n-        \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n-        \"expiry\": \"1week\",\n-    }\n+    params = {\"code\": contents, \"lexer\": \"text\", \"expiry\": \"1week\"}\n     url = \"https://bpaste.net\"\n     response = urlopen(url, data=urlencode(params).encode(\"ascii\")).read()\n     m = re.search(r'href=\"/raw/(\\w+)\"', response.decode(\"utf-8\"))\n",
+  "test_patch": "diff --git a/testing/test_pastebin.py b/testing/test_pastebin.py\n--- a/testing/test_pastebin.py\n+++ b/testing/test_pastebin.py\n@@ -126,7 +126,7 @@ def test_create_new_paste(self, pastebin, mocked_urlopen):\n         assert len(mocked_urlopen) == 1\n         url, data = mocked_urlopen[0]\n         assert type(data) is bytes\n-        lexer = \"python3\" if sys.version_info[0] >= 3 else \"python\"\n+        lexer = \"text\"\n         assert url == \"https://bpaste.net\"\n         assert \"lexer=%s\" % lexer in data.decode()\n         assert \"code=full-paste-contents\" in data.decode()\n",
+  "FAIL_TO_PASS": [
+    "testing/test_pastebin.py::TestPaste::test_create_new_paste"
+  ],
+  "PASS_TO_PASS": [
+    "testing/test_pastebin.py::TestPasteCapture::test_failed",
+    "testing/test_pastebin.py::TestPasteCapture::test_all",
+    "testing/test_pastebin.py::TestPasteCapture::test_non_ascii_paste_text"
+  ],
+  "issue_numbers": [],
+  "pull_number": null,
+  "commit_url": null,
+  "hints_text": "",
+  "all_hints_text": null,
+  "hidden_test_plan": {
+    "targeted_checks": "write independent tests for every behavior the issue names, not only the checks listed in FAIL_TO_PASS",
+    "regression_checks": "3 benchmark regression tests are recorded; add checks for the interfaces touched by the reference patch",
+    "frozen_before_sessions": true
+  }
+}

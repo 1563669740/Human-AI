@@ -1,0 +1,53 @@
+{
+  "task_id": "conan-io__conan-15845",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "825353df37c99928894e902559f6ec4cb429570d",
+  "created_at": "2024-03-11T06:45:11",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "Should `conan cache clean <ref>` remove the local backup files for that reference?\nBasically the title so we can discuss it at some point:\n\nIf a backup only contains that reference in its associated json file, should it be deleted if I run `conan cache clean`?\n\nEdit: Just realized I just tested with the default flags. Maybe -s does that! Will check as soon as I can",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15845",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA conans/test",
+      "pytest -rA --ignore=conans/test/performance/test_large_graph.py conans/test"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15845",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "825353df37c99928894e902559f6ec4cb429570d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15845",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

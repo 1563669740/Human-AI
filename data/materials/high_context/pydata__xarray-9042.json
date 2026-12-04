@@ -1,0 +1,278 @@
+{
+  "task_id": "pydata__xarray-9042",
+  "dataset": "SWE-bench-Live",
+  "repo": "pydata/xarray",
+  "base_commit": "938c8b6aa95a32568063f5e7cf005f8b478c3f61",
+  "created_at": "2024-05-23T10:49:13",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "Potential regression in Dataset.from_dataframe() not preserving timezone\n### What happened?\n\nConverting pandas DataFrame that has a datetime column with timezone to an xarray dataset does not preserve the timezone, this only breaks in version 2024.5\n\n### What did you expect to happen?\n\nI would expect the timezone info to be preserved, as it was the case before.\n\n### Minimal Complete Verifiable Example\n\n```Python\nimport pandas as pd\nimport xarray as xr\n\ndf1 = pd.DataFrame(\n {\"A\": pd.date_range(\"20130101\", periods=4, tz=\"US/Eastern\"), \"B\": [1, 2, 3, 4]}\n)\ndataset = xr.Dataset.from_dataframe(df1)\ndf2 = dataset.to_dataframe()\n\nprint(df1.dtypes, dataset.dtypes, df2.dtypes, sep=\"\\n\\n\")\n```\n\n\n### MVCE confirmation\n\n- [X] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [X] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [X] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [X] New issue — a search of GitHub Issues suggests this is not a duplicate.\n- [X] Recent environment — the issue occurs with the latest version of xarray and its dependencies.\n\n### Relevant log output\n\n```Python\n# On xarary 2024.5.0:\nA datetime64[ns, US/Eastern]\nB int64\ndtype: object\n\nFrozen({'A': dtype('<M8[ns]'), 'B': dtype('int64')})\n\nA datetime64[ns]\nB int64\ndtype: object\n\n# ---------------------------\n# On previous versions:\n\nA datetime64[ns, US/Eastern]\nB int64\ndtype: object\n\nFrozen({'A': dtype('O'), 'B': dtype('int64')})\n\nA datetime64[ns, US/Eastern]\nB int64\ndtype: object\n```\n\n\n### Anything else we need to know?\n\n_No response_\n\n### Environment\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit: None\npython: 3.12.1 (tags/v3.12.1:2305ca5, Dec 7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]\npython-bits: 64\nOS: Windows\nOS-release: 10\nmachine: AMD64\nprocessor: AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD\nbyteorder: little\nLC_ALL: None\nLANG: None\nLOCALE: ('English_United States', '1252')\nlibhdf5: 1.14.2\nlibnetcdf: None\n\nxarray: 2024.5.0\npandas: 2.2.2\nnumpy: 1.26.4\nscipy: 1.12.0\nnetCDF4: None\npydap: None\nh5netcdf: None\nh5py: 3.10.0\nzarr: None\ncftime: None\nnc_time_axis: None\niris: None\nbottleneck: None\ndask: None\ndistributed: None\nmatplotlib: 3.8.3\ncartopy: None\nseaborn: None\nnumbagg: None\nfsspec: 2024.3.1\ncupy: None\npint: None\nsparse: None\nflox: None\nnumpy_groupies: None\nsetuptools: 69.2.0\npip: 24.0\nconda: None\npytest: None\nmypy: None\nIPython: 8.22.2\nsphinx: 7.2.6\n\n</details>",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9042",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -n 4 --timeout 180 -rA",
+      "pytest -n 4 --timeout 180 -v -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pydata__xarray-9042",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pydata/xarray",
+      "version": "938c8b6aa95a32568063f5e7cf005f8b478c3f61",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pydata_1776_xarray-9042",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+    "files_total": 368,
+    "python_files": 207,
+    "top_level": [
+      {
+        "name": "xarray",
+        "files": 178,
+        "dirs": 13
+      },
+      {
+        "name": "doc",
+        "files": 97,
+        "dirs": 11
+      },
+      {
+        "name": "asv_bench",
+        "files": 23,
+        "dirs": 1
+      },
+      {
+        "name": ".github",
+        "files": 20,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 19,
+        "dirs": 9
+      },
+      {
+        "name": "ci",
+        "files": 12,
+        "dirs": 1
+      },
+      {
+        "name": "licenses",
+        "files": 8,
+        "dirs": 0
+      },
+      {
+        "name": "properties",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "design_notes",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".binder",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "xarray/tests",
+        "py_files": 66,
+        "bytes": 2541777
+      },
+      {
+        "path": "xarray/core",
+        "py_files": 47,
+        "bytes": 2336147
+      },
+      {
+        "path": "asv_bench/benchmarks",
+        "py_files": 21,
+        "bytes": 64766
+      },
+      {
+        "path": "xarray/backends",
+        "py_files": 15,
+        "bytes": 248429
+      },
+      {
+        "path": "xarray/namedarray",
+        "py_files": 10,
+        "bytes": 134430
+      },
+      {
+        "path": "xarray/coding",
+        "py_files": 8,
+        "bytes": 186305
+      },
+      {
+        "path": "properties",
+        "py_files": 6,
+        "bytes": 16495
+      },
+      {
+        "path": "xarray/plot",
+        "py_files": 6,
+        "bytes": 260616
+      },
+      {
+        "path": "xarray",
+        "py_files": 5,
+        "bytes": 65027
+      },
+      {
+        "path": "xarray/util",
+        "py_files": 5,
+        "bytes": 43126
+      },
+      {
+        "path": "doc/gallery",
+        "py_files": 4,
+        "bytes": 4078
+      },
+      {
+        "path": "xarray/testing",
+        "py_files": 3,
+        "bytes": 34181
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 1553
+      },
+      {
+        "path": "ci",
+        "py_files": 2,
+        "bytes": 7961
+      }
+    ],
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "test_files": 73,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 207
+      },
+      {
+        "ext": ".rst",
+        "files": 50
+      },
+      {
+        "ext": ".yml",
+        "files": 26
+      },
+      {
+        "ext": ".png",
+        "files": 17
+      },
+      {
+        "ext": "<none>",
+        "files": 14
+      },
+      {
+        "ext": ".md",
+        "files": 12
+      },
+      {
+        "ext": ".ipynb",
+        "files": 9
+      },
+      {
+        "ext": ".yaml",
+        "files": 8
+      }
+    ],
+    "full_snapshot": "repo_structure/pydata__xarray.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -n 4 --timeout 180 -rA",
+      "pytest -n 4 --timeout 180 -v -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "properties",
+      "xarray"
+    ],
+    "visible_test_entry_points": [
+      "properties/test_encode_decode.py",
+      "properties/test_index_manipulation.py",
+      "properties/test_pandas_roundtrip.py",
+      "properties/test_properties.py",
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_assertions.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_backends_common.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_backends_locks.py",
+      "xarray/tests/test_backends_lru_cache.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/benchmarks-last-release.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

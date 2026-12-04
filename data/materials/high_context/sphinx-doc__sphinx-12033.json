@@ -1,0 +1,311 @@
+{
+  "task_id": "sphinx-doc__sphinx-12033",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "9a30ca7da1aeffe0c21b81fc7722eb1aed1512da",
+  "created_at": "2024-03-02T06:26:52",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Intersphinx cannot link to section headers with uppercase names\n### Describe the bug\n\nIn https://github.com/sphinx-doc/sphinx/blob/8aa5edd585957ae28ec6a8d1a5a581d2865fc013/sphinx/domains/std/__init__.py#L544-L548\n\nit is specified that `:ref:` and `:numref:` references should lowercase the name of the target before resolving the link. When combined with `intersphinx`, this makes an implicit assumption that any \"name\" for a `std:label` entry in a loaded inventory is lowercase. Typically, the name corresponds to the HTML-anchor of the section header. Since Sphinx generates lowercase anchors by default, this assumption holds. However, other documentation generators may not choose lowercase anchors. For example, [Documenter.jl](https://documenter.juliadocs.org/stable/) currently uses capitalization in anchors for section titles, and also writes an `objects.inv` file with names matching those anchors.\n\nIt would be unreasonable to require that all inventory files may only contain lowercase names: since the [inventory format](https://sphobjinv.readthedocs.io/en/stable/syntax.html) specifies\n\n> If [`{uri}`](https://sphobjinv.readthedocs.io/en/stable/syntax.html#uri) has an anchor (technically a “[fragment identifier](https://en.wikipedia.org/wiki/Fragment_identifier),” the portion following the # symbol) and the tail of the anchor is identical to [`{name}`](https://sphobjinv.readthedocs.io/en/stable/syntax.html#name), that tail is [replaced](https://github.com/sphinx-doc/sphinx/blob/2f60b44999d7e610d932529784f082fc1c6af989/sphinx/util/inventory.py#L157-L159) with `$`.\n\nthere is a strong incentive for the `name` to match the anchor. In the case of `Documenter`-generated inventory files, deviating from this would significantly increase the size of the inventory file.\n\nThe correct behavior would be for Sphinx to normalize the names of `std:label` to lowercase [when reading in the `objects.inv` file](https://github.com/sphinx-doc/sphinx/blob/8aa5edd585957ae28ec6a8d1a5a581d2865fc013/sphinx/util/inventory.py#L141), simply by adding\n\n```python\nif type == 'std:label':\n name = name.lower()\n```\n\nbefore line 141 in [`sphinx/util/inventory.py`](https://github.com/sphinx-doc/sphinx/blob/8aa5edd585957ae28ec6a8d1a5a581d2865fc013/sphinx/util/inventory.py)\n\n### How to Reproduce\n\nSee the MWE at [`sphinx-to-documenter-links`](https://github.com/JuliaDocs/DocumenterInterLinks.jl/tree/0f75d8303e148392fa347298f238ac717b6c99c7/docs/src/sphinx-to-documenter-links).\n\n[The problematic inventory file](https://github.com/JuliaDocs/DocumenterInterLinks.jl/blob/0f75d8303e148392fa347298f238ac717b6c99c7/docs/src/sphinx-to-documenter-links/docs/source/conf.py#L37-L43) is, e.g., http://juliadocs.org/DocumenterInterLinks.jl/stable/objecs.inv from the [`DocumenterInterLinks`](http://juliadocs.org/DocumenterInterLinks.jl/stable/) project.\n\nThe problem is demonstrated in the following [line in `docs/source/index.rst`](https://github.com/JuliaDocs/DocumenterInterLinks.jl/blob/0f75d8303e148392fa347298f238ac717b6c99c7/docs/src/sphinx-to-documenter-links/docs/source/index.rst?plain=1#L15):\n\n```\n* Referencing a heading is currently not possible due to a bug in Sphinx:\n ``:external+DocumenterInterLinks:std:ref:`Syntax``` does not work because\n Sphinx lowercases the \"Syntax\"\n```\n\n\n### Environment Information\n\n```text\nPlatform: darwin; (macOS-14.3.1-arm64-arm-64bit)\nPython version: 3.10.10 (main, Mar 31 2023, 17:38:48) [Clang 14.0.0 (clang-1400.0.29.202)])\nPython implementation: CPython\nSphinx version: 7.2.6\nDocutils version: 0.20.1\nJinja2 version: 3.1.3\nPygments version: 2.17.2\n```\n\n\n### Sphinx extensions\n\nNot relevant, since the issue is with `std:label`, not objects in the `jl` domain, but technically [`julia_domain.py`](https://github.com/JuliaDocs/DocumenterInterLinks.jl/blob/0f75d8303e148392fa347298f238ac717b6c99c7/docs/src/sphinx-to-documenter-links/docs/source/_extensions/julia_domain.py)\n\n\n### Additional context\n\nhttps://github.com/sphinx-doc/sphinx/issues/8982 seems related",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12033",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12033",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "9a30ca7da1aeffe0c21b81fc7722eb1aed1512da",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12033",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+    "files_total": 1878,
+    "python_files": 690,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 1046,
+        "dirs": 301
+      },
+      {
+        "name": "sphinx",
+        "files": 591,
+        "dirs": 208
+      },
+      {
+        "name": "doc",
+        "files": 202,
+        "dirs": 26
+      },
+      {
+        "name": ".",
+        "files": 20,
+        "dirs": 5
+      },
+      {
+        "name": ".github",
+        "files": 12,
+        "dirs": 2
+      },
+      {
+        "name": "utils",
+        "files": 7,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests/roots/test-ext-autodoc/target",
+        "py_files": 53,
+        "bytes": 33728
+      },
+      {
+        "path": "tests/test_extensions",
+        "py_files": 38,
+        "bytes": 457025
+      },
+      {
+        "path": "sphinx/util",
+        "py_files": 36,
+        "bytes": 266639
+      },
+      {
+        "path": "tests/test_builders",
+        "py_files": 29,
+        "bytes": 288509
+      },
+      {
+        "path": "tests/test_util",
+        "py_files": 21,
+        "bytes": 151778
+      },
+      {
+        "path": "sphinx",
+        "py_files": 19,
+        "bytes": 237972
+      },
+      {
+        "path": "sphinx/search",
+        "py_files": 18,
+        "bytes": 119404
+      },
+      {
+        "path": "sphinx/ext",
+        "py_files": 17,
+        "bytes": 165844
+      },
+      {
+        "path": "tests",
+        "py_files": 14,
+        "bytes": 59097
+      },
+      {
+        "path": "sphinx/builders",
+        "py_files": 13,
+        "bytes": 148228
+      },
+      {
+        "path": "tests/test_domains",
+        "py_files": 11,
+        "bytes": 312187
+      },
+      {
+        "path": "sphinx/domains",
+        "py_files": 9,
+        "bytes": 76385
+      },
+      {
+        "path": "sphinx/writers",
+        "py_files": 8,
+        "bytes": 247319
+      },
+      {
+        "path": "tests/test_directives",
+        "py_files": 8,
+        "bytes": 45345
+      },
+      {
+        "path": "sphinx/ext/autodoc",
+        "py_files": 7,
+        "bytes": 162818
+      },
+      {
+        "path": "tests/test_transforms",
+        "py_files": 7,
+        "bytes": 24033
+      },
+      {
+        "path": "sphinx/builders/latex",
+        "py_files": 6,
+        "bytes": 60339
+      },
+      {
+        "path": "sphinx/environment/collectors",
+        "py_files": 6,
+        "bytes": 33490
+      },
+      {
+        "path": "sphinx/ext/intersphinx",
+        "py_files": 6,
+        "bytes": 46015
+      },
+      {
+        "path": "sphinx/domains/c",
+        "py_files": 5,
+        "bytes": 168303
+      },
+      {
+        "path": "sphinx/domains/cpp",
+        "py_files": 5,
+        "bytes": 366056
+      },
+      {
+        "path": "sphinx/testing",
+        "py_files": 5,
+        "bytes": 25908
+      },
+      {
+        "path": "tests/roots/test-ext-autosummary",
+        "py_files": 5,
+        "bytes": 1399
+      },
+      {
+        "path": "tests/roots/test-extensions",
+        "py_files": 5,
+        "bytes": 368
+      },
+      {
+        "path": "tests/roots/test-latex-labels-before-module",
+        "py_files": 5,
+        "bytes": 205
+      }
+    ],
+    "test_roots": [
+      "sphinx",
+      "tests"
+    ],
+    "test_files": 483,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 690
+      },
+      {
+        "ext": ".rst",
+        "files": 449
+      },
+      {
+        "ext": ".js",
+        "files": 116
+      },
+      {
+        "ext": ".po",
+        "files": 103
+      },
+      {
+        "ext": ".png",
+        "files": 93
+      },
+      {
+        "ext": ".txt",
+        "files": 77
+      },
+      {
+        "ext": ".mo",
+        "files": 70
+      },
+      {
+        "ext": ".jinja",
+        "files": 46
+      }
+    ],
+    "full_snapshot": "repo_structure/sphinx-doc__sphinx.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "sphinx",
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "sphinx/testing/__init__.py",
+      "sphinx/testing/fixtures.py",
+      "sphinx/testing/path.py",
+      "sphinx/testing/restructuredtext.py",
+      "sphinx/testing/util.py",
+      "tests/__init__.py",
+      "tests/conftest.py",
+      "tests/js/roots/cpp/conf.py",
+      "tests/js/roots/multiterm/conf.py",
+      "tests/js/roots/partial/conf.py",
+      "tests/js/roots/titles/conf.py",
+      "tests/js/roots/titles/relevance.py",
+      "tests/roots/test-add_enumerable_node/conf.py",
+      "tests/roots/test-add_enumerable_node/enumerable_node.py",
+      "tests/roots/test-add_source_parser-conflicts-with-users-setting/conf.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/builddoc.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

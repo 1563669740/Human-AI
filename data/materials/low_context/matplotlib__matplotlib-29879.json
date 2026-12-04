@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-29879",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "b95676ac7e3e4b5ac086cf5a848d381083037bd4",
+  "created_at": "2025-04-06T21:06:37",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[ENH]: Add parameter 'error_linestyle' to plt.errorbar()\n### Problem\n\nCurrently, **plt.errorbar()** does not provide a direct way to change the linestyle of the error bars themselves. The _linestyle_ parameter only affects the main connecting line, and modifying the error bars requires accessing the returned object and manually setting e.g. _set_linestyle('--')_ on the error bar lines. \n\n### Proposed solution\n\nIntroduce a new parameter, e.g., _error_linestyle_, that allows users to set the linestyle of the error bars directly. Example usage:\n\n`plt.errorbar(x, y, yerr=yerr, fmt='o', error_linestyle='--')`",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29879",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-29879",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "b95676ac7e3e4b5ac086cf5a848d381083037bd4",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29879",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

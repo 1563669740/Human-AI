@@ -1,0 +1,40 @@
+{
+  "task_id": "sympy__sympy-13031",
+  "dataset": "SWE-bench Verified",
+  "repo": "sympy/sympy",
+  "base_commit": "2dfa7457f20ee187fbb09b5b6a1631da4458388c",
+  "created_at": "2017-07-23T15:48:13+00:00",
+  "stage": "heldout_verified",
+  "condition": "high_context",
+  "issue_report": "Behavior of Matrix hstack and vstack changed in sympy 1.1\nIn sympy 1.0:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(0, 0)\nM2 = sy.Matrix.zeros(0, 1)\nM3 = sy.Matrix.zeros(0, 2)\nM4 = sy.Matrix.zeros(0, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns \n`(0, 6)`\n\nNow, same in sympy 1.1:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(0, 0)\nM2 = sy.Matrix.zeros(0, 1)\nM3 = sy.Matrix.zeros(0, 2)\nM4 = sy.Matrix.zeros(0, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns\n`(0, 3)\n`\nwhereas:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(1, 0)\nM2 = sy.Matrix.zeros(1, 1)\nM3 = sy.Matrix.zeros(1, 2)\nM4 = sy.Matrix.zeros(1, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns\n`(1, 6)\n`",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "sympy__sympy-13031",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sympy/sympy",
+      "version": "2dfa7457f20ee187fbb09b5b6a1631da4458388c",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

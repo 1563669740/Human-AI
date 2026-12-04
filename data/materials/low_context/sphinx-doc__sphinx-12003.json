@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12003",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "50fb4a9dbb905af5a9b95b957ab942511c0fff9b",
+  "created_at": "2024-02-24T12:23:32",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Config option `python_display_short_literal_types` not working\n### Describe the bug\n\nSetting config value [`python_display_short_literal_types`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-python_display_short_literal_types) to `True` has no effect.\n\nOutput from the steps below.\n<img width=\"965\" alt=\"image\" src=\"https://github.com/sphinx-doc/sphinx/assets/89109579/11fcb807-ba8c-4477-873f-d07730c9ff61\">\n\nThe docs show `Literal`, but with this config option `Literal` should not be shown.\n\nNot sure if this is related to https://github.com/sphinx-doc/sphinx/issues/11473, but the code below is adapted from the MRE posted there.\n\n\n\n### How to Reproduce\n\n```\npython -m venv .venv\nemulate bash -c '. .venv/bin/activate'\npip install sphinx\nmkdir src\ncat > src/example.py <<EOF\nfrom typing import Literal\nfrom enum import Enum\n\ndef foo(x: Literal[\"foo\"]) -> None:\n \"\"\"Does stuff\"\"\"\n\nEOF\ncat > src/conf.py <<EOF\nimport os, sys\n\nsys.path.insert(0, os.path.abspath(\".\"))\n\nextensions = [\"sphinx.ext.autodoc\"]\npython_display_short_literal_types = True\nEOF\ncat > src/index.rst <<EOF\nAPI reference\n=============\n\n.. automodule:: example\n :members:\n :undoc-members:\nEOF\nsphinx-build -b html src _build\n```\n\n### Environment Information\n\n```text\nPlatform: darwin; (macOS-13.3.1-arm64-arm-64bit)\nPython version: 3.12.2 (v3.12.2:6abddd9f6a, Feb 6 2024, 17:02:06) [Clang 13.0.0 (clang-1300.0.29.30)])\nPython implementation: CPython\nSphinx version: 7.2.6\nDocutils version: 0.20.1\nJinja2 version: 3.1.3\nPygments version: 2.17.2\n```\n\n\n### Sphinx extensions\n\n_No response_\n\n### Additional context\n\nThis issue was initially found while trying to add this option as part of https://github.com/pyvista/pyvista/pull/5658",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12003",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12003",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "50fb4a9dbb905af5a9b95b957ab942511c0fff9b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12003",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

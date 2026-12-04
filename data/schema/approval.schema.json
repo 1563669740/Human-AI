@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval.schema.json",
+  "title": "Developer approval bound to the authorized scope and issue revision",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "session_id",
+    "actor",
+    "decision",
+    "authorized_scope",
+    "grounds_evidence_ids",
+    "created_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "revised_scope",
+        "deferred"
+      ]
+    },
+    "authorized_scope": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "behaviors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "issue_revision": {
+      "type": "integer"
+    },
+    "grounds_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "recheck_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

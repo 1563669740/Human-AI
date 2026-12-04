@@ -1,0 +1,315 @@
+{
+  "task_id": "pytest-dev__pytest-8399",
+  "dataset": "SWE-bench Verified",
+  "repo": "pytest-dev/pytest",
+  "base_commit": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+  "created_at": "2021-03-04T17:52:17+00:00",
+  "stage": "heldout_verified",
+  "condition": "low_context",
+  "issue_report": "Starting v6.2.0, unittest setUpClass fixtures are no longer \"private\"\n<!--\nThanks for submitting an issue!\n\nQuick check-list while reporting bugs:\n-->\nMinimal example:\n```\nimport unittest\n\nclass Tests(unittest.TestCase):\n @classmethod\n def setUpClass(cls):\n pass\n\n def test_1(self):\n pass\n```\n```\n~$ pytest --fixtures\n...\nunittest_setUpClass_fixture_Tests [class scope] -- ../Platform/.venv/lib/python3.6/site-packages/_pytest/unittest.py:145\n /home/ubuntu/src/Platform/.venv/lib/python3.6/site-packages/_pytest/unittest.py:145: no docstring available\n```\nThe expected (and previously implemented behavior) is that this fixture's name would start with an underscore, and would therefore only get printed if the additional `-v` flag was used. As it stands, I don't see a way to hide such generated fixtures which will not have a docstring.\n\nThis breaks a code-quality CI script that makes sure we don't have undocumented pytest fixtures (and the code-base has many legacy tests that use unittest, and that will not get upgraded).",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "pytest-dev__pytest-8399",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pytest-dev/pytest",
+      "version": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "c98bc4cd3d687fe9b392d8eecd905627191d4f06",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "c98bc4cd3d687fe9b392d8eecd905627191d4f06",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "c98bc4cd3d687fe9b392d8eecd905627191d4f06",
+    "files_total": 504,
+    "python_files": 209,
+    "top_level": [
+      {
+        "name": "doc",
+        "files": 228,
+        "dirs": 13
+      },
+      {
+        "name": "testing",
+        "files": 137,
+        "dirs": 39
+      },
+      {
+        "name": "src",
+        "files": 60,
+        "dirs": 7
+      },
+      {
+        "name": "changelog",
+        "files": 37,
+        "dirs": 0
+      },
+      {
+        "name": ".",
+        "files": 21,
+        "dirs": 8
+      },
+      {
+        "name": ".github",
+        "files": 7,
+        "dirs": 1
+      },
+      {
+        "name": "scripts",
+        "files": 7,
+        "dirs": 0
+      },
+      {
+        "name": "bench",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": "extra",
+        "files": 2,
+        "dirs": 1
+      }
+    ],
+    "packages": [
+      {
+        "path": "testing",
+        "py_files": 47,
+        "bytes": 922796
+      },
+      {
+        "path": "src/_pytest",
+        "py_files": 39,
+        "bytes": 590961
+      },
+      {
+        "path": "testing/python",
+        "py_files": 7,
+        "bytes": 284509
+      },
+      {
+        "path": "testing/example_scripts/fixtures/fill_fixtures",
+        "py_files": 6,
+        "bytes": 1082
+      },
+      {
+        "path": "testing/example_scripts/unittest",
+        "py_files": 6,
+        "bytes": 2004
+      },
+      {
+        "path": "bench",
+        "py_files": 5,
+        "bytes": 1294
+      },
+      {
+        "path": "doc/en/example",
+        "py_files": 4,
+        "bytes": 2687
+      },
+      {
+        "path": "scripts",
+        "py_files": 4,
+        "bytes": 15919
+      },
+      {
+        "path": "src/_pytest/assertion",
+        "py_files": 4,
+        "bytes": 65751
+      },
+      {
+        "path": "src/_pytest/config",
+        "py_files": 4,
+        "bytes": 71235
+      },
+      {
+        "path": "src/_pytest/mark",
+        "py_files": 4,
+        "bytes": 32555
+      },
+      {
+        "path": "testing/example_scripts/dataclasses",
+        "py_files": 4,
+        "bytes": 1374
+      },
+      {
+        "path": "doc/en/example/assertion",
+        "py_files": 3,
+        "bytes": 7412
+      },
+      {
+        "path": "src/_pytest/_code",
+        "py_files": 3,
+        "bytes": 55567
+      },
+      {
+        "path": "src/_pytest/_io",
+        "py_files": 3,
+        "bytes": 10288
+      },
+      {
+        "path": "src/pytest",
+        "py_files": 3,
+        "bytes": 3836
+      },
+      {
+        "path": "testing/code",
+        "py_files": 3,
+        "bytes": 71706
+      },
+      {
+        "path": "testing/example_scripts/fixtures/fill_fixtures/test_conftest_funcargs_only_available_in_subdir/sub1",
+        "py_files": 3,
+        "bytes": 169
+      },
+      {
+        "path": "testing/example_scripts/fixtures/fill_fixtures/test_conftest_funcargs_only_available_in_subdir/sub2",
+        "py_files": 3,
+        "bytes": 140
+      },
+      {
+        "path": "testing/example_scripts/fixtures/fill_fixtures/test_extend_fixture_conftest_conftest/pkg",
+        "py_files": 3,
+        "bytes": 119
+      },
+      {
+        "path": "testing/freeze",
+        "py_files": 3,
+        "bytes": 982
+      },
+      {
+        "path": "testing/logging",
+        "py_files": 3,
+        "bytes": 40784
+      },
+      {
+        "path": "doc/en",
+        "py_files": 2,
+        "bytes": 12149
+      },
+      {
+        "path": "doc/en/example/assertion/global_testmodule_config",
+        "py_files": 2,
+        "bytes": 384
+      },
+      {
+        "path": "doc/en/example/nonpython",
+        "py_files": 2,
+        "bytes": 1447
+      }
+    ],
+    "test_roots": [
+      "doc",
+      "testing"
+    ],
+    "test_files": 126,
+    "language_mix": [
+      {
+        "ext": ".rst",
+        "files": 235
+      },
+      {
+        "ext": ".py",
+        "files": 209
+      },
+      {
+        "ext": "<none>",
+        "files": 13
+      },
+      {
+        "ext": ".png",
+        "files": 8
+      },
+      {
+        "ext": ".pyi",
+        "files": 8
+      },
+      {
+        "ext": ".yml",
+        "files": 6
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      },
+      {
+        "ext": ".ini",
+        "files": 4
+      }
+    ],
+    "full_snapshot": "repo_structure/pytest-dev__pytest.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "doc",
+      "testing"
+    ],
+    "visible_test_entry_points": [
+      "doc/en/example/assertion/global_testmodule_config/test_hello_world.py",
+      "doc/en/example/assertion/test_failures.py",
+      "doc/en/example/assertion/test_setup_flow_example.py",
+      "doc/en/example/fixtures/test_fixtures_order.py",
+      "testing/acceptance_test.py",
+      "testing/code/test_code.py",
+      "testing/code/test_excinfo.py",
+      "testing/code/test_source.py",
+      "testing/deprecated_test.py",
+      "testing/example_scripts/collect/collect_init_tests/tests/test_foo.py",
+      "testing/example_scripts/collect/package_infinite_recursion/tests/test_basic.py",
+      "testing/example_scripts/collect/package_init_given_as_arg/pkg/test_foo.py",
+      "testing/example_scripts/config/collect_pytest_prefix/test_foo.py",
+      "testing/example_scripts/dataclasses/test_compare_dataclasses.py",
+      "testing/example_scripts/dataclasses/test_compare_dataclasses_field_comparison_off.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/main.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

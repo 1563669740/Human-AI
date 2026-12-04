@@ -1,0 +1,70 @@
+"""Experimental harness: tasks, materials, methods, runner and scenario tests."""
+
+from .handoff_check import (
+    QUESTIONS,
+    HandoffResult,
+    ReferenceAnswerer,
+    present_record,
+    record_check_row,
+    run_check,
+    score_answers,
+)
+from .materials import build_materials, build_quiz, score_quiz
+from .runner import (
+    CommandEvaluator,
+    Evaluation,
+    PredicateEvaluator,
+    SessionRecord,
+    SwebenchHarnessEvaluator,
+    load_session_records,
+    run_one,
+    run_sessions,
+    write_records,
+)
+from .study import METHODS, RQ1_STARTS, RQ2_MODES, RQ3_VARIANTS, RQ4_METHODS, MethodSpec, config_for, make_developer
+from .tasks import (
+    STAGE_ALLOCATION,
+    AssignedTask,
+    RepairTask,
+    StudyStage,
+    assign_contexts,
+    load_dataset,
+    load_stage_tasks,
+)
+
+__all__ = [
+    "RepairTask",
+    "AssignedTask",
+    "StudyStage",
+    "STAGE_ALLOCATION",
+    "load_dataset",
+    "load_stage_tasks",
+    "assign_contexts",
+    "build_materials",
+    "build_quiz",
+    "score_quiz",
+    "MethodSpec",
+    "METHODS",
+    "RQ1_STARTS",
+    "RQ2_MODES",
+    "RQ3_VARIANTS",
+    "RQ4_METHODS",
+    "config_for",
+    "make_developer",
+    "SessionRecord",
+    "Evaluation",
+    "PredicateEvaluator",
+    "CommandEvaluator",
+    "SwebenchHarnessEvaluator",
+    "run_one",
+    "run_sessions",
+    "write_records",
+    "load_session_records",
+    "run_check",
+    "present_record",
+    "record_check_row",
+    "score_answers",
+    "ReferenceAnswerer",
+    "HandoffResult",
+    "QUESTIONS",
+]

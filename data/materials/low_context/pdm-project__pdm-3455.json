@@ -1,0 +1,52 @@
+{
+  "task_id": "pdm-project__pdm-3455",
+  "dataset": "SWE-bench-Live",
+  "repo": "pdm-project/pdm",
+  "base_commit": "92dfb19a220cdb78d47d2220414fc91c4007d8d0",
+  "created_at": "2025-04-09T01:49:57",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "pdm doesn't work well when install git repository\n### Describe the bug\n\npdm doesn't work well when install git repository. related issue: #3107 \n\n### To reproduce\n\n```\npdm init\npdm add ibflex@git+https://github.com/csingley/ibflex.git@af6a0c6 -v\n```\n\n\n### Expected Behavior\n\npdm should success install the git repository\n\n### Environment Information\n\n```\n$ pdm info && pdm info --env\nPDM version:\n 2.23.0\nPython Interpreter:\n /tmp/tmp/.venv/bin/python (3.10)\nProject Root:\n /tmp/tmp\nLocal Packages:\n \n{\n \"implementation_name\": \"cpython\",\n \"implementation_version\": \"3.10.7\",\n \"os_name\": \"posix\",\n \"platform_machine\": \"x86_64\",\n \"platform_release\": \"6.13.6\",\n \"platform_system\": \"Linux\",\n \"platform_version\": \"#1 SMP PREEMPT_DYNAMIC 1\",\n \"python_full_version\": \"3.10.7\",\n \"platform_python_implementation\": \"CPython\",\n \"python_version\": \"3.10\",\n \"sys_platform\": \"linux\"\n}\n```\n\n### Verbose Command Output\n\n```\n$ pdm add ibflex@git+https://github.com/csingley/ibflex.git@af6a0c6 -v\n\nAdding packages to default dependencies: ibflex @ git+https://github.com/csingley/ibflex.git@af6a0c6\npdm.termui: ======== Start resolving requirements ========\npdm.termui: ibflex @ git+https://github.com/csingley/ibflex.git@af6a0c6\npdm.termui: Adding requirement python==3.10.*\npdm.termui: Adding requirement ibflex @ git+https://github.com/csingley/ibflex.git@af6a0c6\npdm.termui: ======== Starting round 0 ========\nunearth.vcs.git: Cloning https://github.com/csingley/ibflex.git (revision: af6a0c6) to /tmp/pdm-build-qk6r6_nx\nTraceback (most recent call last):\n File \"/home/dev_1/.local/bin/pdm\", line 8, in <module>\n sys.exit(main())\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/core.py\", line 392, in main\n return core.main(args or sys.argv[1:])\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/core.py\", line 270, in main\n raise cast(Exception, err).with_traceback(traceback) from None\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/core.py\", line 265, in main\n self.handle(project, options)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/core.py\", line 195, in handle\n command.handle(project, options)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/cli/commands/add.py\", line 71, in handle\n self.do_add(\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/cli/commands/add.py\", line 157, in do_add\n resolved = do_lock(\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/cli/actions.py\", line 134, in do_lock\n resolved, collected_groups = resolver.resolve()\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/resolver/resolvelib.py\", line 51, in resolve\n mapping = self._do_resolve()\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/resolver/resolvelib.py\", line 89, in _do_resolve\n result = resolver.resolve(requirements, max_rounds)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/resolvelib/resolvers/resolution.py\", line 515, in resolve\n state = resolution.resolve(requirements, max_rounds=max_rounds)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/resolvelib/resolvers/resolution.py\", line 440, in resolve\n name = min(narrowed_unstatisfied_names, key=self._get_preference)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/resolvelib/resolvers/resolution.py\", line 173, in _get_preference\n return self._p.get_preference(\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/resolver/providers.py\", line 115, in get_preference\n deps = self.get_dependencies(candidate)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/resolver/providers.py\", line 297, in get_dependencies\n deps, requires_python, _ = self.repository.get_dependencies(candidate)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/repositories/base.py\", line 102, in get_dependencies\n requirements, requires_python, summary = getter(candidate)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/repositories/base.py\", line 41, in wrapper\n result = func(self, candidate)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/repositories/base.py\", line 280, in _get_dependencies_from_metadata\n deps = prepared.get_dependencies_from_metadata()\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/candidates.py\", line 620, in get_dependencies_from_metadata\n return filter_requirements_with_extras(self.metadata.requires or [], extras)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/candidates.py\", line 607, in metadata\n result = self.prepare_metadata()\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/candidates.py\", line 498, in prepare_metadata\n self._unpack(validate_hashes=False)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/pdm/models/candidates.py\", line 469, in _unpack\n result = finder.download_and_unpack(\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/unearth/finder.py\", line 441, in download_and_unpack\n file = unpack_link(\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/unearth/preparer.py\", line 322, in unpack_link\n backend.fetch(link, location)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/unearth/vcs/base.py\", line 152, in fetch\n return self.fetch_new(location, url, rev, args)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/unearth/vcs/git.py\", line 58, in fetch_new\n self.run_command([\"fetch\", \"-q\", url, rev], cwd=location)\n File \"/home/dev_1/.local/share/pdm/venv/lib/python3.10/site-packages/unearth/vcs/base.py\", line 78, in run_command\n raise UnpackError(e.output) from None\nunearth.errors.UnpackError: fatal: couldn't find remote ref af6a0c6\n\n```\n\n### Additional Context\n\n_No response_\n\n### Are you willing to submit a PR to fix this bug?\n\n- [ ] Yes, I would like to submit a PR.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3455",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pdm run pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pdm-project__pdm-3455",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pdm-project/pdm",
+      "version": "92dfb19a220cdb78d47d2220414fc91c4007d8d0",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pdm-project_1776_pdm-3455",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

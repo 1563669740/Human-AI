@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12647",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "9e3f4521db37f3216e1b256f6227ed852f54b879",
+  "created_at": "2024-07-22T14:26:01",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Regression: CSS file added by extension cannot be overridden by users anymore\n### Describe the bug\n\nIn my concrete case, the CSS file is added with `add_css_file()`\nin my `nbsphinx` extension: https://github.com/spatialaudio/nbsphinx/blob/53be5e632f0c9483ba65ba6690da9b137f9c1120/src/nbsphinx/__init__.py#L1655\n\n### How to Reproduce\n\nCheck out https://github.com/spatialaudio/nbsphinx/ and add this to `doc/conf.py`:\n\n```python\nhtml_static_path = ['my-static-path']\n```\n\nCreate a file `my-static-path/nbsphinx-gallery.css` with some CSS overrides, like e.g. in https://github.com/Substra/substra-documentation/blob/d2785aa82d46686d82ab66d2c24f95af86d28ce6/docs/source/static/nbsphinx-gallery.css.\n\nRun Sphinx.\n\nLook at one of the thumbnail galleries.\n\n### Environment Information\n\n```text\nAny Sphinx version after ae206694e68bea074aca633ea0d32e9ed882a95f, appearing first in release 7.1.0.\n```\n\n\n### Sphinx extensions\n\n```python\n`nbsphinx`, but this should happen with any extension that adds some CSS.\n```\n\n\n### Additional context\n\nThis was originally reported here: https://github.com/spatialaudio/nbsphinx/issues/778\n\nI have bisected it, and the culprit is ae206694e68bea074aca633ea0d32e9ed882a95f, which is part of #11415.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12647",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -vv -rA --durations 25"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12647",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "9e3f4521db37f3216e1b256f6227ed852f54b879",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12647",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

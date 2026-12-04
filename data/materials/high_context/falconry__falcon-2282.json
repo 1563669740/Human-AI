@@ -1,0 +1,347 @@
+{
+  "task_id": "falconry__falcon-2282",
+  "dataset": "SWE-bench-Live",
+  "repo": "falconry/falcon",
+  "base_commit": "afe6c9f5abad14f1889b3ba791c3f808435844c1",
+  "created_at": "2024-08-20T05:38:36",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "Remove all deprecated behaviors and shims from 3.x\nGrep the code for \"deprecated\", etc. and remove relevant code/interfaces. Be sure to include news fragments for each change.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2282",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "falconry__falcon-2282",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "falconry/falcon",
+      "version": "afe6c9f5abad14f1889b3ba791c3f808435844c1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.falconry_1776_falcon-2282",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "11076b8fc78bb61707c271953783198f4b6a04f1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "11076b8fc78bb61707c271953783198f4b6a04f1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "11076b8fc78bb61707c271953783198f4b6a04f1",
+    "files_total": 411,
+    "python_files": 257,
+    "top_level": [
+      {
+        "name": "falcon",
+        "files": 113,
+        "dirs": 23
+      },
+      {
+        "name": "tests",
+        "files": 86,
+        "dirs": 1
+      },
+      {
+        "name": "docs",
+        "files": 84,
+        "dirs": 12
+      },
+      {
+        "name": "examples",
+        "files": 59,
+        "dirs": 14
+      },
+      {
+        "name": ".",
+        "files": 18,
+        "dirs": 11
+      },
+      {
+        "name": ".github",
+        "files": 10,
+        "dirs": 1
+      },
+      {
+        "name": "e2e-tests",
+        "files": 10,
+        "dirs": 2
+      },
+      {
+        "name": "logo",
+        "files": 10,
+        "dirs": 0
+      },
+      {
+        "name": "tools",
+        "files": 9,
+        "dirs": 1
+      },
+      {
+        "name": "requirements",
+        "files": 6,
+        "dirs": 0
+      },
+      {
+        "name": "docker",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": ".devcontainer",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests",
+        "py_files": 63,
+        "bytes": 620467
+      },
+      {
+        "path": "falcon",
+        "py_files": 24,
+        "bytes": 466549
+      },
+      {
+        "path": "tests/asgi",
+        "py_files": 22,
+        "bytes": 165006
+      },
+      {
+        "path": "examples/recipes",
+        "py_files": 16,
+        "bytes": 9185
+      },
+      {
+        "path": "falcon/asgi",
+        "py_files": 11,
+        "bytes": 193308
+      },
+      {
+        "path": "falcon/util",
+        "py_files": 9,
+        "bytes": 94079
+      },
+      {
+        "path": "examples/asgilook/asgilook",
+        "py_files": 7,
+        "bytes": 7205
+      },
+      {
+        "path": "falcon/media",
+        "py_files": 7,
+        "bytes": 58888
+      },
+      {
+        "path": "tools",
+        "py_files": 7,
+        "bytes": 15588
+      },
+      {
+        "path": "docs/ext",
+        "py_files": 6,
+        "bytes": 9248
+      },
+      {
+        "path": "examples",
+        "py_files": 6,
+        "bytes": 16849
+      },
+      {
+        "path": "falcon/bench/dj/hello",
+        "py_files": 6,
+        "bytes": 654
+      },
+      {
+        "path": "falcon/bench/queues",
+        "py_files": 6,
+        "bytes": 6062
+      },
+      {
+        "path": "falcon/testing",
+        "py_files": 6,
+        "bytes": 176338
+      },
+      {
+        "path": "e2e-tests/server",
+        "py_files": 5,
+        "bytes": 5039
+      },
+      {
+        "path": "falcon/routing",
+        "py_files": 5,
+        "bytes": 69078
+      },
+      {
+        "path": "examples/asgilook/tests",
+        "py_files": 4,
+        "bytes": 5319
+      },
+      {
+        "path": "examples/look/tests",
+        "py_files": 4,
+        "bytes": 5596
+      },
+      {
+        "path": "examples/ws_tutorial/tests",
+        "py_files": 4,
+        "bytes": 2619
+      },
+      {
+        "path": "examples/ws_tutorial/ws_tutorial",
+        "py_files": 4,
+        "bytes": 5206
+      },
+      {
+        "path": "falcon/bench/dj/dj",
+        "py_files": 4,
+        "bytes": 3675
+      },
+      {
+        "path": "falcon/bench/nuts/nuts/tests",
+        "py_files": 4,
+        "bytes": 1784
+      },
+      {
+        "path": "examples/look/look",
+        "py_files": 3,
+        "bytes": 3122
+      },
+      {
+        "path": "falcon/bench",
+        "py_files": 3,
+        "bytes": 14704
+      },
+      {
+        "path": "falcon/bench/nuts",
+        "py_files": 3,
+        "bytes": 1484
+      }
+    ],
+    "test_roots": [
+      "e2e-tests",
+      "examples",
+      "falcon",
+      "tests",
+      "tools"
+    ],
+    "test_files": 109,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 257
+      },
+      {
+        "ext": ".rst",
+        "files": 67
+      },
+      {
+        "ext": "<none>",
+        "files": 22
+      },
+      {
+        "ext": ".yaml",
+        "files": 8
+      },
+      {
+        "ext": ".png",
+        "files": 8
+      },
+      {
+        "ext": ".html",
+        "files": 8
+      },
+      {
+        "ext": ".md",
+        "files": 6
+      },
+      {
+        "ext": ".svg",
+        "files": 5
+      }
+    ],
+    "full_snapshot": "repo_structure/falconry__falcon.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "e2e-tests",
+      "examples",
+      "falcon",
+      "tests",
+      "tools"
+    ],
+    "visible_test_entry_points": [
+      "e2e-tests/test_e2e.py",
+      "examples/asgilook/tests/test_images.py",
+      "examples/asgilook/tests/test_thumbnails.py",
+      "examples/look/tests/test_app.py",
+      "examples/look/tests/test_integration.py",
+      "examples/ws_tutorial/tests/test_asgi_http.py",
+      "examples/ws_tutorial/tests/test_asgi_ws.py",
+      "falcon/bench/nuts/nuts/tests/test_functional.py",
+      "falcon/bench/nuts/nuts/tests/test_units.py",
+      "falcon/testing/test_case.py",
+      "tests/asgi/test_asgi_conductor.py",
+      "tests/asgi/test_asgi_helpers.py",
+      "tests/asgi/test_asgi_servers.py",
+      "tests/asgi/test_boundedstream_asgi.py",
+      "tests/asgi/test_buffered_reader.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/cibuildwheel.yaml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

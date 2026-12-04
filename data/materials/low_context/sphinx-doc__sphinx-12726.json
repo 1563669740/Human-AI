@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12726",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "586c0cd178f1d36692717dff0707078bb8f899ae",
+  "created_at": "2024-08-01T19:14:13",
+  "stage": "mechanism",
+  "condition": "low_context",
+  "issue_report": "Messaging improvement: mention template evaluation during file copying\n### Describe the bug\n\nThe messaging of [`copying static files`](https://github.com/sphinx-doc/sphinx/blob/b6e6805f80ad530231cf841e689498005cf2bb96/sphinx/builders/html/__init__.py#L862) can be inaccurate in cases where Sphinx copies content that includes templated files (because those are evaluated by `jinja` and the results are written instead of the original template's contents).\n\nThis may be rare, but it's particularly incongruous messaging when builds treat warnings as failures, as seen here: https://github.com/astropy/sphinx-automodapi/actions/runs/4694556705/jobs/8322825594#step:8:170\n\n```\ncopying static files... failed\n...\nFailed to copy a file in html_static_file: /home/runner/work/sphinx-automodapi/sphinx-automodapi/.tox/py310-test-sphinxdev/lib/python3.10/site-packages/alabaster/static/alabaster.css_t: OldJinjaSuffixWarning(\"'/home/runner/work/sphinx-automodapi/sphinx-automodapi/.tox/py310-test-sphinxdev/lib/python3.10/site-packages/alabaster/static/alabaster.css_t': the '_t' suffix for Jinja templates is deprecated. If the file is a template, use the suffix '.jinja' instead. For more information, see https://www.sphinx-doc.org/en/master/development/theming.html#static-templates\")\n```\n\nAs a possible improvement I'd suggest `copying static files and evaluating Jinja templates`.\n\n### How to Reproduce\n\nInvoking the `sphinx-build -b html . _build` command to build a Sphinx project as HTML emits this message as part of the output.\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-6.1.0-7-amd64-x86_64-with-glibc2.36)\nPython version: 3.11.2 (main, Mar 13 2023, 12:18:29) [GCC 12.2.0])\nPython implementation: CPython\nSphinx version: 6.2.0+/b6e6805f8\nDocutils version: 0.19\nJinja2 version: 3.1.2\nPygments version: 2.15.0\n```\n\n\n### Sphinx extensions\n\n```python\nN/A\n```\n\n\n### Additional context\n\nLocalisation of the updated message will be required.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12726",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -X dev -X warn_default_encoding -m pytest -v -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12726",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "586c0cd178f1d36692717dff0707078bb8f899ae",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12726",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

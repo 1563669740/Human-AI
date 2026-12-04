@@ -1,0 +1,1 @@
+﻿session_id,stage,rq,configuration,method,task_id,condition,participant_id,started_at,ended_at,termination_reason,patch_submitted,passed_benchmark_tests,passed_hidden_tests,repair_success,active_developer_minutes,machine_runtime_minutes,end_to_end_minutes,tokens_used,cost_usd,control_level_changes,handbacks,evidence_record_count,annotator_labels,notes

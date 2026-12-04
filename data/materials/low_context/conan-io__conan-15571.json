@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-15571",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "d4e7b3e1edda188c13f7c404e064cb3a98d58965",
+  "created_at": "2024-01-31T13:08:27",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[feature] Recipe definition of options with medium precedence over profiles\n### What is your suggestion?\n\nSo some recipes can define ``hwloc*:shared=True``, that has higher precedence than profile ``*:shared=False``, but lower than profile ``hwloc*:shared=False``.\n\ncc @uilianries \n\n### Have you read the CONTRIBUTING guide?\n\n- [ ] I've read the CONTRIBUTING guide\n[question] Force option values on requirements\n### What is your question?\n\nThe Documentation of the `configure()` method (https://docs.conan.io/2/reference/conanfile/methods/configure.html) states the following: \n\n> The definition of options values is only a “suggestion\" [...]\n\nIs there any chance to force an option onto a dependency. Or at least automatically check if the set option was actually used?\n\nIn our case we have several libraries, all depending on Qt. Some of them need specific modules of Qt, so they configure those in their recipe. But this only seems to have an effect in some cases, totally not obvious when.\n\n### Have you read the CONTRIBUTING guide?\n\n- [X] I've read the CONTRIBUTING guide",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15571",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-15571",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "d4e7b3e1edda188c13f7c404e064cb3a98d58965",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-15571",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

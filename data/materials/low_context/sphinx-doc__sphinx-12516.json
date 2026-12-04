@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12516",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+  "created_at": "2024-07-07T14:31:08",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "[config] Support more precise build-year copyright substitution\n### Describe the bug\n\nProjects can configure multiline copyright notices (ref #4925), a useful feature for projects that have transitions between copyright holders over time.\n\nHowever, the current config year-substitution logic enabled when [`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/docs/source-date-epoch/) is configured will attempt to pattern-match and substitute the end-year from the build-year in _all_ of the copyright lines.\n\nI'm not sure that's intended; I think that we should only apply the substitution for the most recent (which for an iterable I suppose means the final) line in the notice.\n\n### How to Reproduce\n\n**conf.py**\n```py\ncopyright = [\n '2000-2001 - first copyright holder',\n '2002-2003 - second copyright holder',\n]\n```\n\n**index.rst**\n```rst\nExample Document\n```\n\n**Expected**\n```\n['2000-2001 - first copyright holder', '2002-2024 - second copyright holder']\n```\n\n**Actual**\n```\n['2000-2024 - first copyright holder', '2002-2024 - second copyright holder']\n```\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-6.8.12-arm64-aarch64-with-glibc2.38)\nPython version: 3.11.9 (main, Apr 10 2024, 13:16:36) [GCC 13.2.0])\nPython implementation: CPython\nSphinx version: 7.4.0+/6471027d1\nDocutils version: 0.21.2\nJinja2 version: 3.1.4\nPygments version: 2.18.0\n```\n\n\n### Sphinx extensions\n\n```python\nN/A\n```\n\n\n### Additional context\n\nDiscovered while investigating whether multiline copyright config could be a way to reduce risk of rewriting unintended copyright lines re: any interaction between matplotlib/matplotlib#28418 and #12450.",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12516",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12516",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12516",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

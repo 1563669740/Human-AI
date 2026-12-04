@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-29258",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "6a84a5d408ee2fff112223e8ead94ef6ebfe9c2d",
+  "created_at": "2024-12-08T18:35:04",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: `fontsize` in tables not working\n### Bug summary\n\nSpecifying `fontsize` kwarg in `matplotlib.pyplot.table` doesn't have any effect.\n\n### Code for reproduction\n\n```Python\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 10, 100)\ny = x + 1\ntableData = [['a', 1], ['b', 1]]\n\nfig, ax = plt.subplots()\nax.plot(x, y)\nt = ax.table(\n cellText=tableData,\n loc='top',\n cellLoc='center',\n fontsize=30\n)\nplt.show()\n```\n\n\n### Actual outcome\n\n![Figure_1](https://github.com/user-attachments/assets/4a60237b-4060-4438-854e-ba2b7a5b73e1)\n\n\n### Expected outcome\n\nA table with bigger font size.\n\n### Additional information\n\nThis works:\n```\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 10, 100)\ny = x + 1\ntableData = [['a', 1], ['b', 1]]\n\nfig, ax = plt.subplots()\nax.plot(x, y)\nt = ax.table(\n cellText=tableData,\n loc='top',\n cellLoc='center'\n)\nt.set_fontsize(30) # <----------------\nplt.show()\n```\n![Figure_1](https://github.com/user-attachments/assets/b668e57f-e676-40bc-98cb-c3e35ede6ad8)\n\n### Operating system\n\nWindows 11\n\n### Matplotlib Version\n\n3.8.2\n\n### Matplotlib Backend\n\nQtAgg\n\n### Python version\n\n3.12.0\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\npip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29258",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-29258",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "6a84a5d408ee2fff112223e8ead94ef6ebfe9c2d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-29258",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,351 @@
+{
+  "task_id": "matplotlib__matplotlib-27943",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "5300bd67702e4fb8196cdf032bfcb47aa57e6ec1",
+  "created_at": "2024-03-18T14:08:18",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: \".C10\" does not work as plot shorthand format spec\n### Bug summary\n\nThe plot shorthand format spec does not work when combining a Cn color with n>=10 with a linestyle or a markerstyle, e.g. \".C10\". Somewhat inconsistently, it does work when a Cn color is given by itself.\n\n### Code for reproduction\n\n```Python\nfrom pylab import *; plot([0, 1], \".C10\") \n# plot([0, 1], \"C10\") works; note that this also goes through the shorthand route\n# unlike plot([0, 1], c=\"C10\")\n```\n\n\n### Actual outcome\n\nValueError: '.C10' is not a valid format string (unrecognized character '0')\n\n### Expected outcome\n\nNo error.\n\n### Additional information\n\n_No response_\n\n### Operating system\n\nmacos\n\n### Matplotlib Version\n\n3.9.0.dev1178+g88d64e5f0c\n\n### Matplotlib Backend\n\nany\n\n### Python version\n\n3.12\n\n### Jupyter version\n\nnone\n\n### Installation\n\ngit checkout",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27943",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-27943",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "5300bd67702e4fb8196cdf032bfcb47aa57e6ec1",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27943",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+    "files_total": 4630,
+    "python_files": 905,
+    "top_level": [
+      {
+        "name": "lib",
+        "files": 3112,
+        "dirs": 94
+      },
+      {
+        "name": "galleries",
+        "files": 643,
+        "dirs": 42
+      },
+      {
+        "name": "doc",
+        "files": 539,
+        "dirs": 36
+      },
+      {
+        "name": "extern",
+        "files": 191,
+        "dirs": 16
+      },
+      {
+        "name": "src",
+        "files": 31,
+        "dirs": 2
+      },
+      {
+        "name": ".github",
+        "files": 28,
+        "dirs": 2
+      },
+      {
+        "name": ".",
+        "files": 24,
+        "dirs": 13
+      },
+      {
+        "name": "tools",
+        "files": 16,
+        "dirs": 0
+      },
+      {
+        "name": "ci",
+        "files": 15,
+        "dirs": 1
+      },
+      {
+        "name": "LICENSE",
+        "files": 11,
+        "dirs": 0
+      },
+      {
+        "name": "requirements",
+        "files": 8,
+        "dirs": 3
+      },
+      {
+        "name": "subprojects",
+        "files": 7,
+        "dirs": 8
+      },
+      {
+        "name": ".circleci",
+        "files": 3,
+        "dirs": 0
+      },
+      {
+        "name": ".devcontainer",
+        "files": 2,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "lib/matplotlib/tests",
+        "py_files": 94,
+        "bytes": 1844214
+      },
+      {
+        "path": "lib/matplotlib",
+        "py_files": 75,
+        "bytes": 3422532
+      },
+      {
+        "path": "galleries/examples/images_contours_and_fields",
+        "py_files": 47,
+        "bytes": 139388
+      },
+      {
+        "path": "galleries/examples/lines_bars_and_markers",
+        "py_files": 47,
+        "bytes": 104796
+      },
+      {
+        "path": "galleries/examples/text_labels_and_annotations",
+        "py_files": 47,
+        "bytes": 117083
+      },
+      {
+        "path": "galleries/examples/mplot3d",
+        "py_files": 46,
+        "bytes": 57384
+      },
+      {
+        "path": "lib/matplotlib/backends",
+        "py_files": 35,
+        "bytes": 580092
+      },
+      {
+        "path": "galleries/examples/subplots_axes_and_figures",
+        "py_files": 33,
+        "bytes": 64962
+      },
+      {
+        "path": "galleries/examples/misc",
+        "py_files": 31,
+        "bytes": 83848
+      },
+      {
+        "path": "galleries/examples/user_interfaces",
+        "py_files": 25,
+        "bytes": 76871
+      },
+      {
+        "path": "galleries/examples/axes_grid1",
+        "py_files": 23,
+        "bytes": 40628
+      },
+      {
+        "path": "galleries/examples/ticks",
+        "py_files": 23,
+        "bytes": 50259
+      },
+      {
+        "path": "galleries/examples/event_handling",
+        "py_files": 21,
+        "bytes": 66095
+      },
+      {
+        "path": "galleries/examples/statistics",
+        "py_files": 21,
+        "bytes": 69761
+      },
+      {
+        "path": "galleries/examples/axisartist",
+        "py_files": 17,
+        "bytes": 30426
+      },
+      {
+        "path": "galleries/examples/shapes_and_collections",
+        "py_files": 17,
+        "bytes": 40561
+      },
+      {
+        "path": "galleries/examples/widgets",
+        "py_files": 17,
+        "bytes": 44593
+      },
+      {
+        "path": "galleries/examples/animation",
+        "py_files": 15,
+        "bytes": 23830
+      },
+      {
+        "path": "tools",
+        "py_files": 14,
+        "bytes": 101545
+      },
+      {
+        "path": "galleries/examples/specialty_plots",
+        "py_files": 12,
+        "bytes": 50535
+      },
+      {
+        "path": "galleries/examples/scales",
+        "py_files": 10,
+        "bytes": 18200
+      },
+      {
+        "path": "galleries/examples/units",
+        "py_files": 10,
+        "bytes": 22575
+      },
+      {
+        "path": "galleries/plot_types/3D",
+        "py_files": 10,
+        "bytes": 5844
+      },
+      {
+        "path": "galleries/users_explain/axes",
+        "py_files": 10,
+        "bytes": 109120
+      },
+      {
+        "path": "lib/mpl_toolkits/axisartist",
+        "py_files": 10,
+        "bytes": 110449
+      }
+    ],
+    "test_roots": [
+      "galleries",
+      "lib"
+    ],
+    "test_files": 130,
+    "language_mix": [
+      {
+        "ext": ".png",
+        "files": 1374
+      },
+      {
+        "ext": ".py",
+        "files": 905
+      },
+      {
+        "ext": ".svg",
+        "files": 673
+      },
+      {
+        "ext": ".pdf",
+        "files": 600
+      },
+      {
+        "ext": ".rst",
+        "files": 414
+      },
+      {
+        "ext": ".h",
+        "files": 157
+      },
+      {
+        "ext": ".pyi",
+        "files": 86
+      },
+      {
+        "ext": ".afm",
+        "files": 60
+      }
+    ],
+    "full_snapshot": "repo_structure/matplotlib__matplotlib.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "galleries",
+      "lib"
+    ],
+    "visible_test_entry_points": [
+      "galleries/examples/text_labels_and_annotations/usetex_baseline_test.py",
+      "galleries/examples/units/evans_test.py",
+      "lib/matplotlib/tests/test_afm.py",
+      "lib/matplotlib/tests/test_agg.py",
+      "lib/matplotlib/tests/test_agg_filter.py",
+      "lib/matplotlib/tests/test_animation.py",
+      "lib/matplotlib/tests/test_api.py",
+      "lib/matplotlib/tests/test_arrow_patches.py",
+      "lib/matplotlib/tests/test_artist.py",
+      "lib/matplotlib/tests/test_axes.py",
+      "lib/matplotlib/tests/test_axis.py",
+      "lib/matplotlib/tests/test_backend_bases.py",
+      "lib/matplotlib/tests/test_backend_cairo.py",
+      "lib/matplotlib/tests/test_backend_gtk3.py",
+      "lib/matplotlib/tests/test_backend_inline.py"
+    ],
+    "style_evidence": [
+      ".github/workflows/cibuildwheel.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

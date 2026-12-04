@@ -1,0 +1,29 @@
+{
+  "budget_per_session": {
+    "budget_minutes": 75,
+    "budget_tokens": 120000,
+    "budget_usd": 5
+  },
+  "total_planned_sessions": 3711,
+  "sessions_by_stage_rq": {
+    "formative|formative": 267,
+    "heldout_live|RQ2-heldout": 600,
+    "heldout_live|RQ4": 800,
+    "heldout_verified|RQ2-heldout": 432,
+    "heldout_verified|RQ4": 576,
+    "mechanism|RQ1": 370,
+    "mechanism|RQ2": 296,
+    "mechanism|RQ3": 370
+  },
+  "unique_session_ids": 3563,
+  "shared_internal_sessions": 148,
+  "planned_record_checks": 344,
+  "planned_handback_annotations": 104,
+  "participant_pools": {
+    "formative": 60,
+    "mechanism": 120,
+    "heldout_live": 180,
+    "heldout_verified": 144
+  },
+  "scale_note": "Multipliers follow the paper; absolute counts scale with the collected task pool (formative 89/120, internal 74/120, Live held-out 100/216, Verified held-out 72/72)."
+}

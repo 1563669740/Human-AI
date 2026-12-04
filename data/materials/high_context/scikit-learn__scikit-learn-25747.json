@@ -1,0 +1,307 @@
+{
+  "task_id": "scikit-learn__scikit-learn-25747",
+  "dataset": "SWE-bench Verified",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+  "created_at": "2023-03-02T20:38:47+00:00",
+  "stage": "heldout_verified",
+  "condition": "high_context",
+  "issue_report": "FeatureUnion not working when aggregating data and pandas transform output selected\n### Describe the bug\n\nI would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.\n\n### Steps/Code to Reproduce\n\n```python\nimport pandas as pd\nfrom sklearn.base import BaseEstimator, TransformerMixin\nfrom sklearn import set_config\nfrom sklearn.pipeline import make_union\n\nindex = pd.date_range(start=\"2020-01-01\", end=\"2020-01-05\", inclusive=\"left\", freq=\"H\")\ndata = pd.DataFrame(index=index, data=[10] * len(index), columns=[\"value\"])\ndata[\"date\"] = index.date\n\n\nclass MyTransformer(BaseEstimator, TransformerMixin):\n def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):\n return self\n\n def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:\n return X[\"value\"].groupby(X[\"date\"]).sum()\n\n\n# This works.\nset_config(transform_output=\"default\")\nprint(make_union(MyTransformer()).fit_transform(data))\n\n# This does not work.\nset_config(transform_output=\"pandas\")\nprint(make_union(MyTransformer()).fit_transform(data))\n```\n\n### Expected Results\n\nNo error is thrown when using `pandas` transform output.\n\n### Actual Results\n\n```python\n---------------------------------------------------------------------------\nValueError Traceback (most recent call last)\nCell In[5], line 25\n 23 # This does not work.\n 24 set_config(transform_output=\"pandas\")\n---> 25 print(make_union(MyTransformer()).fit_transform(data))\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/sklearn/utils/_set_output.py:150, in _wrap_method_output.<locals>.wrapped(self, X, *args, **kwargs)\n 143 if isinstance(data_to_wrap, tuple):\n 144 # only wrap the first output for cross decomposition\n 145 return (\n 146 _wrap_data_with_container(method, data_to_wrap[0], X, self),\n 147 *data_to_wrap[1:],\n 148 )\n--> 150 return _wrap_data_with_container(method, data_to_wrap, X, self)\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/sklearn/utils/_set_output.py:130, in _wrap_data_with_container(method, data_to_wrap, original_input, estimator)\n 127 return data_to_wrap\n 129 # dense_config == \"pandas\"\n--> 130 return _wrap_in_pandas_container(\n 131 data_to_wrap=data_to_wrap,\n 132 index=getattr(original_input, \"index\", None),\n 133 columns=estimator.get_feature_names_out,\n 134 )\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/sklearn/utils/_set_output.py:59, in _wrap_in_pandas_container(data_to_wrap, columns, index)\n 57 data_to_wrap.columns = columns\n 58 if index is not None:\n---> 59 data_to_wrap.index = index\n 60 return data_to_wrap\n 62 return pd.DataFrame(data_to_wrap, index=index, columns=columns)\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/pandas/core/generic.py:5588, in NDFrame.__setattr__(self, name, value)\n 5586 try:\n 5587 object.__getattribute__(self, name)\n-> 5588 return object.__setattr__(self, name, value)\n 5589 except AttributeError:\n 5590 pass\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/pandas/_libs/properties.pyx:70, in pandas._libs.properties.AxisProperty.__set__()\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/pandas/core/generic.py:769, in NDFrame._set_axis(self, axis, labels)\n 767 def _set_axis(self, axis: int, labels: Index) -> None:\n 768 labels = ensure_index(labels)\n--> 769 self._mgr.set_axis(axis, labels)\n 770 self._clear_item_cache()\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/pandas/core/internals/managers.py:214, in BaseBlockManager.set_axis(self, axis, new_labels)\n 212 def set_axis(self, axis: int, new_labels: Index) -> None:\n 213 # Caller is responsible for ensuring we have an Index object.\n--> 214 self._validate_set_axis(axis, new_labels)\n 215 self.axes[axis] = new_labels\n\nFile ~/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/pandas/core/internals/base.py:69, in DataManager._validate_set_axis(self, axis, new_labels)\n 66 pass\n 68 elif new_len != old_len:\n---> 69 raise ValueError(\n 70 f\"Length mismatch: Expected axis has {old_len} elements, new \"\n 71 f\"values have {new_len} elements\"\n 72 )\n\nValueError: Length mismatch: Expected axis has 4 elements, new values have 96 elements\n```\n\n### Versions\n\n```shell\nSystem:\n python: 3.10.6 (main, Aug 30 2022, 05:11:14) [Clang 13.0.0 (clang-1300.0.29.30)]\nexecutable: /Users/macbookpro/.local/share/virtualenvs/3e_VBrf2/bin/python\n machine: macOS-11.3-x86_64-i386-64bit\n\nPython dependencies:\n sklearn: 1.2.1\n pip: 22.3.1\n setuptools: 67.3.2\n numpy: 1.23.5\n scipy: 1.10.1\n Cython: None\n pandas: 1.4.4\n matplotlib: 3.7.0\n joblib: 1.2.0\nthreadpoolctl: 3.1.0\n\nBuilt with OpenMP: True\n\nthreadpoolctl info:\n user_api: blas\n internal_api: openblas\n prefix: libopenblas\n filepath: /Users/macbookpro/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/numpy/.dylibs/libopenblas64_.0.dylib\n version: 0.3.20\nthreading_layer: pthreads\n architecture: Haswell\n num_threads: 4\n\n user_api: openmp\n internal_api: openmp\n prefix: libomp\n filepath: /Users/macbookpro/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/sklearn/.dylibs/libomp.dylib\n version: None\n num_threads: 8\n\n user_api: blas\n internal_api: openblas\n prefix: libopenblas\n filepath: /Users/macbookpro/.local/share/virtualenvs/3e_VBrf2/lib/python3.10/site-packages/scipy/.dylibs/libopenblas.0.dylib\n version: 0.3.18\nthreading_layer: pthreads\n architecture: Haswell\n num_threads: 4\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "scikit-learn__scikit-learn-25747",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "scikit-learn/scikit-learn",
+      "version": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+    "files_total": 1193,
+    "python_files": 725,
+    "top_level": [
+      {
+        "name": "sklearn",
+        "files": 610,
+        "dirs": 79
+      },
+      {
+        "name": "examples",
+        "files": 270,
+        "dirs": 28
+      },
+      {
+        "name": "doc",
+        "files": 227,
+        "dirs": 30
+      },
+      {
+        "name": "benchmarks",
+        "files": 34,
+        "dirs": 0
+      },
+      {
+        "name": "build_tools",
+        "files": 28,
+        "dirs": 4
+      },
+      {
+        "name": ".",
+        "files": 21,
+        "dirs": 7
+      },
+      {
+        "name": "maint_tools",
+        "files": 2,
+        "dirs": 0
+      },
+      {
+        "name": ".circleci",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "examples/linear_model",
+        "py_files": 34,
+        "bytes": 86703
+      },
+      {
+        "path": "benchmarks",
+        "py_files": 33,
+        "bytes": 181491
+      },
+      {
+        "path": "examples/cluster",
+        "py_files": 27,
+        "bytes": 95475
+      },
+      {
+        "path": "sklearn/utils",
+        "py_files": 22,
+        "bytes": 331120
+      },
+      {
+        "path": "sklearn/utils/tests",
+        "py_files": 22,
+        "bytes": 214857
+      },
+      {
+        "path": "examples/ensemble",
+        "py_files": 21,
+        "bytes": 70194
+      },
+      {
+        "path": "sklearn/tests",
+        "py_files": 20,
+        "bytes": 255930
+      },
+      {
+        "path": "sklearn",
+        "py_files": 17,
+        "bytes": 304470
+      },
+      {
+        "path": "examples/model_selection",
+        "py_files": 16,
+        "bytes": 65753
+      },
+      {
+        "path": "sklearn/linear_model",
+        "py_files": 16,
+        "bytes": 541508
+      },
+      {
+        "path": "sklearn/linear_model/tests",
+        "py_files": 16,
+        "bytes": 362830
+      },
+      {
+        "path": "examples/svm",
+        "py_files": 14,
+        "bytes": 39429
+      },
+      {
+        "path": "sklearn/datasets",
+        "py_files": 14,
+        "bytes": 219120
+      },
+      {
+        "path": "sklearn/decomposition",
+        "py_files": 13,
+        "bytes": 240501
+      },
+      {
+        "path": "examples/decomposition",
+        "py_files": 12,
+        "bytes": 38359
+      },
+      {
+        "path": "sklearn/cluster",
+        "py_files": 12,
+        "bytes": 266001
+      },
+      {
+        "path": "sklearn/cluster/tests",
+        "py_files": 12,
+        "bytes": 137166
+      },
+      {
+        "path": "sklearn/datasets/tests",
+        "py_files": 12,
+        "bytes": 94336
+      },
+      {
+        "path": "examples/applications",
+        "py_files": 11,
+        "bytes": 87513
+      },
+      {
+        "path": "examples/neighbors",
+        "py_files": 11,
+        "bytes": 32919
+      },
+      {
+        "path": "sklearn/decomposition/tests",
+        "py_files": 11,
+        "bytes": 133747
+      },
+      {
+        "path": "sklearn/ensemble",
+        "py_files": 11,
+        "bytes": 354064
+      },
+      {
+        "path": "sklearn/neighbors",
+        "py_files": 11,
+        "bytes": 134890
+      },
+      {
+        "path": "sklearn/ensemble/_hist_gradient_boosting/tests",
+        "py_files": 10,
+        "bytes": 73995
+      },
+      {
+        "path": "sklearn/ensemble/tests",
+        "py_files": 10,
+        "bytes": 213114
+      }
+    ],
+    "test_roots": [
+      "sklearn"
+    ],
+    "test_files": 206,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 725
+      },
+      {
+        "ext": ".rst",
+        "files": 125
+      },
+      {
+        "ext": ".gz",
+        "files": 64
+      },
+      {
+        "ext": ".png",
+        "files": 61
+      },
+      {
+        "ext": ".pyx",
+        "files": 48
+      },
+      {
+        "ext": ".txt",
+        "files": 38
+      },
+      {
+        "ext": ".sh",
+        "files": 19
+      },
+      {
+        "ext": ".pxd",
+        "files": 17
+      }
+    ],
+    "full_snapshot": "repo_structure/scikit-learn__scikit-learn.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "sklearn"
+    ],
+    "visible_test_entry_points": [
+      "sklearn/cluster/tests/test_affinity_propagation.py",
+      "sklearn/cluster/tests/test_bicluster.py",
+      "sklearn/cluster/tests/test_birch.py",
+      "sklearn/cluster/tests/test_dbscan.py",
+      "sklearn/cluster/tests/test_feature_agglomeration.py",
+      "sklearn/cluster/tests/test_hierarchical.py",
+      "sklearn/cluster/tests/test_k_means.py",
+      "sklearn/cluster/tests/test_mean_shift.py",
+      "sklearn/cluster/tests/test_optics.py",
+      "sklearn/cluster/tests/test_spectral.py",
+      "sklearn/compose/tests/test_column_transformer.py",
+      "sklearn/compose/tests/test_target.py",
+      "sklearn/covariance/tests/test_covariance.py",
+      "sklearn/covariance/tests/test_elliptic_envelope.py",
+      "sklearn/covariance/tests/test_graphical_lasso.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

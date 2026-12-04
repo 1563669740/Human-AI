@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12470",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "2ccae70089a883f8eb057f4a736281b6f361a99d",
+  "created_at": "2024-06-24T11:40:37",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Strict type of `linkcheck_rate_limit_timeout`\n### Describe the bug\n\nThe [documentation](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-linkcheck_rate_limit_timeout) for `linkcheck_rate_limit_timeout` says: “By default, the timeout is 300 seconds and custom timeouts should be given in seconds”, without mentioning its type (although “300” looks like `int`). However, setting something like\n```python\nlinkcheck_rate_limit_timeout = 60\n```\nin `conf.py` results in the following warning:\n```\nWARNING: The config value `linkcheck_rate_limit_timeout' has type `int', defaults to `float'.\n```\nI guess, instead of issuing a warning, an `int` should be silently converted to `float`. Or the documentation must state that a `float` is required.\n(By the way, there also must be a comma: “...seconds<b>,</b> and custom...”, or better would be to split this into separate sentences.)\n\n### How to Reproduce\n\nAdd\n```python\nlinkcheck_rate_limit_timeout = 60\n```\nto `conf.py`.\n\n\n### Environment Information\n\n```text\nPlatform: linux; (Linux-6.1.0-9-amd64-x86_64-with-glibc2.38)\nPython version: 3.13.0b2 (main, Jun 11 2024, 14:14:35) [GCC 13.2.0])\nPython implementation: CPython\nSphinx version: 7.3.7\nDocutils version: 0.20.1\nJinja2 version: 3.1.4\nPygments version: 2.18.0\n```\n\n\n### Sphinx extensions\n\n_No response_\n\n### Additional context\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12470",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12470",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "2ccae70089a883f8eb057f4a736281b6f361a99d",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12470",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

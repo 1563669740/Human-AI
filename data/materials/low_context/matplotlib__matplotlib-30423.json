@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-30423",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "949ad9a81b50a9a2bde027bf8d62b2260307f73b",
+  "created_at": "2025-08-14T05:39:53",
+  "stage": "formative",
+  "condition": "high_context",
+  "issue_report": "[Bug]: error using `add_collection3d` of `Line3DCollection` with `autolims=True` and lines containing different numbers of points\n### Bug summary\n\nThe docs state [here](https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.art3d.Line3DCollection.html) that `Line3DCollection` should work with lines containing different numbers of points. However, calling `ax.add_collection3d` using a `Line3DCollection` of lines of different lengths with default keywords errors.\n\n### Code for reproduction\n\n```Python\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.mplot3d import art3d\n\nfig = plt.figure()\nax = fig.add_subplot(111, projection=\"3d\")\nedges = [\n [[0.25, -0.25, 0.0], [0.0, -0.25, 0.0], [0.25, -0.25, 0.25], [0.25, -0.25, 0.0]],\n [[0.25, 0.0, 0.0], [0.25, 0.25, 0.25], [0.25, -0.25, 0.25], [0.25, -0.25, 0.0], [0.25, 0.0, 0.0]],\n [[0.25, 0.0, 0.0], [0.0, 0.0, 0.0], [0.25, 0.25, 0.25], [0.25, 0.0, 0.0]],\n [[0.25, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, -0.25, 0.0], [0.25, -0.25, 0.0], [0.25, 0.0, 0.0]],\n [[0.0, 0.0, 0.0], [0.25, 0.25, 0.25], [0.25, -0.25, 0.25], [0.0, -0.25, 0.0], [0.0, 0.0, 0.0]],\n]\nl=art3d.Line3DCollection(edges, colors=\"black\", linewidths=1)\n\nax.add_collection3d(l, autolim=True)\n```\n\n### Actual outcome\n\n```\nTraceback (most recent call last):\n File \"/local/home/lxvm/projects/autobz/mpl_mwe.py\", line 16, in <module>\n ax.add_collection3d(l, autolim=True)\n File \"/home/lxvm/.venv/mpl/lib/python3.11/site-packages/mpl_toolkits/mplot3d/axes3d.py\", line 2875, in add_collection3d\n self.auto_scale_xyz(*np.array(col._segments3d).transpose(),\n ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (5,) + inhomogeneous part.\n```\n\n### Expected outcome\n\nNo error expected\n\n### Additional information\n\nI found that `autolims=False` avoids the error and that the bug is introduced in https://github.com/matplotlib/matplotlib/commit/7ee56ce31f3c2719ee774132ed36f5b1ca549afa.\nThe issue is that in this line https://github.com/matplotlib/matplotlib/blob/0a27401ecdede3081f05903e7b9b4c8531248c39/lib/mpl_toolkits/mplot3d/axes3d.py#L2892 the casting of the input lines as a Numpy array doesn't work for lines with different lengths (ragged arrays), which should be supported according to the docs.\nThis broke the plotting code in the first example of the readme of the following package: https://github.com/jerjorg/SymmetryReduceBZ.jl\n\n### Operating system\n\nDebian\n\n### Matplotlib Version\n\n3.10.5\n\n### Matplotlib Backend\n\nagg\n\n### Python version\n\n3.11.2\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\npip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30423",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-30423",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "949ad9a81b50a9a2bde027bf8d62b2260307f73b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-30423",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

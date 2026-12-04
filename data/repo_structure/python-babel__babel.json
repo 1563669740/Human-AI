@@ -1,0 +1,378 @@
+{
+  "repo": "python-babel/babel",
+  "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+  "snapshot_source": "https://codeload.github.com/python-babel/babel/tar.gz/f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+  "files_total": 163,
+  "dirs_total": 35,
+  "bytes_total": 1066981,
+  "python_files": 72,
+  "python_bytes": 818192,
+  "language_mix": [
+    {
+      "ext": ".py",
+      "files": 72
+    },
+    {
+      "ext": ".rst",
+      "files": 29
+    },
+    {
+      "ext": ".toml",
+      "files": 13
+    },
+    {
+      "ext": "<none>",
+      "files": 10
+    },
+    {
+      "ext": ".html",
+      "files": 6
+    },
+    {
+      "ext": ".po",
+      "files": 6
+    },
+    {
+      "ext": ".cfg",
+      "files": 4
+    },
+    {
+      "ext": ".txt",
+      "files": 3
+    },
+    {
+      "ext": ".md",
+      "files": 2
+    },
+    {
+      "ext": ".yml",
+      "files": 2
+    },
+    {
+      "ext": ".png",
+      "files": 2
+    },
+    {
+      "ext": ".pot",
+      "files": 2
+    }
+  ],
+  "top_level": [
+    {
+      "name": "tests",
+      "files": 64,
+      "dirs": 17
+    },
+    {
+      "name": "docs",
+      "files": 44,
+      "dirs": 7
+    },
+    {
+      "name": "babel",
+      "files": 30,
+      "dirs": 3
+    },
+    {
+      "name": ".",
+      "files": 16,
+      "dirs": 7
+    },
+    {
+      "name": "scripts",
+      "files": 5,
+      "dirs": 0
+    },
+    {
+      "name": ".github",
+      "files": 2,
+      "dirs": 1
+    },
+    {
+      "name": "cldr",
+      "files": 1,
+      "dirs": 0
+    },
+    {
+      "name": "contrib",
+      "files": 1,
+      "dirs": 0
+    }
+  ],
+  "packages": [
+    {
+      "path": "tests",
+      "py_files": 15,
+      "bytes": 134911
+    },
+    {
+      "path": "tests/messages",
+      "py_files": 14,
+      "bytes": 163142
+    },
+    {
+      "path": "babel",
+      "py_files": 11,
+      "bytes": 268901
+    },
+    {
+      "path": "babel/messages",
+      "py_files": 11,
+      "bytes": 175252
+    },
+    {
+      "path": "babel/localtime",
+      "py_files": 5,
+      "bytes": 10620
+    },
+    {
+      "path": "scripts",
+      "py_files": 5,
+      "bytes": 50557
+    },
+    {
+      "path": "tests/messages/data/project",
+      "py_files": 3,
+      "bytes": 433
+    },
+    {
+      "path": ".",
+      "py_files": 2,
+      "bytes": 4278
+    },
+    {
+      "path": "tests/interop",
+      "py_files": 2,
+      "bytes": 572
+    }
+  ],
+  "test_roots": [
+    "tests"
+  ],
+  "test_files": 37,
+  "test_file_samples": [
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "tests/interop/__init__.py",
+    "tests/interop/test_jinja2_interop.py",
+    "tests/messages/__init__.py",
+    "tests/messages/consts.py",
+    "tests/messages/data/project/__init__.py",
+    "tests/messages/data/project/_hidden_by_default/hidden_file.py",
+    "tests/messages/data/project/file1.py",
+    "tests/messages/data/project/file2.py",
+    "tests/messages/data/project/ignored/this_wont_normally_be_here.py",
+    "tests/messages/data/setup.py",
+    "tests/messages/test_catalog.py",
+    "tests/messages/test_checkers.py",
+    "tests/messages/test_extract.py",
+    "tests/messages/test_frontend.py",
+    "tests/messages/test_js_extract.py",
+    "tests/messages/test_jslexer.py",
+    "tests/messages/test_mofile.py",
+    "tests/messages/test_normalized_string.py",
+    "tests/messages/test_plurals.py",
+    "tests/messages/test_pofile.py",
+    "tests/messages/test_setuptools_frontend.py",
+    "tests/messages/test_toml_config.py",
+    "tests/test_core.py",
+    "tests/test_date_intervals.py",
+    "tests/test_dates.py",
+    "tests/test_day_periods.py",
+    "tests/test_languages.py",
+    "tests/test_lists.py",
+    "tests/test_localedata.py",
+    "tests/test_localtime.py",
+    "tests/test_numbers.py",
+    "tests/test_plural.py",
+    "tests/test_smoke.py",
+    "tests/test_support.py",
+    "tests/test_util.py"
+  ],
+  "test_cmd_style": "pytest",
+  "test_cmd_template": "python -m pytest -rA <TEST_ID>",
+  "test_cmd_evidence": [
+    "pytest configuration section",
+    ".github/workflows/ci.yml"
+  ],
+  "config_files": {
+    "Makefile": "test: import-cldr\n\tpython ${PYTHON_TEST_FLAGS} -m pytest ${PYTEST_FLAGS}\n\nclean: clean-cldr clean-pyc\n\nimport-cldr:\n\tpython scripts/download_import_cldr.py\n\nclean-cldr:\n\trm -f babel/locale-data/*.dat\n\trm -f babel/global.dat\n\nclean-pyc:\n\tfind . -name '*.pyc' -exec rm {} \\;\n\tfind . -name '__pycache__' -type d | xargs rm -rf\n\ndevelop:\n\tpip install --editable .\n\ntox-test:\n\ttox\n\n.PHONY: test develop tox-test clean-pyc clean-cldr import-cldr clean standalone-test\n",
+    "conftest.py": "from pathlib import Path\n\nfrom _pytest.doctest import DoctestModule\n\ncollect_ignore = [\n    'babel/messages/setuptools_frontend.py',\n    'setup.py',\n    'tests/messages/data',\n]\nbabel_path = Path(__file__).parent / 'babel'\n\n\n# Via the stdlib implementation of Path.is_relative_to in Python 3.9\ndef _is_relative(p1: Path, p2: Path) -> bool:\n    try:\n        p1.relative_to(p2)\n        return True\n    except ValueError:\n        return False\n\n\ndef pytest_collect_file(file_path: Path, parent):\n    if _is_relative(file_path, babel_path) and file_path.suffix == '.py':\n        return DoctestModule.from_parent(parent, path=file_path)\n",
+    "docs/Makefile": "# Makefile for Sphinx documentation\n#\n\n# You can set these variables from the command line.\nSPHINXOPTS    =\nSPHINXBUILD   = sphinx-build\nPAPER         =\nBUILDDIR      = _build\n\n# Internal variables.\nPAPEROPT_a4     = -D latex_paper_size=a4\nPAPEROPT_letter = -D latex_paper_size=letter\nALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .\n# the i18n builder cannot share the environment and doctrees with the others\nI18NSPHINXOPTS  = $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .\n\n.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest gettext\n\nhelp:\n\t@echo \"Please use \\`make <target>' where <target> is one of\"\n\t@echo \"  html       to make standalone HTML files\"\n\t@echo \"  dirhtml    to make HTML files named index.html in directories\"\n\t@echo \"  singlehtml to make a single large HTML file\"\n\t@echo \"  pickle     to make pickle files\"\n\t@echo \"  json       to make JSON files\"\n\t@echo \"  htmlhelp   to make HTML files and a HTML help project\"\n\t@echo \"  qthelp     to make HTML files and a qthelp project\"\n\t@echo \"  devhelp    to make HTML files and a Devhelp project\"\n\t@echo \"  epub       to make an epub\"\n\t@echo \"  latex      to make LaTeX files, you can set PAPER=a4 or PAPER=letter\"\n\t@echo \"  latexpdf   to make LaTeX files and run them through pdflatex\"\n\t@echo \"  text       to make text files\"\n\t@echo \"  man        to make manual pages\"\n\t@echo \"  texinfo    to make Texinfo files\"\n\t@echo \"  info       to make Texinfo files and run them through makeinfo\"\n\t@echo \"  gettext    to make PO message catalogs\"\n\t@echo \"  changes    to make an overview of all changed/added/deprecated items\"\n\t@echo \"  linkcheck  to check all external links for integrity\"\n\t@echo \"  doctest    to run all doctests embedded in the documentation (if enabled)\"\n\nclean:\n\t-rm -rf $(BUILDDIR)/*\n\nhtml:\n\t$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html\n\t@echo\n\t@echo \"Build finished. The HTML pages are in $(BUILDDIR)/html.\"\n\ndirhtml:\n\t$(SPHINXBUILD) -b dirhtml $(ALLSPHINXOPTS) $(BUILDDIR)/dirhtml\n\t@echo\n\t@echo \"Build finished. The HTML pages are in $(BUILDDIR)/dirhtml.\"\n\nsinglehtml:\n\t$(SPHINXBUILD) -b singlehtml $(ALLSPHINXOPTS) $(BUILDDIR)/singlehtml\n\t@echo\n\t@echo \"Build finished. The HTML page is in $(BUILDDIR)/singlehtml.\"\n\npickle:\n\t$(SPHINXBUILD) -b pickle $(ALLSPHINXOPTS) $(BUILDDIR)/pickle\n\t@echo\n\t@echo \"Build finished; now you can process the pickle files.\"\n\njson:\n\t$(SPHINXBUILD) -b json $(ALLSPHINXOPTS) $(BUILDDIR)/json\n\t@echo\n\t@echo \"Build finished; now you can process the JSON files.\"\n\nhtmlhelp:\n\t$(SPHINXBUILD) -b htmlhelp $(ALLSPHINXOPTS) $(BUILDDIR)/htmlhelp\n\t@echo\n\t@echo \"Build finished; now you can run HTML Help Workshop with the\" \\\n\t      \".hhp project file in $(BUILDDIR)/htmlhelp.\"\n\nqthelp:\n\t$(SPHINXBUILD) -b qthelp $(ALLSPHINXOPTS) $(BUILDDIR)/qthelp\n\t@echo\n\t@echo \"Build finished; now you can run \"qcollectiongenerator\" with the\" \\\n\t      \".qhcp project file in $(BUILDDIR)/qthelp, like this:\"\n\t@echo \"# qcollectiongenerator $(BUILDDIR)/qthelp/Babel.qhcp\"\n\t@echo \"To view the help file:\"\n\t@echo \"# assistant -collectionFile $(BUILDDIR)/qthelp/Babel.qhc\"\n\ndevhelp:\n\t$(SPHINXBUILD) -b devhelp $(ALLSPHINXOPTS) $(BUILDDIR)/devhelp\n\t@echo\n\t@echo \"Build finished.\"\n\t@echo \"To view the help file:\"\n\t@echo \"# mkdir -p $$HOME/.local/share/devhelp/Babel\"\n\t@echo \"# ln -s $(BUILDDIR)/devhelp $$HOME/.local/share/devhelp/Babel\"\n\t@echo \"# devhelp\"\n\nepub:\n\t$(SPHINXBUILD) -b epub $(ALLSPHINXOPTS) $(BUI",
+    "docs/requirements.txt": "Sphinx~=5.3.0\n",
+    "pyproject.toml": "[tool.ruff]\ntarget-version = \"py38\"\nextend-exclude = [\n    \"tests/messages/data\",\n]\n\n[tool.ruff.lint]\nselect = [\n    \"B\",\n    \"C\",\n    \"COM\",\n    \"E\",\n    \"F\",\n    \"I\",\n    \"SIM300\",\n    \"UP\",\n]\nignore = [\n    \"C901\",  # Complexity\n    \"E501\",  # Line length\n    \"E731\",  # Do not assign a lambda expression (we use them on purpose)\n    \"E741\",  # Ambiguous variable name\n    \"UP012\",  # \"utf-8\" is on purpose\n    \"UP031\",  # A bunch of places where % formatting is better\n]\n\n[tool.ruff.lint.per-file-ignores]\n\"scripts/import_cldr.py\" = [\"E402\"]\n",
+    "setup.cfg": "[tool:pytest]\nnorecursedirs = venv* .* _* scripts {args}\ndoctest_optionflags = ELLIPSIS NORMALIZE_WHITESPACE ALLOW_UNICODE IGNORE_EXCEPTION_DETAIL\nmarkers =\n    all_locales: parameterize test with all locales\nfilterwarnings =\n    # The doctest for format_number would raise this, but we don't really want to see it.\n    ignore:babel.numbers.format_decimal:DeprecationWarning\n\n[metadata]\nlicense_files = LICENSE\n",
+    "setup.py": "import subprocess\nimport sys\n\nfrom setuptools import Command, setup\n\ntry:\n    from babel import __version__\nexcept SyntaxError as exc:\n    sys.stderr.write(f\"Unable to import Babel ({exc}). Are you running a supported version of Python?\\n\")\n    sys.exit(1)\n\n\nclass import_cldr(Command):\n    description = 'imports and converts the CLDR data'\n    user_options = []\n\n    def initialize_options(self):\n        pass\n\n    def finalize_options(self):\n        pass\n\n    def run(self):\n        subprocess.check_call([sys.executable, 'scripts/download_import_cldr.py'])\n\n\nsetup(\n    name='babel',\n    version=__version__,\n    description='Internationalization utilities',\n    long_description='A collection of tools for internationalizing Python applications.',\n    author='Armin Ronacher',\n    author_email='armin.ronacher@active-4.com',\n    maintainer='Aarni Koskela',\n    maintainer_email='akx@iki.fi',\n    license='BSD-3-Clause',\n    url='https://babel.pocoo.org/',\n    project_urls={\n        'Source': 'https://github.com/python-babel/babel',\n    },\n    classifiers=[\n        'Development Status :: 5 - Production/Stable',\n        'Environment :: Web Environment',\n        'Intended Audience :: Developers',\n        'License :: OSI Approved :: BSD License',\n        'Operating System :: OS Independent',\n        'Programming Language :: Python',\n        'Programming Language :: Python :: 3',\n        'Programming Language :: Python :: 3 :: Only',\n        'Programming Language :: Python :: 3.8',\n        'Programming Language :: Python :: 3.9',\n        'Programming Language :: Python :: 3.10',\n        'Programming Language :: Python :: 3.11',\n        'Programming Language :: Python :: 3.12',\n        'Programming Language :: Python :: Implementation :: CPython',\n        'Programming Language :: Python :: Implementation :: PyPy',\n        'Topic :: Software Development :: Libraries :: Python Modules',\n    ],\n    python_requires='>=3.8',\n    packages=['babel', 'babel.messages', 'babel.localtime'],\n    package_data={\"babel\": [\"py.typed\"]},\n    include_package_data=True,\n    install_requires=[\n        # This version identifier is currently necessary as\n        # pytz otherwise does not install on pip 1.4 or\n        # higher.\n        # Python 3.9 and later include zoneinfo which replaces pytz\n        'pytz>=2015.7; python_version<\"3.9\"',\n    ],\n    extras_require={\n        'dev': [\n            'pytest>=6.0',\n            'pytest-cov',\n            'freezegun~=1.0',\n        ],\n    },\n    cmdclass={'import_cldr': import_cldr},\n    zip_safe=False,\n    # Note when adding extractors: builtin extractors we also want to\n    # work if packages are not installed to simplify testing.  If you\n    # add an extractor here also manually add it to the \"extract\"\n    # function in babel.messages.extract.\n    entry_points=\"\"\"\n    [console_scripts]\n    pybabel = babel.messages.frontend:main\n\n    [distutils.commands]\n    compile_catalog = babel.messages.setuptools_frontend:compile_catalog\n    extract_messages = babel.messages.setuptools_frontend:extract_messages\n    init_catalog = babel.messages.setuptools_frontend:init_catalog\n    update_catalog = babel.messages.setuptools_frontend:update_catalog\n\n    [distutils.setup_keywords]\n    message_extractors = babel.messages.setuptools_frontend:check_message_extractors\n\n    [babel.checkers]\n    num_plurals = babel.messages.checkers:num_plurals\n    python_format = babel.messages.checkers:python_format\n\n    [babel.extractors]\n    ignore = babel.message",
+    "tests/conftest.py": "import os\n\nimport pytest\n\ntry:\n    import zoneinfo\nexcept ModuleNotFoundError:\n    try:\n        from backports import zoneinfo\n    except ImportError:\n        zoneinfo = None\n\ntry:\n    import pytz\nexcept ModuleNotFoundError:\n    pytz = None\n\n\n@pytest.fixture\ndef os_environ(monkeypatch):\n    mock_environ = dict(os.environ)\n    monkeypatch.setattr(os, 'environ', mock_environ)\n    return mock_environ\n\n\ndef pytest_generate_tests(metafunc):\n    if hasattr(metafunc.function, \"pytestmark\"):\n        for mark in metafunc.function.pytestmark:\n            if mark.name == \"all_locales\":\n                from babel.localedata import locale_identifiers\n                metafunc.parametrize(\"locale\", list(locale_identifiers()))\n                break\n\n\n@pytest.fixture(params=[\"pytz.timezone\", \"zoneinfo.ZoneInfo\"], scope=\"package\")\ndef timezone_getter(request):\n    if request.param == \"pytz.timezone\":\n        if pytz:\n            return pytz.timezone\n        else:\n            pytest.skip(\"pytz not available\")\n    elif request.param == \"zoneinfo.ZoneInfo\":\n        if zoneinfo:\n            return zoneinfo.ZoneInfo\n        else:\n            pytest.skip(\"zoneinfo not available\")\n    else:\n        raise NotImplementedError\n",
+    "tox.ini": "[tox]\nisolated_build = true\nenvlist =\n    py{38,39,310,311,312}\n    pypy3\n    py{38}-pytz\n    py{311,312}-setuptools\n    py312-jinja\n\n[testenv]\nextras =\n    dev\ndeps =\n    {env:BABEL_TOX_EXTRA_DEPS:}\n    backports.zoneinfo;python_version<\"3.9\"\n    tzdata;sys_platform == 'win32'\n    pytz: pytz\n    setuptools: setuptools\n    jinja: jinja2>=3.0\nallowlist_externals = make\ncommands = make clean-cldr test\nsetenv =\n    PYTEST_FLAGS=--cov=babel --cov-report=xml:{env:COVERAGE_XML_PATH:.coverage_cache}/coverage.{envname}.xml\n    BABEL_TOX_INI_DIR={toxinidir}\npassenv =\n    BABEL_*\n    PYTEST_*\n    PYTHON_*\n    # To let pytest-github-actions-annotate-failures know it's running in GitHub Actions:\n    GITHUB_ACTIONS\n\n[gh-actions]\npython =\n    pypy3: pypy3\n    3.8: py38\n    3.9: py39\n    3.10: py310\n    3.11: py311\n    3.12: py312\n"
+  },
+  "ci_workflows": {
+    ".github/workflows/ci.yml": "name: CI\n\non:\n  push:\n    branches:\n      - master\n      - '*-maint'\n    tags:\n      - 'v*'\n  pull_request:\n    branches:\n      - master\n      - '*-maint'\n\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pre-commit/action@v3.0.1\n        env:\n          RUFF_OUTPUT_FORMAT: github\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os:\n          - \"ubuntu-22.04\"\n          - \"windows-2022\"\n          - \"macos-12\"\n        python-version:\n          - \"3.8\"\n          - \"3.9\"\n          - \"3.10\"\n          - \"3.11\"\n          - \"3.12\"\n          - \"pypy3.10\"\n          - \"3.13-dev\"\n    env:\n      BABEL_CLDR_NO_DOWNLOAD_PROGRESS: \"1\"\n      BABEL_CLDR_QUIET: \"1\"\n    steps:\n    - uses: actions/checkout@v4\n    - uses: actions/cache@v4\n      with:\n        path: cldr\n        key: cldr-${{ hashFiles('scripts/*cldr*') }}\n    - name: Set up Python ${{ matrix.python-version }}\n      uses: actions/setup-python@v5\n      with:\n        python-version: ${{ matrix.python-version }}\n        allow-prereleases: true\n        cache: \"pip\"\n        cache-dependency-path: \"**/setup.py\"\n    - name: Install dependencies\n      run: |\n        python -m pip install --upgrade pip setuptools wheel\n        python -m pip install 'tox~=4.0' 'tox-gh-actions~=3.0'\n    - name: Run test via Tox\n      run: tox --skip-missing-interpreters\n      env:\n        COVERAGE_XML_PATH: ${{ runner.temp }}\n        BABEL_TOX_EXTRA_DEPS: pytest-github-actions-annotate-failures\n    - uses: codecov/codecov-action@v4\n      with:\n        directory: ${{ runner.temp }}\n        flags: ${{ matrix.os }}-${{ matrix.python-version }}\n        token: ${{ secrets.CODECOV_TOKEN }}\n        verbose: true\n  build:\n    runs-on: ubuntu-22.04\n    needs: lint\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n          cache: \"pip\"\n          cache-dependency-path: \"**/setup.py\"\n      - run: pip install build -e .\n      - run: make import-cldr\n      - run: python -m build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: dist\n          path: dist\n  publish:\n    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')\n    needs:\n      - build\n    runs-on: ubuntu-latest\n    environment:\n      name: release\n      url: https://pypi.org/p/babel/\n    permissions:\n      id-token: write\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name:"
+  },
+  "file_tree": [
+    ".coveragerc",
+    ".github/ISSUE_TEMPLATE.md",
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    ".pre-commit-config.yaml",
+    ".readthedocs.yml",
+    "AUTHORS",
+    "CHANGES.rst",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "MANIFEST.in",
+    "Makefile",
+    "README.rst",
+    "babel/__init__.py",
+    "babel/core.py",
+    "babel/dates.py",
+    "babel/languages.py",
+    "babel/lists.py",
+    "babel/locale-data/.gitignore",
+    "babel/locale-data/LICENSE.unicode",
+    "babel/localedata.py",
+    "babel/localtime/__init__.py",
+    "babel/localtime/_fallback.py",
+    "babel/localtime/_helpers.py",
+    "babel/localtime/_unix.py",
+    "babel/localtime/_win32.py",
+    "babel/messages/__init__.py",
+    "babel/messages/_compat.py",
+    "babel/messages/catalog.py",
+    "babel/messages/checkers.py",
+    "babel/messages/extract.py",
+    "babel/messages/frontend.py",
+    "babel/messages/jslexer.py",
+    "babel/messages/mofile.py",
+    "babel/messages/plurals.py",
+    "babel/messages/pofile.py",
+    "babel/messages/setuptools_frontend.py",
+    "babel/numbers.py",
+    "babel/plural.py",
+    "babel/py.typed",
+    "babel/support.py",
+    "babel/units.py",
+    "babel/util.py",
+    "cldr/.gitignore",
+    "conftest.py",
+    "contrib/babel.js",
+    "docs/Makefile",
+    "docs/_static/logo.pdf",
+    "docs/_static/logo.png",
+    "docs/_static/logo_small.png",
+    "docs/_templates/sidebar-about.html",
+    "docs/_templates/sidebar-links.html",
+    "docs/_templates/sidebar-logo.html",
+    "docs/_themes/LICENSE",
+    "docs/_themes/README",
+    "docs/_themes/babel/layout.html",
+    "docs/_themes/babel/relations.html",
+    "docs/_themes/babel/static/babel.css_t",
+    "docs/_themes/babel/static/small_babel.css",
+    "docs/_themes/babel/theme.conf",
+    "docs/api/core.rst",
+    "docs/api/dates.rst",
+    "docs/api/index.rst",
+    "docs/api/languages.rst",
+    "docs/api/lists.rst",
+    "docs/api/messages/catalog.rst",
+    "docs/api/messages/extract.rst",
+    "docs/api/messages/index.rst",
+    "docs/api/messages/mofile.rst",
+    "docs/api/messages/pofile.rst",
+    "docs/api/numbers.rst",
+    "docs/api/plural.rst",
+    "docs/api/support.rst",
+    "docs/api/units.rst",
+    "docs/changelog.rst",
+    "docs/cmdline.rst",
+    "docs/conf.py",
+    "docs/dates.rst",
+    "docs/dev.rst",
+    "docs/index.rst",
+    "docs/installation.rst",
+    "docs/intro.rst",
+    "docs/license.rst",
+    "docs/locale.rst",
+    "docs/make.bat",
+    "docs/messages.rst",
+    "docs/numbers.rst",
+    "docs/requirements.txt",
+    "docs/setup.rst",
+    "docs/support.rst",
+    "pyproject.toml",
+    "scripts/download_import_cldr.py",
+    "scripts/dump_data.py",
+    "scripts/dump_global.py",
+    "scripts/generate_authors.py",
+    "scripts/import_cldr.py",
+    "setup.cfg",
+    "setup.py",
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "tests/interop/__init__.py",
+    "tests/interop/jinja2_data/hello.html",
+    "tests/interop/jinja2_data/mapping.cfg",
+    "tests/interop/test_jinja2_interop.py",
+    "tests/messages/__init__.py",
+    "tests/messages/consts.py",
+    "tests/messages/data/mapping.cfg",
+    "tests/messages/data/project/__init__.py",
+    "tests/messages/data/project/_hidden_by_default/hidden_file.py",
+    "tests/messages/data/project/file1.py",
+    "tests/messages/data/project/file2.py",
+    "tests/messages/data/project/i18n/de/LC_MESSAGES/messages.mo",
+    "tests/messages/data/project/i18n/de/LC_MESSAGES/messages.po",
+    "tests/messages/data/project/i18n/de_DE/LC_MESSAGES/bar.po",
+    "tests/messages/data/project/i18n/de_DE/LC_MESSAGES/foo.po",
+    "tests/messages/data/project/i18n/de_DE/LC_MESSAGES/messages.po",
+    "tests/messages/data/project/i18n/fi_BUGGY/LC_MESSAGES/messages.po",
+    "tests/messages/data/project/i18n/messages.pot",
+    "tests/messages/data/project/i18n/messages_non_fuzzy.pot",
+    "tests/messages/data/project/i18n/ru_RU/LC_MESSAGES/messages.po",
+    "tests/messages/data/project/ignored/a_test_file.txt",
+    "tests/messages/data/project/ignored/an_example.txt",
+    "tests/messages/data/project/ignored/this_wont_normally_be_here.py",
+    "tests/messages/data/setup.cfg",
+    "tests/messages/data/setup.py",
+    "tests/messages/test_catalog.py",
+    "tests/messages/test_checkers.py",
+    "tests/messages/test_extract.py",
+    "tests/messages/test_frontend.py",
+    "tests/messages/test_js_extract.py",
+    "tests/messages/test_jslexer.py",
+    "tests/messages/test_mofile.py",
+    "tests/messages/test_normalized_string.py",
+    "tests/messages/test_plurals.py",
+    "tests/messages/test_pofile.py",
+    "tests/messages/test_setuptools_frontend.py",
+    "tests/messages/test_toml_config.py",
+    "tests/messages/toml-test-cases/bad.extractor.toml",
+    "tests/messages/toml-test-cases/bad.extractors-not-a-dict.toml",
+    "tests/messages/toml-test-cases/bad.just-a-mapping.toml",
+    "tests/messages/toml-test-cases/bad.mapping-not-a-dict.toml",
+    "tests/messages/toml-test-cases/bad.mappings-not-a-list.toml",
+    "tests/messages/toml-test-cases/bad.missing-extraction-method.toml",
+    "tests/messages/toml-test-cases/bad.multiple-mappings-not-a-list.toml",
+    "tests/messages/toml-test-cases/bad.non-string-extraction-method.toml",
+    "tests/messages/toml-test-cases/bad.pattern-type-2.toml",
+    "tests/messages/toml-test-cases/bad.pattern-type.toml",
+    "tests/messages/toml-test-cases/bad.pyproject-without-tool-babel.toml",
+    "tests/messages/toml-test-cases/bad.standalone-with-babel-prefix.toml",
+    "tests/test_core.py",
+    "tests/test_date_intervals.py",
+    "tests/test_dates.py",
+    "tests/test_day_periods.py",
+    "tests/test_languages.py",
+    "tests/test_lists.py",
+    "tests/test_localedata.py",
+    "tests/test_localtime.py",
+    "tests/test_numbers.py",
+    "tests/test_plural.py",
+    "tests/test_smoke.py",
+    "tests/test_support.py",
+    "tests/test_util.py",
+    "tox.ini"
+  ],
+  "snapshot_method": "codeload_tarball"
+}

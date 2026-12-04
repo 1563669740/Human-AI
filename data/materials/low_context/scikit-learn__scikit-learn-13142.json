@@ -1,0 +1,40 @@
+{
+  "task_id": "scikit-learn__scikit-learn-13142",
+  "dataset": "SWE-bench Verified",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "1c8668b0a021832386470ddf740d834e02c66f69",
+  "created_at": "2019-02-12T14:32:37+00:00",
+  "stage": "heldout_verified",
+  "condition": "low_context",
+  "issue_report": "GaussianMixture predict and fit_predict disagree when n_init>1\n#### Description\nWhen `n_init` is specified in GaussianMixture, the results of fit_predict(X) and predict(X) are often different. The `test_gaussian_mixture_fit_predict` unit test doesn't catch this because it does not set `n_init`.\n\n#### Steps/Code to Reproduce\n```\npython\nfrom sklearn.mixture import GaussianMixture\nfrom sklearn.utils.testing import assert_array_equal\nimport numpy\nX = numpy.random.randn(1000,5)\nprint 'no n_init'\ngm = GaussianMixture(n_components=5)\nc1 = gm.fit_predict(X)\nc2 = gm.predict(X)\nassert_array_equal(c1,c2)\nprint 'n_init=5'\ngm = GaussianMixture(n_components=5, n_init=5)\nc1 = gm.fit_predict(X)\nc2 = gm.predict(X)\nassert_array_equal(c1,c2)\n```\n\n#### Expected Results\n```\nno n_init\nn_init=5\n```\nNo exceptions.\n\n#### Actual Results\n```\nno n_init\nn_init=5\nTraceback (most recent call last):\n File \"test_gm.py\", line 17, in <module>\n assert_array_equal(c1,c2)\n File \"/home/scott/.local/lib/python2.7/site-packages/numpy/testing/_private/utils.py\", line 872, in assert_array_equal\n verbose=verbose, header='Arrays are not equal')\n File \"/home/scott/.local/lib/python2.7/site-packages/numpy/testing/_private/utils.py\", line 796, in assert_array_compare\n raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\n(mismatch 88.6%)\n x: array([4, 0, 1, 1, 1, 3, 3, 4, 4, 2, 0, 0, 1, 2, 0, 2, 0, 1, 3, 1, 1, 3,\n 2, 1, 0, 2, 1, 0, 2, 0, 3, 1, 2, 3, 3, 1, 0, 2, 2, 0, 3, 0, 2, 0,\n 4, 2, 3, 0, 4, 2, 4, 1, 0, 2, 2, 1, 3, 2, 1, 4, 0, 2, 2, 1, 1, 2,...\n y: array([4, 1, 0, 2, 2, 1, 1, 4, 4, 0, 4, 1, 0, 3, 1, 0, 2, 2, 1, 2, 0, 0,\n 1, 0, 4, 1, 0, 4, 0, 1, 1, 2, 3, 1, 4, 0, 1, 4, 4, 4, 0, 1, 0, 2,\n 4, 1, 1, 2, 4, 3, 4, 0, 2, 3, 2, 3, 0, 0, 2, 3, 3, 3, 3, 0, 3, 2,...\n```\n\n#### Versions\n```\nSystem:\n python: 2.7.15rc1 (default, Nov 12 2018, 14:31:15) [GCC 7.3.0]\n machine: Linux-4.15.0-43-generic-x86_64-with-Ubuntu-18.04-bionic\nexecutable: /usr/bin/python\n\nBLAS:\n macros: HAVE_CBLAS=None, NO_ATLAS_INFO=-1\ncblas_libs: cblas\n lib_dirs: /usr/lib/x86_64-linux-gnu\n\nPython deps:\n Cython: 0.28.5\n scipy: 1.2.0\nsetuptools: 39.0.1\n pip: 19.0.1\n numpy: 1.16.0\n pandas: 0.23.1\n sklearn: 0.20.2\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": null,
+    "rebuild_cmds": [],
+    "test_commands": []
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench Verified",
+      "version": "scikit-learn__scikit-learn-13142",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "scikit-learn/scikit-learn",
+      "version": "1c8668b0a021832386470ddf740d834e02c66f69",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

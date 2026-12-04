@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "material.schema.json",
+  "title": "Material bundle handed to a participant (low or high context)",
+  "type": "object",
+  "required": [
+    "task_id",
+    "context_level",
+    "dataset",
+    "repo",
+    "base_commit",
+    "issue_report",
+    "instructions",
+    "materials_inventory"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {
+      "$ref": "#/$defs/task_id"
+    },
+    "context_level": {
+      "type": "string",
+      "enum": [
+        "low_context",
+        "high_context"
+      ]
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "base_commit": {
+      "$ref": "#/$defs/commit"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "issue_report": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "docker_image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rebuild_cmds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "test_commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "materials_inventory": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "type",
+          "source",
+          "version",
+          "recipient"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "code",
+              "container",
+              "instructions"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/actor"
+            }
+          }
+        }
+      }
+    },
+    "materials_delivered_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository_structure": {
+      "type": "object",
+      "description": "high context only",
+      "properties": {
+        "snapshot_commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "files_total": {
+          "type": "integer"
+        },
+        "top_level": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "test_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "full_snapshot": {
+          "type": "string"
+        }
+      }
+    },
+    "testing_instructions": {
+      "type": "object",
+      "description": "high context only",
+      "properties": {
+        "suite_command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "single_test_template": {
+          "type": "string"
+        },
+        "visible_test_entry_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pretest_prompt": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

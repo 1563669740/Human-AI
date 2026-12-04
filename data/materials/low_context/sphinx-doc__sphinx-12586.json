@@ -1,0 +1,52 @@
+{
+  "task_id": "sphinx-doc__sphinx-12586",
+  "dataset": "SWE-bench-Live",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "c4a7f5bb76bdcf5e5d72654a622c9991d78ed354",
+  "created_at": "2024-07-15T13:35:30",
+  "stage": "mechanism",
+  "condition": "high_context",
+  "issue_report": "Warning about duplicate definitions in intersphinx mapping\n### Describe the bug\n\nWe recently started getting warnings about duplicate definition in intersphinx, from two upstream projects:\n\n- sklearn, see https://github.com/scikit-learn/scikit-learn/issues/29337\n- ipywidgets, see https://github.com/jupyter-widgets/ipywidgets/issues/3930\n\nSklearn maintainers suspect this to be a sphinx bug, so I am opening this issue here.\n\n### How to Reproduce\n```\n$ pip list | grep Sphinx\nSphinx 7.4.2\n$ python -m sphinx.ext.intersphinx https://scikit-learn.org/stable/objects.inv | grep \" y \"\nWARNING:sphinx.sphinx.util.inventory:inventory <> contains multiple definitions for std:term:y\n y \n```\n\nand\n```\n$ python -m sphinx.ext.intersphinx https://ipywidgets.readthedocs.io/en/stable/objects.inv | grep 'Widget Layout.ipynb#display'\nWARNING:sphinx.sphinx.util.inventory:inventory <> contains multiple definitions for std:label:examples/Widget Layout.ipynb#display\n examples/Widget Layout.ipynb#display display : examples/Widget%20Layout.html#id1\n```\n\n### Environment Information\n\n```text\nSphinx 7.4.2\n```\n\n\n### Sphinx extensions\n\n```python\nintersphinx\n```\n\n\n### Additional context\n\n_No response_",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12586",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "sphinx-doc__sphinx-12586",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "sphinx-doc/sphinx",
+      "version": "c4a7f5bb76bdcf5e5d72654a622c9991d78ed354",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.sphinx-doc_1776_sphinx-12586",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

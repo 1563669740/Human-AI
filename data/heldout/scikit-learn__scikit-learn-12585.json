@@ -1,0 +1,47 @@
+{
+  "task_id": "scikit-learn__scikit-learn-12585",
+  "dataset": "SWE-bench Verified",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "bfc4a566423e036fbdc9fb02765fd893e4860c85",
+  "evaluation_only": true,
+  "warning": "Do not show these fields to repair participants before they submit.",
+  "reference_patch": "diff --git a/sklearn/base.py b/sklearn/base.py\n--- a/sklearn/base.py\n+++ b/sklearn/base.py\n@@ -48,7 +48,7 @@ def clone(estimator, safe=True):\n     # XXX: not handling dictionaries\n     if estimator_type in (list, tuple, set, frozenset):\n         return estimator_type([clone(e, safe=safe) for e in estimator])\n-    elif not hasattr(estimator, 'get_params'):\n+    elif not hasattr(estimator, 'get_params') or isinstance(estimator, type):\n         if not safe:\n             return copy.deepcopy(estimator)\n         else:\n",
+  "test_patch": "diff --git a/sklearn/tests/test_base.py b/sklearn/tests/test_base.py\n--- a/sklearn/tests/test_base.py\n+++ b/sklearn/tests/test_base.py\n@@ -167,6 +167,15 @@ def test_clone_sparse_matrices():\n         assert_array_equal(clf.empty.toarray(), clf_cloned.empty.toarray())\n \n \n+def test_clone_estimator_types():\n+    # Check that clone works for parameters that are types rather than\n+    # instances\n+    clf = MyEstimator(empty=MyEstimator)\n+    clf2 = clone(clf)\n+\n+    assert clf.empty is clf2.empty\n+\n+\n def test_repr():\n     # Smoke test the repr of the base estimator.\n     my_estimator = MyEstimator()\n",
+  "FAIL_TO_PASS": [
+    "sklearn/tests/test_base.py::test_clone_estimator_types"
+  ],
+  "PASS_TO_PASS": [
+    "sklearn/tests/test_base.py::test_clone",
+    "sklearn/tests/test_base.py::test_clone_2",
+    "sklearn/tests/test_base.py::test_clone_buggy",
+    "sklearn/tests/test_base.py::test_clone_empty_array",
+    "sklearn/tests/test_base.py::test_clone_nan",
+    "sklearn/tests/test_base.py::test_clone_sparse_matrices",
+    "sklearn/tests/test_base.py::test_repr",
+    "sklearn/tests/test_base.py::test_str",
+    "sklearn/tests/test_base.py::test_get_params",
+    "sklearn/tests/test_base.py::test_is_classifier",
+    "sklearn/tests/test_base.py::test_set_params",
+    "sklearn/tests/test_base.py::test_set_params_passes_all_parameters",
+    "sklearn/tests/test_base.py::test_set_params_updates_valid_params",
+    "sklearn/tests/test_base.py::test_score_sample_weight",
+    "sklearn/tests/test_base.py::test_clone_pandas_dataframe",
+    "sklearn/tests/test_base.py::test_pickle_version_warning_is_not_raised_with_matching_version",
+    "sklearn/tests/test_base.py::test_pickle_version_warning_is_issued_upon_different_version",
+    "sklearn/tests/test_base.py::test_pickle_version_warning_is_issued_when_no_version_info_in_pickle",
+    "sklearn/tests/test_base.py::test_pickle_version_no_warning_is_issued_with_non_sklearn_estimator",
+    "sklearn/tests/test_base.py::test_pickling_when_getstate_is_overwritten_by_mixin",
+    "sklearn/tests/test_base.py::test_pickling_when_getstate_is_overwritten_by_mixin_outside_of_sklearn",
+    "sklearn/tests/test_base.py::test_pickling_works_when_getstate_is_overwritten_in_the_child_class"
+  ],
+  "issue_numbers": [],
+  "pull_number": null,
+  "commit_url": null,
+  "hints_text": "I'm not certain that we want to support this case: why do you want it to be\na class? Why do you want it to be a parameter? Why is this better as a\nwrapper than a mixin?\n\nThe idea is the following: Suppose we have some\r\n\r\n    Estimator(param1=None, param2=None)\r\n\r\nthat implements `fit` and `predict` and has a fitted attribute `result_` \r\n\r\nNow the wrapper, providing some compatibility methods, is constructed as\r\n\r\n    EstimatorWrapper(estimator=Estimator, param1=None, param2=None)\r\n\r\nThis wrapper, apart from the `estimator` parameter, behaves exactly like the original `Estimator` class, i.e. it has the attributes `param1` and `param2`, calls `Estimator.fit` and `Estimator.predict` and, when fitted, also has the attribute `result_`. \r\n\r\nThe reason I want to store the `estimator` as its class is to make it clear to the user that any parameter changes are to be done on the wrapper and not on the wrapped estimator. The latter should only be constructed \"on demand\" when one of its methods is called.\r\n\r\nI actually do provide a mixin mechanism, but the problem is that each sklearn estimator would then need a dedicated class that subclasses both the original estimator and the mixin (actually, multiple mixins, one for each estimator method). In the long term, I plan to replicate all sklearn estimators in this manner so they can be used as drop-in replacements when imported from my package, but for now it's a lot easier to use a wrapper (also for user-defined estimators).  \r\n\r\nNow I'm not an expert in python OOP, so I don't claim this is the best way to do it, but it has worked for me quite well so far.\r\n\r\nI do understand that you would not want to support a fringe case like this, regarding the potential for user error when classes and instances are both allowed as parameters. In that case, I think that `clone` should at least be more verbose about why it fails when trying to clone classes.\nI'll have to think about this more another time.\r\n\r\nI don't have any good reason to reject cloning classes, TBH...\nI think it's actually a bug in ``clone``: our test for whether something is an estimator is too loose. If we check that it's an instance in the same \"if\", does that solve the problem?\nWe need to support non-estimators with get_params, such as Kernel, so\n`isinstance(obj, BaseEstimator)` is not appropriate, but `not\nisinstance(obj, type)` might be. Alternatively can check if\n`inspect.ismethod(obj.get_params)`\n",
+  "all_hints_text": null,
+  "hidden_test_plan": {
+    "targeted_checks": "write independent tests for every behavior the issue names, not only the checks listed in FAIL_TO_PASS",
+    "regression_checks": "22 benchmark regression tests are recorded; add checks for the interfaces touched by the reference patch",
+    "frozen_before_sessions": true
+  }
+}

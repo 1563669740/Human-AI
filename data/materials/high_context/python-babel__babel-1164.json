@@ -1,0 +1,240 @@
+{
+  "task_id": "python-babel__babel-1164",
+  "dataset": "SWE-bench-Live",
+  "repo": "python-babel/babel",
+  "base_commit": "6bbdc0e8e91a547c9f89c175d365c9abeeb45fb2",
+  "created_at": "2025-01-08T14:36:11",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "`locale` parameter cannot be `None`\n## Overview Description\n\nThe type annotations for the `locale` parameter (e.g. in `babel.numbers.format_currency()`) suggest that the value can be `None`, but this causes a `TypeError` in `Locale.parse()`.\n\n## Steps to Reproduce\n\n```python\nbabel.numbers.format_currency(0, \"USD\", locale=None)\n```\n\n## Actual Results\n\n```python\nTraceback (most recent call last):\n File \"<python-input-1>\", line 1, in <module>\n babel.numbers.format_currency(0, \"USD\", locale=None)\n ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n File \".venv/lib/python3.13/site-packages/babel/numbers.py\", line 777, in format_currency\n locale = Locale.parse(locale)\n File \".venv/lib/python3.13/site-packages/babel/core.py\", line 332, in parse\n raise TypeError(f\"Unexpected value for identifier: {identifier!r}\")\nTypeError: Unexpected value for identifier: None\n```\n\n## Expected Results\n\nI would expect a value of `None` to use the default value, or `None` should be removed from the type annotations entirely.\n\n## Reproducibility\n\n## Additional Information",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1164",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "python-babel__babel-1164",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "python-babel/babel",
+      "version": "6bbdc0e8e91a547c9f89c175d365c9abeeb45fb2",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.python-babel_1776_babel-1164",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+    "files_total": 163,
+    "python_files": 72,
+    "top_level": [
+      {
+        "name": "tests",
+        "files": 64,
+        "dirs": 17
+      },
+      {
+        "name": "docs",
+        "files": 44,
+        "dirs": 7
+      },
+      {
+        "name": "babel",
+        "files": 30,
+        "dirs": 3
+      },
+      {
+        "name": ".",
+        "files": 16,
+        "dirs": 7
+      },
+      {
+        "name": "scripts",
+        "files": 5,
+        "dirs": 0
+      },
+      {
+        "name": ".github",
+        "files": 2,
+        "dirs": 1
+      },
+      {
+        "name": "cldr",
+        "files": 1,
+        "dirs": 0
+      },
+      {
+        "name": "contrib",
+        "files": 1,
+        "dirs": 0
+      }
+    ],
+    "packages": [
+      {
+        "path": "tests",
+        "py_files": 15,
+        "bytes": 134911
+      },
+      {
+        "path": "tests/messages",
+        "py_files": 14,
+        "bytes": 163142
+      },
+      {
+        "path": "babel",
+        "py_files": 11,
+        "bytes": 268901
+      },
+      {
+        "path": "babel/messages",
+        "py_files": 11,
+        "bytes": 175252
+      },
+      {
+        "path": "babel/localtime",
+        "py_files": 5,
+        "bytes": 10620
+      },
+      {
+        "path": "scripts",
+        "py_files": 5,
+        "bytes": 50557
+      },
+      {
+        "path": "tests/messages/data/project",
+        "py_files": 3,
+        "bytes": 433
+      },
+      {
+        "path": ".",
+        "py_files": 2,
+        "bytes": 4278
+      },
+      {
+        "path": "tests/interop",
+        "py_files": 2,
+        "bytes": 572
+      }
+    ],
+    "test_roots": [
+      "tests"
+    ],
+    "test_files": 37,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 72
+      },
+      {
+        "ext": ".rst",
+        "files": 29
+      },
+      {
+        "ext": ".toml",
+        "files": 13
+      },
+      {
+        "ext": "<none>",
+        "files": 10
+      },
+      {
+        "ext": ".html",
+        "files": 6
+      },
+      {
+        "ext": ".po",
+        "files": 6
+      },
+      {
+        "ext": ".cfg",
+        "files": 4
+      },
+      {
+        "ext": ".txt",
+        "files": 3
+      }
+    ],
+    "full_snapshot": "repo_structure/python-babel__babel.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "pytest -rA"
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "tests"
+    ],
+    "visible_test_entry_points": [
+      "tests/interop/test_jinja2_interop.py",
+      "tests/messages/test_catalog.py",
+      "tests/messages/test_checkers.py",
+      "tests/messages/test_extract.py",
+      "tests/messages/test_frontend.py",
+      "tests/messages/test_js_extract.py",
+      "tests/messages/test_jslexer.py",
+      "tests/messages/test_mofile.py",
+      "tests/messages/test_normalized_string.py",
+      "tests/messages/test_plurals.py",
+      "tests/messages/test_pofile.py",
+      "tests/messages/test_setuptools_frontend.py",
+      "tests/messages/test_toml_config.py",
+      "tests/test_core.py",
+      "tests/test_date_intervals.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section",
+      ".github/workflows/ci.yml"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

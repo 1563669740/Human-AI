@@ -1,0 +1,311 @@
+{
+  "task_id": "conan-io__conan-18562",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "50038d1e70cc673989daf209df211e53ca41d7ed",
+  "created_at": "2025-06-28T21:37:26",
+  "stage": "heldout_live",
+  "condition": "high_context",
+  "issue_report": "[bug] AssertionError\n### Describe the bug\n\n```shell\nversion: 2.18.0-dev\nconan_path: C:\\Users\\Todiq\\Documents\\CAST\\venv\\Scripts\\conan\npython\n version: 3.9.13\n sys_version: 3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]\n sys_executable: C:\\Users\\Todi\\Documents\\CAST\\venv\\Scripts\\python.exe\n is_frozen: False\n architecture: AMD64\nsystem\n version: 10.0.26100\n platform: Windows-10-10.0.26100-SP0\n system: Windows\n release: 10\n cpu: Intel64 Family 6 Model 186 Stepping 3, GenuineIntel\n```\n\n### How to reproduce it\n\nHello,\n\nI know I don't provide a lot of context for now.\nI tried moving some code from my recipes to a `python-requires` using the new `CMakeDeps`, but an error just occured, which is not very explicit for the user to debug.\n\nHere is the full log:\n\n### Logs\n\n<details><summary>Click to expand log</summary>\n\n```shell\nconan build -pr:a msvc -c \"tools.cmake.cmakedeps:new=will_break_next\" -vv .\\framework\\\n\n======== Input profiles ========\nProfile host:\n[settings]\narch=x86_64\nbuild_type=Release\ncompiler=msvc\ncompiler.cppstd=17\ncompiler.runtime=dynamic\ncompiler.runtime_type=Release\ncompiler.version=194\nos=Windows\n[conf]\ncore:required_conan_version=>=2.9.3\ntools.cmake.cmake_layout:build_folder_vars=['settings.os', 'settings.compiler', 'settings.compiler.version', 'settings.arch']\ntools.cmake.cmakedeps:new=will_break_next\ntools.cmake.cmaketoolchain:generator=Ninja Multi-Config\ntools.env.virtualenv:powershell=powershell\n\nProfile build:\n[settings]\narch=x86_64\nbuild_type=Release\ncompiler=msvc\ncompiler.cppstd=17\ncompiler.runtime=dynamic\ncompiler.runtime_type=Release\ncompiler.version=194\nos=Windows\n[conf]\ncore:required_conan_version=>=2.9.3\ntools.cmake.cmake_layout:build_folder_vars=['settings.os', 'settings.compiler', 'settings.compiler.version', 'settings.arch']\ntools.cmake.cmaketoolchain:generator=Ninja Multi-Config\ntools.env.virtualenv:powershell=powershell\n\n\n======== Computing dependency graph ========\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nGraph root\n conanfile.py (castframework/0.1): C:\\Users\\Todiq\\Documents\\CAST\\Carl\\framework\\conanfile.py\nRequirements\n boost/1.85.0#6424237750468277a71705060c8972aa - Cache\n castbasetest/0.1 - Editable\n castcore/0.1 - Editable\n castdbconnectivity/0.1 - Editable\n castmetamodel/0.1 - Editable\n castparsing/0.1 - Editable\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c - Cache\n icu/75.1#6f9c2fb7dbc2c641897992599c6768bc - Cache\n libpq/14.5#446fdb31537dd39aeb84573a2fa5a86f - Cache\n libxml2/2.12.7#1c4d20b7ab8b618ce699733723ba4df6 - Cache\n libxslt/1.1.39#f234ec863386b119ecc1834e6752f9e4 - Cache\n pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91 - Cache\n rapidjson/cci.20230929#8dc0392af2b3aaea7312095f0ba53467 - Cache\n xerces-c/3.2.5#4534bf5ce931e79773601ba912a963a6 - Cache\n zlib/1.3.1#b8bc2603263cf7eccbd6e17e66b0ed76 - Cache\nTest requirements\n castbasetest/0.1 - Editable\n castmessageresources/0.1 - Editable\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c - Cache\nBuild requirements\n b2/5.2.1#91bc73931a0acb655947a81569ed8b80 - Cache\n boost/1.85.0#6424237750468277a71705060c8972aa - Cache\n castbasetest/0.1 - Editable\n castcore/0.1 - Editable\n castmessageresources/0.1 - Editable\n castmetamodel/0.1 - Editable\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c - Cache\n icu/75.1#6f9c2fb7dbc2c641897992599c6768bc - Cache\n libxml2/2.12.7#1c4d20b7ab8b618ce699733723ba4df6 - Cache\n libxslt/1.1.39#f234ec863386b119ecc1834e6752f9e4 - Cache\n msys2/cci.latest#4927aa5502eb174e95df524f2be2685e - Cache\n pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91 - Cache\n rapidjson/cci.20230929#8dc0392af2b3aaea7312095f0ba53467 - Cache\n strawberryperl/5.32.1.1#707032463aa0620fa17ec0d887f5fe41 - Cache\n xerces-c/3.2.5#4534bf5ce931e79773601ba912a963a6 - Cache\nPython requires\n pyreq/0.1#32ab1cbc9cc81a787503a574585fd240 - Cache\nResolved version ranges\n b2/[>=5.2 <6]: b2/5.2.1\n castbasetest/[>=0.1 <1.0]: castbasetest/0.1\n castcore/[>=0.1 <1.0]: castcore/0.1\n castdbconnectivity/[>=0.1 <1.0]: castdbconnectivity/0.1\n castmessageresources/[>=0.1 <1.0]: castmessageresources/0.1\n castmetamodel/[>=0.1 <1.0]: castmetamodel/0.1\n castparsing/[>=0.1 <1.0]: castparsing/0.1\n\n======== Computing necessary packages ========\nConnecting to remote 'cast' anonymously\nConnecting to remote 'conancenter' anonymously\nConnecting to remote 'carl-conan-packages-local' with user 'nightlybuild'\nzlib/1.3.1: Main binary package '19e318a866610969ae17aaa36552350ac86725f0' missing\nzlib/1.3.1: Checking 1 compatible configurations\nzlib/1.3.1: Found compatible package 'f7dcd1cec4586c154a242a765a1de011300db8e2': compiler.version=193\nicu/75.1: Compatible package ID ac4210d16514aef42cfbde4b63705596944fa23f equal to the default package ID: Skipping it.\nicu/75.1: Main binary package 'ac4210d16514aef42cfbde4b63705596944fa23f' missing\nicu/75.1: Checking 5 compatible configurations\nicu/75.1: Found compatible package 'dc4e6a2eddc63fa27fdc4d7532086ac86dc92a8f': compiler.version=193\nlibpq/14.5: Main binary package '7cc294e504e42c968138d497976f8b097d521736' missing\nlibpq/14.5: Checking 1 compatible configurations\nlibpq/14.5: Found compatible package '31ec133a00b61170cf3cf7794361cfe75bf9405e': compiler.version=193\nRequirements\n boost/1.85.0#6424237750468277a71705060c8972aa:4a8aa0aee3570f682dc50c9b970c04420df92db6#7727e72df5d52080a8a597071a53d33d - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: asio_no_deprecated=False buildid=None bzip2=False diagnostic_definitions=False error_code_header_only=False extra_b2_flags=None filesystem_no_deprecated=False filesystem_use_std_fs=False header_only=False i18n_backend_iconv=off i18n_backend_icu=False layout=system lzma=False magic_autolink=False multithreading=True namespace=boost namespace_alias=False python_buildid=None python_version=3.9 segmented_stacks=False shared=True system_no_deprecated=False system_use_utf8=False visibility=hidden without_atomic=False without_charconv=True without_chrono=False without_cobalt=True without_container=False without_context=True without_contract=True without_coroutine=True without_date_time=False without_exception=False without_fiber=True without_filesystem=False without_graph=True without_graph_parallel=True without_iostreams=False without_json=True without_locale=False without_log=False without_math=True without_mpi=True without_nowide=True without_program_options=False without_python=False without_random=False without_regex=False without_serialization=True without_stacktrace=True without_system=False without_test=True without_thread=False without_timer=True without_type_erasure=True without_url=True without_wave=True zlib=False zstd=False\n castbasetest/0.1:4188a3b694e19e40df6cf34260c637c354c704a2 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=False\n python_requires: pyreq/0.1.Z\n castcore/0.1:6fd48934d23bfcfee6e82765e5819ee187324394 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: boost/1.85.Z icu/75.1.Z libxslt/1.1.Z libxml2/2.12.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709 rapidjson/cci xerces-c/3.2.Z\n python_requires: pyreq/0.1.Z\n castdbconnectivity/0.1:9202e8f752c8544846e038e3423c6dc434b2e9bc - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709 rapidjson/cci xerces-c/3.2.Z libpq/14.5.Z\n python_requires: pyreq/0.1.Z\n castmetamodel/0.1:d4571f65639f8b8016998da5eafc47c31103139b - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z libxml2/2.12.Z rapidjson/cci xerces-c/3.2.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709\n python_requires: pyreq/0.1.Z\n castparsing/0.1:86df93e362102b7a9a0b23e63b10f68b24ce330a - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709 rapidjson/cci xerces-c/3.2.Z zlib/1.3.Z\n python_requires: pyreq/0.1.Z\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c:6156981eb0711128a3a30ca9bcda2725dd72f43e#5b20527174ab07561d5caaea6106d727 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: build_gmock=True disable_pthreads=False hide_symbols=False shared=False\n icu/75.1#6f9c2fb7dbc2c641897992599c6768bc:dc4e6a2eddc63fa27fdc4d7532086ac86dc92a8f#c199016c771169ebbeb087bb9ddd83cc - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=193 build_type=Release\n options: dat_package_file=None shared=True with_dyload=True with_extras=False with_icuio=True\n compatibility_delta: settings=[('compiler.cppstd', '17'), ('compiler.version', '193')]\n libpq/14.5#446fdb31537dd39aeb84573a2fa5a86f:31ec133a00b61170cf3cf7794361cfe75bf9405e#493aebf2d0b7420cb1b864e37758cb76 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=193 build_type=Release\n options: shared=True with_openssl=False\n compatibility_delta: settings=[('compiler.version', '193')]\n libxml2/2.12.7#1c4d20b7ab8b618ce699733723ba4df6:e4b3e515c51b1428e6241413347309d82ed179ab#a79438ad57b8b8321ed0e100631a6aa3 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: c14n=True catalog=True ftp=True html=True http=True iconv=False icu=False include_utils=True iso8859x=True legacy=True lzma=False mem-debug=False output=True pattern=True push=True python=False reader=True regexps=True sax1=True schemas=True schematron=True shared=True threads=True tree=True valid=True writer=True xinclude=True xpath=True xptr=True zlib=False\n libxslt/1.1.39#f234ec863386b119ecc1834e6752f9e4:13fd157302947052f8a0677a56022042f6fae1e1#382cf1e4b2558269331fa7d3ea0ba723 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: crypto=False debugger=False plugins=False profiler=False shared=True\n requires: libxml2/2.12.Z\n pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709#af9f172e7c10bbfa2e1f6597b9b407da - Cache\n rapidjson/cci.20230929#8dc0392af2b3aaea7312095f0ba53467:da39a3ee5e6b4b0d3255bfef95601890afd80709#bc6124f3dda366933f5ac97f53b76b7b - Cache\n xerces-c/3.2.5#4534bf5ce931e79773601ba912a963a6:7ab73b8e443eac2f8636df07f539a599c86a90f1#c22609f706a0c9be778f06c48bfd88bd - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: char_type=char16_t message_loader=inmemory mutex_manager=windows network=False shared=True transcoder=windows\n zlib/1.3.1#b8bc2603263cf7eccbd6e17e66b0ed76:f7dcd1cec4586c154a242a765a1de011300db8e2#e09e74da8b1c1b7dc7d873a0395cda93 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=193 build_type=Release\n options: shared=True\n compatibility_delta: settings=[('compiler.version', '193')]\nTest requirements\n castbasetest/0.1:4188a3b694e19e40df6cf34260c637c354c704a2 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=False\n python_requires: pyreq/0.1.Z\n castmessageresources/0.1:1c510f6848caf52dd1226d5dbbf859bc6c5c3b52 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z rapidjson/cci xerces-c/3.2.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709\n python_requires: pyreq/0.1.Z\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c:6156981eb0711128a3a30ca9bcda2725dd72f43e#5b20527174ab07561d5caaea6106d727 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: build_gmock=True disable_pthreads=False hide_symbols=False shared=False\nBuild requirements\n b2/5.2.1#91bc73931a0acb655947a81569ed8b80:522dcea5982a3f8a5b624c16477e47195da2f84f#5f19dadaa36632e4f4999a053c9edf2c - Skip\n settings: os=Windows arch=x86_64\n boost/1.85.0#6424237750468277a71705060c8972aa:4a8aa0aee3570f682dc50c9b970c04420df92db6#7727e72df5d52080a8a597071a53d33d - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: asio_no_deprecated=False buildid=None bzip2=False diagnostic_definitions=False error_code_header_only=False extra_b2_flags=None filesystem_no_deprecated=False filesystem_use_std_fs=False header_only=False i18n_backend_iconv=off i18n_backend_icu=False layout=system lzma=False magic_autolink=False multithreading=True namespace=boost namespace_alias=False python_buildid=None python_version=3.9 segmented_stacks=False shared=True system_no_deprecated=False system_use_utf8=False visibility=hidden without_atomic=False without_charconv=True without_chrono=False without_cobalt=True without_container=False without_context=True without_contract=True without_coroutine=True without_date_time=False without_exception=False without_fiber=True without_filesystem=False without_graph=True without_graph_parallel=True without_iostreams=False without_json=True without_locale=False without_log=False without_math=True without_mpi=True without_nowide=True without_program_options=False without_python=False without_random=False without_regex=False without_serialization=True without_stacktrace=True without_system=False without_test=True without_thread=False without_timer=True without_type_erasure=True without_url=True without_wave=True zlib=False zstd=False\n castbasetest/0.1:4188a3b694e19e40df6cf34260c637c354c704a2 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=False\n python_requires: pyreq/0.1.Z\n castcore/0.1:6fd48934d23bfcfee6e82765e5819ee187324394 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: boost/1.85.Z icu/75.1.Z libxslt/1.1.Z libxml2/2.12.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709 rapidjson/cci xerces-c/3.2.Z\n python_requires: pyreq/0.1.Z\n castmessageresources/0.1:1c510f6848caf52dd1226d5dbbf859bc6c5c3b52 - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z rapidjson/cci xerces-c/3.2.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709\n python_requires: pyreq/0.1.Z\n castmetamodel/0.1:d4571f65639f8b8016998da5eafc47c31103139b - Editable\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: shared=True\n requires: castcore/0.1.Z boost/1.85.Z icu/75.1.Z libxml2/2.12.Z rapidjson/cci xerces-c/3.2.Z pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709\n python_requires: pyreq/0.1.Z\n gtest/1.14.0#25e2a474b4d1aecf5ff4f0555dcdf72c:6156981eb0711128a3a30ca9bcda2725dd72f43e#5b20527174ab07561d5caaea6106d727 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: build_gmock=True disable_pthreads=False hide_symbols=False shared=False\n icu/75.1#6f9c2fb7dbc2c641897992599c6768bc:dc4e6a2eddc63fa27fdc4d7532086ac86dc92a8f#c199016c771169ebbeb087bb9ddd83cc - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: dat_package_file=None shared=True with_dyload=True with_extras=False with_icuio=True\n libxml2/2.12.7#1c4d20b7ab8b618ce699733723ba4df6:e4b3e515c51b1428e6241413347309d82ed179ab#a79438ad57b8b8321ed0e100631a6aa3 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: c14n=True catalog=True ftp=True html=True http=True iconv=False icu=False include_utils=True iso8859x=True legacy=True lzma=False mem-debug=False output=True pattern=True push=True python=False reader=True regexps=True sax1=True schemas=True schematron=True shared=True threads=True tree=True valid=True writer=True xinclude=True xpath=True xptr=True zlib=False\n libxslt/1.1.39#f234ec863386b119ecc1834e6752f9e4:13fd157302947052f8a0677a56022042f6fae1e1#382cf1e4b2558269331fa7d3ea0ba723 - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: crypto=False debugger=False plugins=False profiler=False shared=True\n requires: libxml2/2.12.Z\n msys2/cci.latest#4927aa5502eb174e95df524f2be2685e:956a88975bda9dfcc485e2861d71e74bd7e2b9a5#06ca1e71ba3ed86c0b2e116f4a63da61 - Skip\n settings: os=Windows arch=x86_64\n options: additional_packages=None exclude_files=*/link.exe packages=base-devel,binutils,gcc\n pugixml/1.14#c6afdcf73d71858303d8260b0d76ff91:da39a3ee5e6b4b0d3255bfef95601890afd80709#af9f172e7c10bbfa2e1f6597b9b407da - Cache\n rapidjson/cci.20230929#8dc0392af2b3aaea7312095f0ba53467:da39a3ee5e6b4b0d3255bfef95601890afd80709#bc6124f3dda366933f5ac97f53b76b7b - Cache\n strawberryperl/5.32.1.1#707032463aa0620fa17ec0d887f5fe41:522dcea5982a3f8a5b624c16477e47195da2f84f#a365b3810f698e2f0a00fbeece022903 - Skip\n settings: os=Windows arch=x86_64\n xerces-c/3.2.5#4534bf5ce931e79773601ba912a963a6:7ab73b8e443eac2f8636df07f539a599c86a90f1#c22609f706a0c9be778f06c48bfd88bd - Cache\n settings: os=Windows arch=x86_64 compiler=msvc compiler.cppstd=17 compiler.runtime=dynamic compiler.runtime_type=Release compiler.version=194 build_type=Release\n options: char_type=char16_t message_loader=inmemory mutex_manager=windows network=False shared=True transcoder=windows\n\n======== Installing packages ========\ngtest/1.14.0: Already installed! (2 of 16)\nlibxml2/2.12.7: Already installed! (3 of 16)\nlibxml2/2.12.7: Appending PATH environment variable: C:\\Users\\Todiq\\Documents\\CAST\\conan\\p\\libxm033e384cb7c0a\\p\\bin\nlibxml2/2.12.7: Appending PATH environment variable: C:\\Users\\Todiq\\Documents\\CAST\\conan\\p\\libxm033e384cb7c0a\\p\\bin\nlibxml2/2.12.7: Appending PATH environment variable: C:\\Users\\Todiq\\Documents\\CAST\\conan\\p\\libxm033e384cb7c0a\\p\\bin\npugixml/1.14: Already installed! (4 of 16)\nrapidjson/cci.20230929: Already installed! (5 of 16)\nxerces-c/3.2.5: Already installed! (6 of 16)\nzlib/1.3.1: Already installed! (7 of 16)\nboost/1.85.0: Already installed! (8 of 16)\nboost/1.85.0: Disabled magic autolinking (smart and magic decisions)\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: Disabled magic autolinking (smart and magic decisions)\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: Disabled magic autolinking (smart and magic decisions)\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nboost/1.85.0: running \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: RUN: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\nboost/1.85.0: Full command: \"C:/Users/Todiq/Documents/CAST/venv/Scripts/python.exe\" -c \"from __future__ import print_function; import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))\"\n\nicu/75.1: Already installed! (9 of 16)\nlibpq/14.5: Already installed! (10 of 16)\nlibxslt/1.1.39: Already installed! (11 of 16)\nWARN: deprecated: Usage of deprecated Conan 1.X features that will be removed in Conan 2.X:\nWARN: deprecated: 'cpp_info.names' used in: gtest/1.14.0, zlib/1.3.1, boost/1.85.0, icu/75.1, libpq/14.5, rapidjson/cci.20230929, libxslt/1.1.39, libxml2/2.12.7\nWARN: deprecated: 'env_info' used in: boost/1.85.0, icu/75.1, libpq/14.5, libxslt/1.1.39, libxml2/2.12.7\nWARN: deprecated: 'cpp_info.filenames' used in: boost/1.85.0, libxml2/2.12.7\nWARN: deprecated: 'cpp_info.build_modules' used in: libxml2/2.12.7\nWARN: deprecated: 'user_info' used in: boost/1.85.0\n\n======== Finalizing install (deploy, generators) ========\nconanfile.py (castframework/0.1): Calling generate()\nconanfile.py (castframework/0.1): Generators folder: C:\\Users\\Todiq\\Documents\\CAST\\Carl\\framework\\build\\windows-msvc-194-x86_64\\generators\nconanfile.py (castframework/0.1): CMakeToolchain generated: conan_toolchain.cmake\nconanfile.py (castframework/0.1): CMakeToolchain: Preset 'conan-windows-msvc-194-x86_64' added to CMakePresets.json.\n (cmake>=3.23) cmake --preset conan-windows-msvc-194-x86_64\n (cmake<3.23) cmake <path> -G \"Ninja Multi-Config\" -DCMAKE_TOOLCHAIN_FILE=generators\\conan_toolchain.cmake -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl\nconanfile.py (castframework/0.1): CMakeToolchain generated: C:\\Users\\Todiq\\Documents\\CAST\\Carl\\framework\\build\\windows-msvc-194-x86_64\\generators\\CMakePresets.json\nconanfile.py (castframework/0.1): CMakeToolchain generated: C:\\Users\\Todiq\\Documents\\CAST\\Carl\\framework\\CMakeUserPresets.json\nconanfile.py (castframework/0.1): WARN: Using the new CMakeConfigDeps generator, behind the 'tools.cmake.cmakedeps:new' gate conf. This conf will change next release, breaking, so use it only for testing and dev\nERROR: Traceback (most recent call last):\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\internal\\errors.py\", line 35, in conanfile_exception_formatter\n yield\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\internal\\api\\install\\generators.py\", line 126, in write_generators\n conanfile.generate()\n File \"C:\\Users\\Todiq\\Documents\\CAST\\conan\\p\\pyreq62e24b51a3f4e\\e\\conanfile.py\", line 41, in generate\n cd.generate()\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\cmakedeps.py\", line 43, in generate\n generator_files = self._content()\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\cmakedeps.py\", line 79, in _content\n ret[target_configuration.filename] = target_configuration.content()\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\target_configuration.py\", line 32, in content\n return t.render(self._context)\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\target_configuration.py\", line 113, in _context\n libs = self._get_libs(cpp_info, pkg_name, pkg_folder, pkg_folder_var)\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\target_configuration.py\", line 158, in _get_libs\n target = self._get_cmake_lib(component, cpp_info.components, pkg_folder,\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\target_configuration.py\", line 176, in _get_cmake_lib\n requires = self._requires(info, components)\n File \"C:\\Users\\Todiq\\Documents\\CAST\\tmp\\conan\\conan\\tools\\cmake\\cmakedeps2\\target_configuration.py\", line 81, in _requires\n assert required_pkg == required_comp\nAssertionError\n\nconanfile.py (castframework/0.1): Error in generate() method, line 41\n cd.generate()\n AssertionError:\n```\n\n</details>\n\nI must obviously have done something wrong in one of my packages composing my tree, but I would appreciate having a more explicit error to be able to fix it. Could you please have a look? Thanks in advance!",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18562",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "python -m pytest -rA ."
+    ]
+  },
+  "context_level": "high_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-18562",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "50038d1e70cc673989daf209df211e53ca41d7ed",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-18562",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_structure",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "testing_instructions",
+      "type": "text",
+      "source": "repository snapshot",
+      "version": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00",
+  "repository_structure": {
+    "snapshot_commit": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+    "files_total": 1041,
+    "python_files": 1004,
+    "top_level": [
+      {
+        "name": "test",
+        "files": 668,
+        "dirs": 123
+      },
+      {
+        "name": "conan",
+        "files": 220,
+        "dirs": 44
+      },
+      {
+        "name": "conans",
+        "files": 129,
+        "dirs": 21
+      },
+      {
+        "name": ".",
+        "files": 12,
+        "dirs": 5
+      },
+      {
+        "name": ".github",
+        "files": 9,
+        "dirs": 1
+      },
+      {
+        "name": ".ci",
+        "files": 3,
+        "dirs": 1
+      }
+    ],
+    "packages": [
+      {
+        "path": "conan/cli/commands",
+        "py_files": 24,
+        "bytes": 140666
+      },
+      {
+        "path": "test/integration/conanfile",
+        "py_files": 22,
+        "bytes": 84870
+      },
+      {
+        "path": "conans/model",
+        "py_files": 20,
+        "bytes": 213608
+      },
+      {
+        "path": "test/integration/remote",
+        "py_files": 19,
+        "bytes": 90601
+      },
+      {
+        "path": "test/functional/toolchains/cmake/cmakedeps",
+        "py_files": 18,
+        "bytes": 189476
+      },
+      {
+        "path": "test/integration/command",
+        "py_files": 18,
+        "bytes": 190299
+      },
+      {
+        "path": "conan/api/subapi",
+        "py_files": 17,
+        "bytes": 114568
+      },
+      {
+        "path": "conan/internal/api/new",
+        "py_files": 17,
+        "bytes": 60865
+      },
+      {
+        "path": "test/integration/command_v2",
+        "py_files": 17,
+        "bytes": 184080
+      },
+      {
+        "path": "test/integration/package_id",
+        "py_files": 17,
+        "bytes": 156750
+      },
+      {
+        "path": "test/integration/lockfile",
+        "py_files": 16,
+        "bytes": 161289
+      },
+      {
+        "path": "test/functional/toolchains/cmake",
+        "py_files": 15,
+        "bytes": 204308
+      },
+      {
+        "path": "test/unittests/util",
+        "py_files": 15,
+        "bytes": 42998
+      },
+      {
+        "path": "conans/client/graph",
+        "py_files": 14,
+        "bytes": 130363
+      },
+      {
+        "path": "test/functional/toolchains/meson",
+        "py_files": 14,
+        "bytes": 55080
+      },
+      {
+        "path": "test/integration",
+        "py_files": 14,
+        "bytes": 43521
+      },
+      {
+        "path": "test/integration/graph",
+        "py_files": 14,
+        "bytes": 92437
+      },
+      {
+        "path": "test/integration/configuration",
+        "py_files": 13,
+        "bytes": 58121
+      },
+      {
+        "path": "conans/client",
+        "py_files": 12,
+        "bytes": 92699
+      },
+      {
+        "path": "test/unittests/model",
+        "py_files": 12,
+        "bytes": 64867
+      },
+      {
+        "path": "test/unittests/tools/files",
+        "py_files": 12,
+        "bytes": 53518
+      },
+      {
+        "path": "test/functional/layout",
+        "py_files": 11,
+        "bytes": 77162
+      },
+      {
+        "path": "conan/test/utils",
+        "py_files": 10,
+        "bytes": 60816
+      },
+      {
+        "path": "conan/tools/gnu",
+        "py_files": 10,
+        "bytes": 105575
+      },
+      {
+        "path": "test/functional/command",
+        "py_files": 10,
+        "bytes": 96561
+      }
+    ],
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "test_files": 528,
+    "language_mix": [
+      {
+        "ext": ".py",
+        "files": 1004
+      },
+      {
+        "ext": "<none>",
+        "files": 9
+      },
+      {
+        "ext": ".txt",
+        "files": 9
+      },
+      {
+        "ext": ".md",
+        "files": 5
+      },
+      {
+        "ext": ".yml",
+        "files": 4
+      },
+      {
+        "ext": ".svg",
+        "files": 3
+      },
+      {
+        "ext": ".props",
+        "files": 2
+      },
+      {
+        "ext": ".jenkins",
+        "files": 1
+      }
+    ],
+    "full_snapshot": "repo_structure/conan-io__conan.json"
+  },
+  "testing_instructions": {
+    "suite_command": [
+      "python -m pytest -rA ."
+    ],
+    "single_test_template": "python -m pytest -rA <TEST_ID>",
+    "test_roots": [
+      "conan",
+      "test"
+    ],
+    "visible_test_entry_points": [
+      "conan/test/utils/test_files.py",
+      "test/functional/command/config_install_test.py",
+      "test/functional/command/devflow_test.py",
+      "test/functional/command/export_test.py",
+      "test/functional/command/new_test.py",
+      "test/functional/command/profile_test.py",
+      "test/functional/command/runner_test.py",
+      "test/functional/command/test_build.py",
+      "test/functional/command/test_custom_symlink_home.py",
+      "test/functional/command/test_install_deploy.py",
+      "test/functional/layout/test_build_system_layout_helpers.py",
+      "test/functional/layout/test_editable_cmake.py",
+      "test/functional/layout/test_editable_cmake_components.py",
+      "test/functional/layout/test_editable_msbuild.py",
+      "test/functional/layout/test_exports_sources.py"
+    ],
+    "style_evidence": [
+      "pytest configuration section"
+    ],
+    "notes": [
+      "Use the repository test configuration as shipped in this version.",
+      "Do not modify test files that the issue does not require changing."
+    ]
+  },
+  "pretest_prompt": "Using the repository structure and testing instructions, locate the modules relevant to this report and the visible test entry points, and explain how the affected interfaces depend on each other before starting the repair."
+}

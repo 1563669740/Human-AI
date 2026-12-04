@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-9599",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "df5533f7d2d7bbe5092ddbbfb213c561fd263a64",
+  "created_at": "2024-05-05T22:06:28",
+  "stage": "tuning",
+  "condition": "low_context",
+  "issue_report": "E1520 recommends an invalid combination of `@singledispatch` and `@staticmethod`\n### Bug description\n\nHi from Ruff!\n\nWe recently received a [bug report](https://github.com/astral-sh/ruff/issues/10619) at Ruff stating that our reimplementation of E1520 was recommending an invalid combination of `@functools.singledispatch` and `@staticmethod`. For example, this code runs fine, but ruff's PLE1520 rule was telling the issue reporter that they should use `@singledispatch` here instead of `@singledispatchmethod`. If you do so, the code raises an exception at runtime, as `@staticmethod` is a descriptor, and `@singledispatch` isn't designed to be stacked on top of descriptor instances (that's what `@singledispatchmethod` is for). The Python docs also state that `@singledispatchmethod` should be used for static methods: https://docs.python.org/3/library/functools.html#functools.singledispatchmethod.\n\n```py\nfrom functools import singledispatch, singledispatchmethod\n\nclass Foo:\n @singledispatchmethod\n @staticmethod\n def bar(value):\n raise NotImplementedError() \n\n @bar.register\n @staticmethod\n def _(value: int) -> int:\n return 42 * value\n\n def method(self) -> int:\n return self.bar(2)\n\nprint(Foo().method())\n```\n\nAfter investigating the bug, we decided to change our PLE1520 rule so that it no longer complained about `@singledispatchmethod` on top of `@staticmethod`. It looks like pylint has the same incorrect behaviour here in the original PLE1520 rule, though, so I thought I'd open an issue to give you a heads-up as well!\n\nIn case it's helpful, here's the fix that was contributed to Ruff to fix the bug: https://github.com/astral-sh/ruff/pull/10637. The fix also involved some small changes to PLE1519 (E1519 at pylint) as well as PLE1520 (E1520 at pylint).\n\n\n### Command used\n\n```shell\npylint demo.py\n```\n\n\n### Pylint output\n\n```\n************* Module demo\ndemo.py:7:35: C0303: Trailing whitespace (trailing-whitespace)\ndemo.py:1:0: C0114: Missing module docstring (missing-module-docstring)\ndemo.py:3:0: C0115: Missing class docstring (missing-class-docstring)\ndemo.py:6:4: C0116: Missing function or method docstring (missing-function-docstring)\ndemo.py:6:4: C0104: Disallowed name \"bar\" (disallowed-name)\ndemo.py:4:5: E1520: singledispatchmethod decorator should not be used with functions, use singledispatch instead. (singledispatchmethod-function)\ndemo.py:9:5: E1520: singledispatchmethod decorator should not be used with functions, use singledispatch instead. (singledispatchmethod-function)\ndemo.py:14:4: C0116: Missing function or method docstring (missing-function-docstring)\ndemo.py:1:0: W0611: Unused singledispatch imported from functools (unused-import)\n\n------------------------------------------------------------------\nYour code has been rated at 0.00/10 (previous run: 0.00/10, +0.00)\n```\n\n### Expected behavior\n\n```\n************* Module demo\ndemo.py:7:35: C0303: Trailing whitespace (trailing-whitespace)\ndemo.py:1:0: C0114: Missing module docstring (missing-module-docstring)\ndemo.py:3:0: C0115: Missing class docstring (missing-class-docstring)\ndemo.py:6:4: C0116: Missing function or method docstring (missing-function-docstring)\ndemo.py:6:4: C0104: Disallowed name \"bar\" (disallowed-name)\ndemo.py:14:4: C0116: Missing function or method docstring (missing-function-docstring)\ndemo.py:1:0: W0611: Unused singledispatch imported from functools (unused-import)\n\n------------------------------------------------------------------\nYour code has been rated at 10.00/10 (previous run: 0.00/10, +0.00)\n```\n\n### Pylint version\n\n```shell\npylint 3.1.0\nastroid 3.1.0\nPython 3.12.2 (main, Feb 15 2024, 19:30:27) [Clang 15.0.0 (clang-1500.1.0.2.5)]\n```\n\n### OS / Environment\n\nMacOS; Python 3.12.2\n\n### Additional dependencies\n\nNone",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9599",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-9599",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "df5533f7d2d7bbe5092ddbbfb213c561fd263a64",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-9599",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "pylint-dev__pylint-10170",
+  "dataset": "SWE-bench-Live",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "1812899d04b535e2099ea0f9b8814ff3b266d9a9",
+  "created_at": "2025-01-07T20:48:53",
+  "stage": "tuning",
+  "condition": "high_context",
+  "issue_report": "Inconsistency between ``is``/``is not`` and ``==``/``!=`` when comparing types for ``unidiomatic-typecheck``\n### Bug description\n\nI think that pylint should detect the case when `type()` is used to compare two types, in which case IMHO `isisntance()` should not be used:\n\n\n```python\nif type(a) == type(b):\n ...\n```\n\n### Configuration\n\n```ini\n\n```\n\n### Command used\n\n```shell\npylint\n```\n\n### Pylint output\n\n```\nC0123: Use isinstance() rather than type() for a typecheck. (unidiomatic-typecheck)\n```\n\n### Expected behavior\n\nNo error triggered.\n\n### Pylint version\n\n```shell\npylint 3.0.3\nastroid 3.0.2\nPython 3.12.3 (main, Nov 6 2024, 18:32:19) [GCC 13.2.0]\n```\n\n### OS / Environment\n\n_No response_\n\n### Additional dependencies\n\n```python\n\n```",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10170",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "pylint-dev__pylint-10170",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "pylint-dev/pylint",
+      "version": "1812899d04b535e2099ea0f9b8814ff3b266d9a9",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.pylint-dev_1776_pylint-10170",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

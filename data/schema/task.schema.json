@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task.schema.json",
+  "title": "Repair task record (one line of data/tasks/tasks.jsonl)",
+  "type": "object",
+  "required": [
+    "task_id",
+    "instance_id",
+    "stage",
+    "dataset",
+    "repo",
+    "base_commit",
+    "condition",
+    "problem_statement",
+    "patch",
+    "test_patch",
+    "FAIL_TO_PASS",
+    "PASS_TO_PASS"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {
+      "$ref": "#/$defs/task_id"
+    },
+    "instance_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "formative",
+        "tuning",
+        "mechanism",
+        "heldout_live",
+        "heldout_verified"
+      ]
+    },
+    "stage_label": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": "string",
+      "enum": [
+        "SWE-bench-Live",
+        "SWE-bench Verified"
+      ]
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[^/]+/[^/]+$"
+    },
+    "base_commit": {
+      "$ref": "#/$defs/commit"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "low_context",
+        "high_context"
+      ]
+    },
+    "pair_id": {
+      "type": "string"
+    },
+    "pair_distance": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issue_chars": {
+      "type": "integer"
+    },
+    "issue_words": {
+      "type": "integer"
+    },
+    "test_count": {
+      "type": "integer"
+    },
+    "f2p_count": {
+      "type": "integer"
+    },
+    "p2p_count": {
+      "type": "integer"
+    },
+    "patch_files": {
+      "type": "integer"
+    },
+    "patch_lines": {
+      "type": "integer"
+    },
+    "problem_statement": {
+      "type": "string",
+      "minLength": 100
+    },
+    "patch": {
+      "type": "string",
+      "minLength": 1,
+      "description": "reference fix, evaluation only"
+    },
+    "test_patch": {
+      "type": "string",
+      "minLength": 1,
+      "description": "benchmark test patch, evaluation only"
+    },
+    "FAIL_TO_PASS": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "PASS_TO_PASS": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hints_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "all_hints_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issue_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pull_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "commit_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "test_cmds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "log_parser": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "docker_image": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rebuild_cmds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_splits": {
+      "type": "string"
+    },
+    "requested_count": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_level": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 = AI-led, 1 = shared, 2 = human-led"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "agent",
+        "incoming_developer"
+      ]
+    }
+  }
+}

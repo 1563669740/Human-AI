@@ -1,0 +1,98 @@
+{
+  "conan-io/conan": {
+    "status": "ok",
+    "snapshot_commit": "8ebf1ca548854919398c38d9f15912ad01f3b18a",
+    "files": 1041,
+    "test_files": 528,
+    "test_cmd_style": "pytest",
+    "file": "conan-io__conan.json"
+  },
+  "django/django": {
+    "status": "ok",
+    "snapshot_commit": "db1fc5cd3c5d36cdb5d0fe4404efd6623dd3e8fb",
+    "files": 6480,
+    "test_files": 1836,
+    "test_cmd_style": "django",
+    "file": "django__django.json"
+  },
+  "falconry/falcon": {
+    "status": "ok",
+    "snapshot_commit": "11076b8fc78bb61707c271953783198f4b6a04f1",
+    "files": 411,
+    "test_files": 109,
+    "test_cmd_style": "pytest",
+    "file": "falconry__falcon.json"
+  },
+  "matplotlib/matplotlib": {
+    "status": "ok",
+    "snapshot_commit": "e8654e11da3634bba866c5ad7781da76f2b77d65",
+    "files": 4630,
+    "test_files": 130,
+    "test_cmd_style": "pytest",
+    "file": "matplotlib__matplotlib.json"
+  },
+  "pdm-project/pdm": {
+    "status": "ok",
+    "snapshot_commit": "3275dfd082df245956f8999caa595999b5beb7f7",
+    "files": 353,
+    "test_files": 84,
+    "test_cmd_style": "pytest",
+    "file": "pdm-project__pdm.json"
+  },
+  "pydata/xarray": {
+    "status": "ok",
+    "snapshot_commit": "863184dfaa9c89b3f272da3042e5e9beaac200f3",
+    "files": 368,
+    "test_files": 73,
+    "test_cmd_style": "pytest",
+    "file": "pydata__xarray.json"
+  },
+  "pylint-dev/pylint": {
+    "status": "ok",
+    "snapshot_commit": "cb6db062ffcecc0928358d26c9c094da8aa0efaa",
+    "files": 3799,
+    "test_files": 1206,
+    "test_cmd_style": "pytest",
+    "file": "pylint-dev__pylint.json"
+  },
+  "pytest-dev/pytest": {
+    "status": "ok",
+    "snapshot_commit": "c98bc4cd3d687fe9b392d8eecd905627191d4f06",
+    "files": 504,
+    "test_files": 126,
+    "test_cmd_style": "pytest",
+    "file": "pytest-dev__pytest.json"
+  },
+  "python-babel/babel": {
+    "status": "ok",
+    "snapshot_commit": "f1c8633a7d765f07b94e0a6097b3f0c7912b955f",
+    "files": 163,
+    "test_files": 37,
+    "test_cmd_style": "pytest",
+    "file": "python-babel__babel.json"
+  },
+  "scikit-learn/scikit-learn": {
+    "status": "ok",
+    "snapshot_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+    "files": 1193,
+    "test_files": 206,
+    "test_cmd_style": "pytest",
+    "file": "scikit-learn__scikit-learn.json"
+  },
+  "sphinx-doc/sphinx": {
+    "status": "ok",
+    "snapshot_commit": "5f3846f8c6c3c40262ca02c733affc9ec8c71c23",
+    "files": 1878,
+    "test_files": 483,
+    "test_cmd_style": "pytest",
+    "file": "sphinx-doc__sphinx.json"
+  },
+  "sympy/sympy": {
+    "status": "ok",
+    "snapshot_commit": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+    "files": 1764,
+    "test_files": 603,
+    "test_cmd_style": "sympy",
+    "file": "sympy__sympy.json"
+  }
+}

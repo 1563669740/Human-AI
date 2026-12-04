@@ -1,0 +1,52 @@
+{
+  "task_id": "matplotlib__matplotlib-27647",
+  "dataset": "SWE-bench-Live",
+  "repo": "matplotlib/matplotlib",
+  "base_commit": "cd8281b686bf7c441fcbbbc1e36763e30d7f0327",
+  "created_at": "2024-01-14T09:40:00",
+  "stage": "formative",
+  "condition": "low_context",
+  "issue_report": "[Bug]: Turning on minor gridlines in a multi-Axes Figure, created with subplots(), that contains >1 boxplot results in a ValueError\n### Bug summary\n\nWhen creating multiple Axes with boxplots, all on the same Figure, adding minor gridlines using `minorticks_on()` causes a traceback only if more than 1 Axes has boxplots on it. \n\n### Code for reproduction\n\n```python\nfrom random import random\n\nimport matplotlib.pyplot as plt\n\n\nif __name__ == \"__main__\":\n fig, axes = plt.subplots(sharex=True, ncols=2, nrows=2)\n\n def values():\n return [random() for _ in range(9)]\n\n for x in range(3):\n \"\"\"\n Code works as is, with commented lines not being run.\n When I uncomment any of the below boxplot() calls, I am getting the error\n mentioned in the bug report.\n \"\"\"\n\n # axes[0, 0].boxplot(values(), positions=[x])\n # axes[0, 1].boxplot(values(), positions=[x])\n # axes[1, 0].boxplot(values(), positions=[x])\n axes[1, 1].boxplot(values(), positions=[x])\n\n for ax in axes.flatten():\n ax.grid(which=\"major\", color=\"k\", alpha=0.3)\n ax.grid(which=\"minor\", color=\"k\", alpha=0.1, linestyle=\"--\")\n ax.minorticks_on()\n\n plt.show()\n```\n\n\n### Actual outcome\n\nWhen I run this code exactly as I've pasted into the code for repro box, I get a Figure with 4 Axes. Each of them has major and minor gridlines (expected/desired), and one of them contains a set of boxplots.\n\nWhen I run this and attempt to create boxplots on a second Axes within the figure, I get the following traceback when the Figure is attempted to be rendered:\n\n```\nTraceback (most recent call last):\n File \"python3.9/site-packages/matplotlib/backend_bases.py\", line 1226, in _on_timer\n ret = func(*args, **kwargs)\n File \"python3.9/site-packages/matplotlib/backends/backend_macosx.py\", line 68, in callback_func\n callback()\n File \"python3.9/site-packages/matplotlib/backends/backend_macosx.py\", line 88, in _draw_idle\n self.draw()\n File \"python3.9/site-packages/matplotlib/backends/backend_macosx.py\", line 50, in draw\n super().draw()\n File \"ython3.9/site-packages/matplotlib/backends/backend_agg.py\", line 400, in draw\n self.figure.draw(self.renderer)\n File \"python3.9/site-packages/matplotlib/artist.py\", line 95, in draw_wrapper\n result = draw(artist, renderer, *args, **kwargs)\n File \"python3.9/site-packages/matplotlib/artist.py\", line 72, in draw_wrapper\n return draw(artist, renderer)\n File \"python3.9/site-packages/matplotlib/figure.py\", line 3140, in draw\n mimage._draw_list_compositing_images(\n File \"python3.9/site-packages/matplotlib/image.py\", line 131, in _draw_list_compositing_images\n a.draw(renderer)\n File \"python3.9/site-packages/matplotlib/artist.py\", line 72, in draw_wrapper\n return draw(artist, renderer)\n File \"python3.9/site-packages/matplotlib/axes/_base.py\", line 3028, in draw\n self._update_title_position(renderer)\n File \"python3.9/site-packages/matplotlib/axes/_base.py\", line 2963, in _update_title_position\n bb = ax.xaxis.get_tightbbox(renderer)\n File \"python3.9/site-packages/matplotlib/axis.py\", line 1323, in get_tightbbox\n ticks_to_draw = self._update_ticks()\n File \"python3.9/site-packages/matplotlib/axis.py\", line 1270, in _update_ticks\n minor_locs = self.get_minorticklocs()\n File \"python3.9/site-packages/matplotlib/axis.py\", line 1489, in get_minorticklocs\n minor_locs = np.asarray(self.minor.locator())\n File \"python3.9/site-packages/matplotlib/ticker.py\", line 2955, in __call__\n locs = np.arange(tmin, tmax, minorstep) + t0\nValueError: arange: cannot compute length`\n```\n\nIn addition, the 3 commented out `boxplot()` calls can be made successfully without throwing this error at render-time if you don't call `ax.minorticks_on()`, however AFAIK this is the way to ensure the minor gridlines are shown. \n\n### Expected outcome\n\nA Figure with 4 Axes, each of which containing a series of boxplots with major and minor gridlines drawn as well.\n\n### Additional information\n\nMachine is a Mac with an Apple M1 CPU.\n\n### Operating system\n\nOS/X\n\n### Matplotlib Version\n\n3.7.1\n\n### Matplotlib Backend\n\nMacOSX\n\n### Python version\n\n3.9.6\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\npip",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27647",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "matplotlib__matplotlib-27647",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "matplotlib/matplotlib",
+      "version": "cd8281b686bf7c441fcbbbc1e36763e30d7f0327",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.matplotlib_1776_matplotlib-27647",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}

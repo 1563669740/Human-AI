@@ -1,0 +1,52 @@
+{
+  "task_id": "conan-io__conan-17517",
+  "dataset": "SWE-bench-Live",
+  "repo": "conan-io/conan",
+  "base_commit": "003e2cfb746dbc83370758c192edacebd761472b",
+  "created_at": "2024-12-20T22:31:36",
+  "stage": "heldout_live",
+  "condition": "low_context",
+  "issue_report": "[feature] Log User for Remote in Verbose Mode\n<!-- What is your suggestion? Please be as specific as possible! -->\nWhen trying to download a package from a repo which hides existence of unauthorized resources (like Artifactory) trying to download a package results in an error that the package could not be found on the repo. Even when enabling the most verbose logging mode its nowhere written which user is used to get the package.\n\n```\npackage/1.0.2@repo/stable: Trying with 'gitlab'...\nDEBUG :rest_client_common.py[160]: REST: ping: https://gitlab.com/api/v4/packages/conan/v1/ping [2021-04-22 22:52:03,502]\nDEBUG :rest_client.py [58]: REST: Cached capabilities for the remote: [] [2021-04-22 22:52:03,644]\nDEBUG :rest_client_common.py[188]: REST: get: https://gitlab.com/api/v4/packages/conan/v1/conans/package/1.0.2/repo/stable/download_urls [2021-04-22 22:52:03,645]\nDEBUG :rest_client_common.py[30]: REST ERROR: <class 'conans.errors.NotFoundException'> [2021-04-22 22:52:03,703]\nERROR: Unable to find 'package/1.0.2@repo/stable' in remotes\n```\n\nIt would be a massive help if the user used for the remote could be found in those log lines!\n\nIt would may be even more helpful if the user used for the remote is logged in the general output not only in verbose mode. It could be something like \n\n```\npackage/1.0.2@repo/stable: Trying with 'anonymus' @ 'gitlab'...\n```\n\n- [x] I've read the [CONTRIBUTING guide](https://github.com/conan-io/conan/blob/develop/.github/CONTRIBUTING.md).",
+  "instructions": "You receive the bug report and the pre-repair version of the repository. Locate the cause, agree on the intended behavior with your counterpart, and produce a patch. You may read the repository and run commands inside the provided environment. You may not consult the upstream fix, later discussion, or any evaluation tests.",
+  "environment": {
+    "docker_image": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17517",
+    "rebuild_cmds": [],
+    "test_commands": [
+      "pytest -rA"
+    ]
+  },
+  "context_level": "low_context",
+  "materials_inventory": [
+    {
+      "item": "issue_report",
+      "type": "text",
+      "source": "SWE-bench-Live",
+      "version": "conan-io__conan-17517",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "repository_checkout",
+      "type": "code",
+      "source": "conan-io/conan",
+      "version": "003e2cfb746dbc83370758c192edacebd761472b",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    },
+    {
+      "item": "execution_environment",
+      "type": "container",
+      "source": "SWE-bench-Live docker image",
+      "version": "starryzhang/sweb.eval.x86_64.conan-io_1776_conan-17517",
+      "recipient": [
+        "developer",
+        "agent"
+      ]
+    }
+  ],
+  "materials_delivered_at": "2026-12-04T15:00:00+08:00"
+}
