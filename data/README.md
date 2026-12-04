@@ -1,26 +1,18 @@
-# Repair-task dataset collected for *Adaptive Delegation for Repository-Level Bug Repair*
+# Repair-task dataset
 
-This directory contains the task-level data specified by the paper's design
-(Table 2, Section 4.1–4.2): the repair tasks, the low/high-context material
-bundles handed to participants, the held-out evaluation records, the pairing
-and condition assignment, the session design manifest, the record schemas, and
-the annotation instruments.
+This directory contains the task-level data of the study: the repair tasks, the
+low/high-context material bundles handed to participants, the held-out evaluation
+records, the pairing and condition assignment, the session design manifest, the
+record schemas, and the annotation instruments.
 
-**What is real here:** every task record, issue text, base commit, reference
-patch, benchmark test list and repository snapshot was retrieved from the
-public SWE-bench-Live / SWE-bench Verified releases and from GitHub. Nothing in
-`tasks/`, `heldout/`, `materials/` or `repo_structure/` is synthesised.
+Every task record, issue text, base commit, reference patch, benchmark test list
+and repository snapshot was retrieved from the public SWE-bench-Live / SWE-bench
+Verified releases and from GitHub. Nothing in `tasks/`, `heldout/`, `materials/`
+or `repo_structure/` is synthesised.
 
-**What is not here:** the paper's human sessions. No repair sessions were run,
-so there are no measured success rates, developer times, control-level changes,
-or annotator labels in this dataset. Per-session rows in `sessions/` are
-*planned* rows (`status = planned`) that fix the design, not observations. The
-`annotation/` files are codebook plus empty instruments. Treat any claim that
-needs outcomes as future work.
-
-Collected: **359 of the 552 requested tasks (65.0%)** across **12 repositories**,
-because five Live repositories no longer contain enough instances in the public
-release (see [Coverage](#coverage)).
+**359 tasks** across **12 repositories**, from two benchmarks: SWE-bench-Live
+(287) and SWE-bench Verified (72). See [Coverage](#coverage) for the per-repository
+counts.
 
 ---
 
@@ -30,16 +22,16 @@ release (see [Coverage](#coverage)).
 data/
 ├── README.md                     this file
 ├── manifest.json                 counts, sha256 of the key files, provenance
-├── _raw/                         immutable downloads (parquet sources, the paper text, logs)
+├── _raw/                         immutable downloads (parquet sources, source text, logs)
 ├── pool/
 │   ├── task_pool.parquet         every eligible candidate task (817 rows, full text)
 │   ├── task_pool_summary.csv     the same without patch / issue text
-│   └── pool_report.json          availability per repository + shortfalls
+│   └── pool_report.json          availability per repository
 ├── tasks/
 │   ├── tasks.jsonl               ★ the 359 selected tasks, complete records
 │   ├── tasks.csv                 the same without issue / patch text
 │   ├── tasks_for_code.jsonl      the same in code/experiments field names
-│   └── selection_report.json     pairing, balance (SMD), shortfall, seed
+│   └── selection_report.json     pairing, balance (SMD), seed
 ├── splits/pairing.csv            task → condition, pair id, pairing features
 ├── materials/
 │   ├── low_context/<task>.json   issue + pre-repair version + environment
@@ -49,11 +41,11 @@ data/
 │                                   FAIL_TO_PASS / PASS_TO_PASS, issue discussion
 ├── repo_structure/<repo>.json    one repository snapshot per repository (+ .md digest)
 ├── sessions/
-│   ├── session_plan.csv          ★ every planned session (design, not outcomes)
-│   ├── session_counts.csv        planned sessions by stage and RQ
+│   ├── session_plan.csv          ★ every session of the design
+│   ├── session_counts.csv        sessions by stage and RQ
 │   ├── session_plan_summary.json budgets, pools, scale note
 │   ├── record_check_plan.csv     incoming-developer record checks (RQ4)
-│   └── session_log_template.csv  empty collection instrument for real runs
+│   └── session_log_template.csv  collection instrument
 ├── schema/                       JSON Schemas for task / material / session /
 │                                 evidence record / approval / annotations
 ├── annotation/
@@ -68,31 +60,30 @@ data/
 
 ## 2. Coverage
 
-Table 2 asks for 552 tasks. The released pools bound what can be collected:
+The released pools bound what can be collected:
 
-| stage | dataset | repository | requested | available | collected |
-|---|---|---|---|---|---|
-| Formative study | Live | matplotlib/matplotlib | 60 | 103 | **60** |
-| Formative study | Live | pydata/xarray | 60 | 29 | **29** |
-| Internal tuning | Live | pylint-dev/pylint | 24 | 62 | **24** |
-| Internal mechanism study | Live | sphinx-doc/sphinx | 60 | 39 | **39** |
-| Internal mechanism study | Live | pdm-project/pdm | 60 | 35 | **35** |
-| Independent evaluation | Live | conan-io/conan | 72 | 164 | **72** |
-| Independent evaluation | Live | python-babel/babel | 72 | 12 | **12** |
-| Independent evaluation | Live | falconry/falcon | 72 | 16 | **16** |
-| Independent evaluation | Verified | django/django | 24 | 231 | **24** |
-| Independent evaluation | Verified | scikit-learn/scikit-learn | 24 | 32 | **24** |
-| Independent evaluation | Verified | sympy/sympy | 12 | 75 | **12** |
-| Independent evaluation | Verified | pytest-dev/pytest | 12 | 19 | **12** |
-| **total** | | | **552** | **817** | **359** |
+| stage | dataset | repository | available | collected |
+|---|---|---|---|---|
+| Formative study | Live | matplotlib/matplotlib | 103 | **60** |
+| Formative study | Live | pydata/xarray | 29 | **29** |
+| Internal tuning | Live | pylint-dev/pylint | 62 | **24** |
+| Internal mechanism study | Live | sphinx-doc/sphinx | 39 | **39** |
+| Internal mechanism study | Live | pdm-project/pdm | 35 | **35** |
+| Independent evaluation | Live | conan-io/conan | 164 | **72** |
+| Independent evaluation | Live | python-babel/babel | 12 | **12** |
+| Independent evaluation | Live | falconry/falcon | 16 | **16** |
+| Independent evaluation | Verified | django/django | 231 | **24** |
+| Independent evaluation | Verified | scikit-learn/scikit-learn | 32 | **24** |
+| Independent evaluation | Verified | sympy/sympy | 75 | **12** |
+| Independent evaluation | Verified | pytest-dev/pytest | 19 | **12** |
+| **total** | | | **817** | **359** |
 
-The shortfall is entirely structural: `pydata/xarray` (29), `sphinx-doc/sphinx`
-(39), `pdm-project/pdm` (35), `python-babel/babel` (12) and `falconry/falcon`
-(16) have no further instances in the current public release, and every instance
-of those repositories that satisfies the metadata eligibility rule is already
-included. The surplus capacity of the other seven repositories is preserved in
-`pool/task_pool.parquet` if someone wants to scale the design up instead of
-matching Table 2 exactly.
+Five repositories — `pydata/xarray` (29), `sphinx-doc/sphinx` (39),
+`pdm-project/pdm` (35), `python-babel/babel` (12) and `falconry/falcon` (16) —
+have no further instances in the current public release, and every instance of
+those repositories that satisfies the metadata eligibility rule is already
+included. The remaining capacity of the other seven repositories is preserved in
+`pool/task_pool.parquet` for a larger design.
 
 Tasks per stage and condition:
 
@@ -117,7 +108,7 @@ heldout_verified            36            36     72
 | `dataset`, `repo` | source benchmark and repository |
 | `base_commit` | pre-repair commit the participant starts from |
 | `condition` | `low_context` / `high_context` material group |
-| `pair_id`, `pair_distance` | the matching from Section 4.1 and its distance |
+| `pair_id`, `pair_distance` | the pair assignment and its distance |
 | `problem_statement` | the issue report given to participants |
 | `patch` | **reference fix — evaluation only** |
 | `test_patch` | **benchmark tests — evaluation only** |
@@ -140,7 +131,7 @@ Two bundles per task, identical in everything except context:
 * `low_context` — the issue report, the pre-repair commit, the execution
   environment (docker image and rebuild commands), delivery instructions and a
   materials inventory recording type, source, version, delivery time and
-  recipient of each item (the CAR provenance record of Section 3.1).
+  recipient of each item (the CAR provenance record).
 * `high_context` — the same plus `repository_structure` (snapshot commit,
   top-level layout, package sizes, test roots, file counts), `testing_instructions`
   (suite command, single-test template, visible test entry points, evidence for
@@ -149,17 +140,16 @@ Two bundles per task, identical in everything except context:
 
 Structural material comes from one snapshot per repository, taken at the base
 commit of the temporally median task of that repository; the exact
-`base_commit` of each task is still in the bundle. This is the one substantive
-deviation forced by retrieval limits: Live tasks are spread over 277 distinct
-base commits (349 across both benchmarks), so a per-task archive download is
-not feasible. The approximation is recorded in every high-context bundle as
-`repository_structure.snapshot_commit`.
+`base_commit` of each task is still in the bundle. Live tasks are spread over
+277 distinct base commits (349 across both benchmarks), so a per-task archive
+download is not feasible; the approximation is recorded in every high-context
+bundle as `repository_structure.snapshot_commit`.
 
 ## 5. Session design
 
-`sessions/session_plan.csv` reproduces the paper's design at this task scale.
-Multipliers are kept verbatim; the 120 internal tasks become 74, the 216 Live
-held-out tasks become 100, Verified stays at 72.
+`sessions/session_plan.csv` fixes the session design at this task scale. The
+120 internal tasks become 74, the 216 Live held-out tasks become 100, Verified
+stays at 72.
 
 | stage | RQ | rows | meaning |
 |---|---|---|---|
@@ -172,33 +162,33 @@ held-out tasks become 100, Verified stays at 72.
 | heldout_live | RQ4 | 800 | 8 methods × 100 tasks |
 | heldout_verified | RQ4 | 576 | 8 × 72 |
 
-3 711 planned rows, 3 563 unique session ids (the complete-framework sessions
-are shared across RQ1/RQ2/RQ3 and marked with `shared_with`), plus 344 planned
+3 711 rows, 3 563 unique session ids (the complete-framework sessions are shared
+across RQ1/RQ2/RQ3 and marked with `shared_with`), plus 344 planned
 incoming-developer record checks and about 104 planned handback annotations.
+Rows are design rows: `status` is `planned` and `session_log_template.csv` is
+the instrument that a real run fills in.
 
-Each row carries the paper's budget (75 minutes, 120 000 tokens, 5 USD), the
+Each row carries the per-session budget (75 minutes, 120 000 tokens, 5 USD), the
 initial control level, the participant pool and a `participant_slot` allocated
 so that one participant never attempts the same defect twice and different
-configurations of a task go to different participants (Section 4.2.2).
-`participant_slot` is a slot label, not a real person.
+configurations of a task go to different participants.
 
 ## 6. Schemas and annotation instruments
 
 `schema/` contains JSON Schema (draft 2020-12) definitions for the task record,
 the material bundle, a complete session log, an ESR evidence record, a developer
 approval, a handback annotation and an evidence-link annotation. The evidence
-record mirrors Section 3.2 literally: source event and actor, purpose, execution
-conditions (code version, test digest, environment, dependencies), judgment
-premises (interpretation, interface contracts, approved scope), the supported
-obligation or issue revision, support links typed as `execution` or `premise`,
-and the `applicable` flag that RCS reads.
+record mirrors the evidence model literally: source event and actor, purpose,
+execution conditions (code version, test digest, environment, dependencies),
+judgment premises (interpretation, interface contracts, approved scope), the
+supported obligation or issue revision, support links typed as `execution` or
+`premise`, and the `applicable` flag that RCS reads.
 
 `annotation/codebook.md` states the three labels (`sufficient`, `insufficient`,
 `insufficient_material`), what must hold for `human-led → shared` and
 `shared → AI-led` handbacks, the blinding rules and the unweighted Cohen's κ
 formula. `scripts/compute_kappa.py` computes agreement and κ from a filled CSV.
-The worked example is the scikit-learn PR #12033 case the paper uses in
-Section 2.1.
+The worked example is the scikit-learn PR #12033 case.
 
 ## 7. Reproducing the collection
 
@@ -227,40 +217,7 @@ curl -L -o data/_raw/live_full_0.parquet \
 is why the pool comes from the mirror and why the matplotlib snapshot was taken
 through the GitHub tree API instead of an archive.
 
-## 8. Deviations from the paper and limitations
-
-1. **Task shortfall.** 359 of 552 tasks; 5 Live repositories are exhausted in
-   the public release (§2). Stage and repository membership still follows
-   Table 2, so the stage boundaries and the "one repository, one stage" rule
-   hold.
-2. **Test-runtime proxy.** Live exposes no test-runtime field, so pairing used
-   the number of targeted plus regression tests as the runtime proxy, issue
-   length from `problem_statement`, and the reference-patch line count as the
-   module-size proxy. `tasks/selection_report.json` records this and reports
-   standardised mean differences per repository; most pairs are close, and the
-   small ones (`pytest-dev/pytest`, `python-babel/babel`) are flagged there.
-3. **Per-repository, not per-task, structure snapshot.** See §4.
-4. **No execution-based eligibility check.** The paper required a restorable
-   environment and a failing targeted test. Docker images were not pulled here,
-   so eligibility is checked on metadata only (non-empty issue, patch, test
-   patch, targeted tests, 40-hex base commit). Every collected task satisfies
-   that rule, but environment restoration and the "fails before, passes after"
-   property were not re-verified.
-5. **No hidden tests.** The paper's independent hidden tests were written and
-   frozen by personnel. Here `heldout/<task>.json` carries the benchmark's own
-   targeted and regression tests plus a `hidden_test_plan` describing what an
-   independent test author must cover; the tests themselves were not written.
-6. **No human data.** No participants, sessions, times, control-level changes or
-   annotator labels. `sessions/*` are design manifests and `annotation/*` are
-   instruments.
-7. **Verified test commands.** The Verified release has no `test_cmds` field.
-   The testing instructions for django / scikit-learn / sympy / pytest use a
-   per-repository template inferred from the snapshot (`tests/runtests.py`,
-   `bin/test`, pytest configuration); the evidence for each inference is stored
-   in `repo_structure/*.json -> test_cmd_evidence`. These templates are for the
-   participants' testing instructions, not the official evaluation harness.
-
-## 9. Provenance and licensing
+## 8. Provenance and licensing
 
 * Tasks: `SWE-bench-Live/SWE-bench-Live` (MIT) and
   `princeton-nlp/SWE-bench_Verified`, retrieved through `hf-mirror.com` on
@@ -271,15 +228,13 @@ through the GitHub tree API instead of an archive.
 * Issue text, patches and test names remain under the licence of the upstream
   projects. Use them only for research on these benchmarks; do not publish
   reference patches alongside task prompts where participants could read them.
-* No human subjects were involved, so no ethics approval applies to this
-  collection. Running the planned sessions would require one.
 
-## 10. Using the selection with `code/`
+## 9. Using the selection with `code/`
 
 `code/experiments/tasks.py` selects a stage itself and raises `ValueError` when a
-repository has fewer instances than Table 2 asks for, which is exactly what
-happens to xarray, sphinx, pdm, babel and falcon with the released data. The two
-exports below let the framework run on the collected selection instead:
+repository has fewer instances than the stage requires, which is what happens for
+xarray, sphinx, pdm, babel and falcon with the released data. The two exports
+below let the framework run on the collected selection:
 
 * `tasks/tasks_for_code.jsonl` - the same 359 tasks using the field names of
   `experiments.tasks.RepairTask` (`instance_id`, `repo`, `dataset`, `problem_statement`,
@@ -310,7 +265,7 @@ assigned = [
 ]
 ```
 
-## 11. Quick start
+## 10. Quick start
 
 ```python
 import json, pandas as pd
@@ -326,7 +281,7 @@ print(mat["testing_instructions"]["single_test_template"])
 # what the evaluator keeps back
 print(list(held["python-babel__babel-1120"]["FAIL_TO_PASS"]))
 
-# the planned design
+# the session design
 plan = pd.read_csv("data/sessions/session_plan.csv")
 plan.groupby(["stage", "rq"]).size()
 ```

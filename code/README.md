@@ -1,6 +1,6 @@
 # Usage
 
-Code for the paper's framework (CAR / ESR / RCS + Algorithm 1) and the RQ1–RQ4 analyses.
+The framework (CAR / ESR / RCS + Algorithm 1) and the RQ1–RQ4 analyses.
 
 ## Install
 
