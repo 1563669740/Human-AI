@@ -1,4 +1,4 @@
-"""The framework session: Algorithm 1 of the paper.
+"""The framework session: Algorithm 1.
 
 One :class:`AdaptiveDelegationSession` repairs one task.  It wires CAR, ESR,
 RCS and the host together and runs the control decision protocol:
@@ -512,7 +512,8 @@ class AdaptiveDelegationSession:
 
     # ==================================================================
     # line 5/6: admission and write
-    # ==================================================================    def _write_phase(self) -> None:
+    # ==================================================================
+    def _write_phase(self) -> None:
         if self._pending_write is None:
             return
         action, diff, proposal = self._pending_write

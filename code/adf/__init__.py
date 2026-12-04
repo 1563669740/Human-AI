@@ -1,6 +1,6 @@
 """Adaptive delegation framework (ADF) for repository-level bug repair.
 
-Implements the three components of the paper's framework:
+Implements the three components of the framework:
 
 * :class:`adf.car.ContextAwareRouting` -- CAR, Section 3.1
 * :class:`adf.esr.EvidenceStateRepresentation` -- ESR, Section 3.2

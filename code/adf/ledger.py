@@ -1,6 +1,6 @@
 """Append-only traces, time accounting and provenance lookups.
 
-The paper requires that "the host retains isolated diffs" (Algorithm 1,
+The protocol requires that "the host retains isolated diffs" (Algorithm 1,
 line 3), that "action provenance and the stage in which the action started
 establish record identity" (Section 3.2.1), and that ending a session records
 "unmet obligations, status and traces" (Algorithm 1, line 19).  The ledger is
@@ -26,7 +26,7 @@ __all__ = ["TimeAccount", "Ledger"]
 class TimeAccount:
     """Simulated clock with separate human and machine accounting.
 
-    The paper measures (Section 4.2.4):
+    The evaluation measures (Section 4.2.4):
 
     * *active developer time*: reading, thinking, acting, checking records
     * *machine runtime*

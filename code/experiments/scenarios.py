@@ -1,6 +1,6 @@
 """Prespecified scenario tests for evidence updates and handback rules (RQ2).
 
-The paper enumerates "different orderings of approvals, verification, version
+The design enumerates "different orderings of approvals, verification, version
 changes, and other events, including delayed and duplicate returns", with two
 configurations: one that supplies all required evidence links and one with an
 explicitly missing verification item.  Incremental updating is compared with

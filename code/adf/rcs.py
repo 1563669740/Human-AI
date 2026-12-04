@@ -1,4 +1,4 @@
-"""RCS -- Review-Priority Control Scheduling (paper Section 3.3).
+"""RCS -- Review-Priority Control Scheduling (Section 3.3).
 
 RCS receives the initial configuration and boundaries from CAR and establishes
 work units and obligations.  During repair it uses the state returned by ESR to

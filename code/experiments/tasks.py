@@ -1,6 +1,6 @@
 """Repair tasks and the study design of Table 2.
 
-The paper selected 552 tasks from fixed releases of SWE-bench-Live and
+The design selected 552 tasks from fixed releases of SWE-bench-Live and
 SWE-bench Verified, allocated across four stages:
 
 =============  ===============================================  =====

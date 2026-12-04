@@ -1,6 +1,6 @@
 """Configuration objects for the adaptive delegation framework.
 
-Every constant below is traceable to the paper:
+Every constant below is traceable to the design:
 
 * control levels and the CAR mapping      -- Section 3.1
 * review-signal thresholds                -- Section 3.2.2

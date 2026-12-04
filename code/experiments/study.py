@@ -1,6 +1,6 @@
 """Method registry: the framework, the fixed delegation modes and the RQ controls.
 
-The paper compares:
+The design compares:
 
 * the complete framework (CAR + full ESR + complete RCS);
 * three *fixed* delegation modes that keep one level for the whole attempt

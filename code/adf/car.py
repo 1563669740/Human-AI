@@ -1,4 +1,4 @@
-"""CAR -- Context-Aware Routing (paper Section 3.1).
+"""CAR -- Context-Aware Routing (Section 3.1).
 
 CAR runs before the first search.  It uses the software context available to
 *both* parties to:

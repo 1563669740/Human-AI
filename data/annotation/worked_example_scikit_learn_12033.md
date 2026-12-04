@@ -1,6 +1,6 @@
 # Worked example - scikit-learn PR #12033 (issue #12018)
 
-Public repair case used in Section 2.1 of the paper. Included as a labelling
+Public repair case used as an illustrative example. Included as a labelling
 example, not as a collected task (the Verified evaluation uses separately
 allocated tasks).
 
@@ -34,6 +34,5 @@ requirement is demonstrably missing), while a deactivated r2 is a
 false-retention error if it is still used to justify edits after the
 interpretation changed.
 
-Sources: scikit-learn issue #12018 and PR #12033 (paper references
-jorisvandenbossche, 2018b; Van den Bossche, 2018b; jnothman, 2018;
-Van den Bossche, 2018a).
+Sources: scikit-learn issue #12018 and PR #12033 (jorisvandenbossche,
+2018b; Van den Bossche, 2018b; jnothman, 2018; Van den Bossche, 2018a).

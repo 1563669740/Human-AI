@@ -9,7 +9,7 @@ acceptance (Section 3.1/3.2).
 Real runs plug OpenHands 0.50.0 with ``gpt-5.6-luna`` behind
 :class:`AgentPolicy`; the scripted policies below make the framework and the
 scenario tests runnable offline.  The interfaces deliberately mirror what the
-paper requires a record to carry: target, purpose, version, check definition,
+design requires a record to carry: target, purpose, version, check definition,
 input assertions and judgment premises.
 """
 

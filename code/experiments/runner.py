@@ -7,7 +7,7 @@ agent/developer policies for a method, runs Algorithm 1 and writes a flat
 
 A *task* is a defect; a *session* is one complete attempt under a particular
 configuration (Section 4).  The runner never decides success itself: success
-comes from an :class:`Evaluator`, mirroring the paper's rule that a patch
+comes from an :class:`Evaluator`, mirroring the rule that a patch
 counts as successful only if it passes both the original benchmark tests and
 independent hidden tests.
 """

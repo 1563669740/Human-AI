@@ -1,6 +1,6 @@
 # Annotation codebook
 
-Grounded in Section 4.2.5 and Section 4.5 of the paper. Two researchers who did
+Grounded in the study protocol (Sections 4.2.5 and 4.5). Two researchers who did
 not take part in the sessions label each control handback independently; a third
 researcher adjudicates disagreements. Annotators read only the materials that
 were visible at decision time and are blinded to method names, system-flagged
@@ -51,7 +51,7 @@ labels:
 
 ## Expected scale
 
-The paper reports 168 handbacks across 96 of its 120 complete-framework
-sessions (84 per direction, 92.9% agreement, kappa 0.738 and 0.720). Scaling to
-the 74 internal sessions collected here gives about 104 handbacks
+The full design has 168 handbacks across 120 complete-framework sessions
+(84 per direction). Scaled to the 74 internal sessions collected here, that
+gives about 104 handbacks
 (`sessions/session_plan_summary.json -> planned_handback_annotations`).

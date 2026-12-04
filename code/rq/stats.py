@@ -1,6 +1,6 @@
 """Statistics used by the four research questions.
 
-The paper needs, beyond descriptive rates and means:
+The analysis needs, beyond descriptive rates and means:
 
 * a logistic regression with separate random intercepts for tasks and
   participants, adjusted for repository, task difficulty and developer
@@ -594,7 +594,7 @@ def crossed_bootstrap(
 
     ``statistic(rows, weights)`` must accept row weights that encode how many
     times each row's clusters were drawn.  Sampling tasks, repair participants
-    and checkers independently is exactly the crossed design the paper uses
+    and checkers independently is exactly the crossed design used here
     ("20,000 crossed resamples to account for tasks, original repair
     participants, and checkers").
     """

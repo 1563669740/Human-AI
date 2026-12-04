@@ -1,4 +1,4 @@
-"""ESR -- Evidence-State Representation (paper Section 3.2).
+"""ESR -- Evidence-State Representation (Section 3.2).
 
 ESR keeps the applicability of earlier records up to date against the current
 obligations.  It receives two kinds of records -- tool events and human

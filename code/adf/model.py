@@ -1,7 +1,6 @@
 """Core data model for the adaptive delegation framework (ADF).
 
-The paper *Adaptive Delegation for Repository-Level Bug Repair by Tracking
-When Evidence Applies* organises the framework into three components:
+The framework is organised into three components:
 
 * **CAR** -- Context-Aware Routing (Section 3.1)
 * **ESR** -- Evidence-State Representation (Section 3.2)
@@ -10,7 +9,7 @@ When Evidence Applies* organises the framework into three components:
 This module only contains data structures and small helpers.  Behaviour lives
 in :mod:`adf.car`, :mod:`adf.esr` and :mod:`adf.rcs`.
 
-Naming follows the paper:
+Naming:
 
 ``r``      an obligation: the conclusion a work unit must establish (Sec. 3.1/3.3.1)
 ``V_t``    the currently valid evidence set (Sec. 3.2)
@@ -140,9 +139,9 @@ def jsonable(value: Any) -> Any:
 def module_of(path: str) -> str:
     """Return the owning module/directory of a repository path.
 
-    The paper talks about "planned module boundaries" (Section 3.2.2) and about
+    The design talks about "planned module boundaries" (Section 3.2.2) and about
     visiting "new modules" while searching.  A module is the containing
-    directory, which is how the paper's metrics were operationalised.
+    directory, which is how the metrics were operationalised.
     """
 
     path = path.strip().strip("/")
